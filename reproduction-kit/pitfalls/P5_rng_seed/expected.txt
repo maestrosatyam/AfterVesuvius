@@ -1,0 +1,1 @@
+Single-threaded runs with the same --rng-seed give identical patches (difference 0.0). With 4 threads the tool prints 'WARNING: --rng-seed is only repeatable single-threaded, ...' and the patches differ.

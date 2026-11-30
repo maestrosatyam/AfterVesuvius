@@ -1,0 +1,54 @@
+{
+ "kind": "dry run on a loopback stand-in (no bucket): mechanics and arithmetic only, the stand-in serves the sizes the criteria expect",
+ "results": [
+  {
+   "check": "D0 the sweep ran on the loopback stand-in (exit 0)",
+   "passed": true,
+   "wall_s": 1.5,
+   "stderr": ""
+  },
+  {
+   "check": "P1 grid slice files: predicted bytes equal the cache bytes of the run",
+   "passed": true,
+   "predicted": 456315184,
+   "measured": 456315184,
+   "files": 848
+  },
+  {
+   "check": "P2 catalogue Content-Length equals the inferred wire size",
+   "passed": true,
+   "predicted": 9387054,
+   "expected": 9387054
+  },
+  {
+   "check": "P3 prediction chunk stored size equals the earlier local copy's file size",
+   "passed": true,
+   "predicted": 38454,
+   "expected": 38454
+  },
+  {
+   "check": "P4 predicted total with margin is within 2 % of the run's interface bytes",
+   "passed": true,
+   "predicted_total": 465741045,
+   "margin": 5011200,
+   "with_margin": 470752245,
+   "interface": 470739414,
+   "ratio": 1.0
+  },
+  {
+   "check": "P5 the sweep stayed inside its caps (requests <= 1200, interface <= 20 MB, only the .zarray body)",
+   "passed": true,
+   "requests": 852,
+   "interface_bytes": 789432,
+   "body_bytes": 85,
+   "killed": false
+  },
+  {
+   "check": "D6 stand-in saw 1 GET (.zarray) and one HEAD per object, no repeats",
+   "passed": true,
+   "gets": 1,
+   "requests": 852
+  }
+ ],
+ "all_pass": true
+}

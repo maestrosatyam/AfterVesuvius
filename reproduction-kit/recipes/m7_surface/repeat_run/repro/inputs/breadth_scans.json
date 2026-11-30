@@ -1,0 +1,317 @@
+[
+ {
+  "scroll": "PHerc0139",
+  "stamp": "20250728140407",
+  "level": 0,
+  "volume_name": "20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:01Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0175B",
+  "stamp": "20250521125822",
+  "level": 0,
+  "volume_name": "20250521125822-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-05T23:48:36Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0191",
+  "stamp": "20250821151635",
+  "level": 0,
+  "volume_name": "20250821151635-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:12Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0211",
+  "stamp": "20250821151803",
+  "level": 0,
+  "volume_name": "20250821151803-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:17Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0257",
+  "stamp": "20250821151750",
+  "level": 0,
+  "volume_name": "20250821151750-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:21Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0268",
+  "stamp": "20251110183117",
+  "level": 0,
+  "volume_name": "20251110183117-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:25Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0306B",
+  "stamp": "20250521133212",
+  "level": 0,
+  "volume_name": "20250521133212-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:30Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0332",
+  "stamp": "20251211183505",
+  "level": 2,
+  "volume_name": "20251211183505-2.399um-0.2m-78keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:39:25Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0343",
+  "stamp": "20250521140437",
+  "level": 0,
+  "volume_name": "20250521140437-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:34Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0358",
+  "stamp": "20250821151737",
+  "level": 0,
+  "volume_name": "20250821151737-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:38Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0483A",
+  "stamp": "20250521140913",
+  "level": 0,
+  "volume_name": "20250521140913-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:43Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0483B",
+  "stamp": "20251124083638",
+  "level": 0,
+  "volume_name": "20251124083638-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:48Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0490A",
+  "stamp": "20250521151210",
+  "level": 0,
+  "volume_name": "20250521151210-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:54Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0490B",
+  "stamp": "20250521151215",
+  "level": 0,
+  "volume_name": "20250521151215-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:31:58Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0500P2",
+  "stamp": "20250526151718",
+  "level": 2,
+  "volume_name": "20250526151718-2.215um-0.4m-111keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:39:35Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0500P2",
+  "stamp": "20250820143440",
+  "level": 0,
+  "volume_name": "20250820143440-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:02Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0800",
+  "stamp": "20250521135224",
+  "level": 0,
+  "volume_name": "20250521135224-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:07Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0813",
+  "stamp": "20250821151723",
+  "level": 0,
+  "volume_name": "20250821151723-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:11Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0814",
+  "stamp": "20250804134230",
+  "level": 0,
+  "volume_name": "20250804134230-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:16Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0814",
+  "stamp": "20260309142202",
+  "level": 2,
+  "volume_name": "20260309142202-2.399um-0.2m-78keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:39:40Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0826",
+  "stamp": "20250821151701",
+  "level": 0,
+  "volume_name": "20250821151701-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:20Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0841",
+  "stamp": "20250821151531",
+  "level": 0,
+  "volume_name": "20250821151531-9.366um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:24Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0841",
+  "stamp": "20260319124803",
+  "level": 2,
+  "volume_name": "20260319124803-2.403um-0.2m-77keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:39:44Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0846A",
+  "stamp": "20250728152254",
+  "level": 0,
+  "volume_name": "20250728152254-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:29Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0846A",
+  "stamp": "20260319102732",
+  "level": 2,
+  "volume_name": "20260319102732-2.403um-0.2m-77keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:39:49Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc0846B",
+  "stamp": "20250804142305",
+  "level": 0,
+  "volume_name": "20250804142305-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:33Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc1203",
+  "stamp": "20250820131727",
+  "level": 0,
+  "volume_name": "20250820131727-9.362um-1.2m-113keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:38Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc1203",
+  "stamp": "20260319130212",
+  "level": 2,
+  "volume_name": "20260319130212-2.403um-0.2m-77keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:39:54Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc1218",
+  "stamp": "20250521120456",
+  "level": 0,
+  "volume_name": "20250521120456-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:42Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc1299",
+  "stamp": "20260309130042",
+  "level": 2,
+  "volume_name": "20260309130042-2.399um-0.2m-78keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:39:59Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc1447",
+  "stamp": "20250521151220",
+  "level": 0,
+  "volume_name": "20250521151220-8.640um-1.2m-116keV-masked.zarr",
+  "resolution": "0",
+  "generated_at": "2026-05-06T08:32:47Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHerc1451",
+  "stamp": "20260319101107",
+  "level": 2,
+  "volume_name": "20260319101107-2.399um-0.2m-78keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:39:15Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHercMAN5",
+  "stamp": "20260311104824",
+  "level": 2,
+  "volume_name": "20260311104824-2.399um-0.2m-78keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:40:04Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHercMANB",
+  "stamp": "20260323091048",
+  "level": 2,
+  "volume_name": "20260323091048-2.399um-0.2m-78keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:40:09Z",
+  "threshold": 0.2
+ },
+ {
+  "scroll": "PHercMANBp",
+  "stamp": "20251216152116",
+  "level": 2,
+  "volume_name": "20251216152116-2.399um-0.2m-78keV-masked.zarr",
+  "resolution": "2",
+  "generated_at": "2026-05-13T13:40:13Z",
+  "threshold": 0.2
+ }
+]

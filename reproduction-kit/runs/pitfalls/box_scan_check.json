@@ -1,0 +1,32 @@
+{
+ "box_zyx": [
+  [
+   10240,
+   5120,
+   3072
+  ],
+  [
+   10752,
+   5632,
+   3584
+  ]
+ ],
+ "seed_xyz": [
+  3328,
+  5433,
+  10496
+ ],
+ "scan_level": 2,
+ "scan_nonzero_share": 0.1306,
+ "prediction_positive_share": 0.3436,
+ "share_of_positive_prediction_where_scan_is_zero": 0.9408,
+ "prediction_positive_share_where_scan_zero": 0.3718,
+ "prediction_positive_share_where_scan_nonzero": 0.1559,
+ "scan_value_at_seed_level2": 0,
+ "scan_nonzero_voxels_in_9cube_level2_neighbourhood": 0,
+ "neighbourhood_shape": [
+  9,
+  9,
+  9
+ ]
+}

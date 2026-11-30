@@ -1,0 +1,159 @@
+{
+ "tool": "$BUILD_DIR/bin/vc_grow_seg_from_seed",
+ "seed_xyz": [
+  "3328",
+  "5433",
+  "10496"
+ ],
+ "pilot_coordinates_note": "pilot region of PHerc0125",
+ "A": {
+  "no_grid": {
+   "name": "A0_no_grid",
+   "params": {
+    "mode": "seed",
+    "cache_size": 2000000000,
+    "generations": 30,
+    "thread_limit": 1
+   },
+   "rc": 0,
+   "wall_s": 6.8,
+   "patch_dirs": [
+    "auto_grown_20261129171010682"
+   ],
+   "message_lines": [
+    "min_area_cm: 0.3",
+    "  DIST: 1 STRAIGHT: 0.2 SNAP: 0.1 NORMAL: 10 REFERENCE_RAY: 0 SDIR: 1",
+    "gen 2 processing 12 fringe cands (total done 0 fringe: 4)",
+    "-> done 12 | fringe 12 | area 0.42 mm^2 (0.000000 m^2) | avg speed 16.63 mm^2/s (1.436757 m^2/day) | current speed 16.63 mm^2/s",
+    "gen 3 processing 20 fringe cands (total done 12 fringe: 12)",
+    "-> done 32 | fringe 20 | area 1.12 mm^2 (0.000001 m^2) | avg speed 20.66 mm^2/s (1.785199 m^2/day) | current speed 24.18 mm^2/s",
+    "gen 4 processing 28 fringe cands (total done 32 fringe: 20)",
+    "-> done 60 | fringe 28 | area 2.10 mm^2 (0.000002 m^2) | avg speed 18.72 mm^2/s (1.617765 m^2/day) | current speed 16.91 mm^2/s",
+    "gen 5 processing 36 fringe cands (total done 60 fringe: 28)",
+    "-> done 96 | fringe 36 | area 3.37 mm^2 (0.000003 m^2) | avg speed 19.39 mm^2/s (1.674993 m^2/day) | current speed 20.60 mm^2/s",
+    "gen 6 processing 44 fringe cands (total done 96 fringe: 36)",
+    "-> done 140 | fringe 44 | area 4.91 mm^2 (0.000005 m^2) | avg speed 20.76 mm^2/s (1.793368 m^2/day) | current speed 24.54 mm^2/s"
+   ],
+   "x_tif_sha256_16": "70d02945e0540aac",
+   "y_tif_sha256_16": "ec40ab6be5fe4565",
+   "z_tif_sha256_16": "9a31164155ab899a",
+   "patch_dir": "<root>/data/tracer_demos/A0_no_grid/out/auto_grown_20261129171010682"
+  },
+  "empty_grid_dir": {
+   "name": "A1_empty_grid_directory",
+   "params": {
+    "mode": "seed",
+    "cache_size": 2000000000,
+    "generations": 30,
+    "thread_limit": 1,
+    "normal_grid_path": "<root>/data/tracer_demos/empty_grids"
+   },
+   "rc": 0,
+   "wall_s": 14.5,
+   "patch_dirs": [
+    "auto_grown_20261129171017472"
+   ],
+   "message_lines": [
+    "min_area_cm: 0.3",
+    "Loaded normal grid level 0 (coordinate_scale=1, output_spiral_step=20)",
+    "  DIST: 1 STRAIGHT: 0.2 SNAP: 0.1 NORMAL: 10 REFERENCE_RAY: 0 SDIR: 1",
+    "gen 2 processing 12 fringe cands (total done 0 fringe: 4)",
+    "-> done 12 | fringe 12 | area 0.42 mm^2 (0.000000 m^2) | avg speed 15.39 mm^2/s (1.329461 m^2/day) | current speed 15.39 mm^2/s",
+    "gen 3 processing 20 fringe cands (total done 12 fringe: 12)",
+    "-> done 32 | fringe 20 | area 1.12 mm^2 (0.000001 m^2) | avg speed 13.71 mm^2/s (1.184958 m^2/day) | current speed 12.88 mm^2/s",
+    "gen 4 processing 28 fringe cands (total done 32 fringe: 20)",
+    "-> done 60 | fringe 28 | area 2.10 mm^2 (0.000002 m^2) | avg speed 12.32 mm^2/s (1.064384 m^2/day) | current speed 11.04 mm^2/s",
+    "gen 5 processing 36 fringe cands (total done 60 fringe: 28)",
+    "-> done 96 | fringe 36 | area 3.37 mm^2 (0.000003 m^2) | avg speed 11.89 mm^2/s (1.027407 m^2/day) | current speed 11.24 mm^2/s",
+    "gen 6 processing 44 fringe cands (total done 96 fringe: 36)"
+   ],
+   "x_tif_sha256_16": "16784caed7770cd4",
+   "y_tif_sha256_16": "c17ced7dd07a0dd9",
+   "z_tif_sha256_16": "9cc469c7f93b7478",
+   "patch_dir": "<root>/data/tracer_demos/A1_empty_grid_directory/out/auto_grown_20261129171017472"
+  },
+  "identical_patch": false,
+  "max_abs_difference_voxels_no_grid_vs_empty_grid_dir": 9.1640625,
+  "note": "an empty grid directory (metadata.json only) is accepted: exit 0, the tool prints 'Loaded normal grid level 0', and grows a 62x62 patch; no error or warning that no slice file exists. Its patch is not identical to the no-grid patch (differences of a few voxels) and, like it, stays near the base rates (see C); the complete grids of a separate run give a different outcome (CT-only 0.000)"
+ },
+ "B": {
+  "default": {
+   "name": "B0_small_default_min_area",
+   "params": {
+    "mode": "seed",
+    "cache_size": 2000000000,
+    "generations": 2,
+    "thread_limit": 1
+   },
+   "rc": 0,
+   "wall_s": 0.1,
+   "patch_dirs": [],
+   "message_lines": [
+    "min_area_cm: 0.3",
+    "  DIST: 1 STRAIGHT: 0.2 SNAP: 0.1 NORMAL: 10 REFERENCE_RAY: 0 SDIR: 1",
+    "discarding generated surface because area_cm2 0.000351551 is below min_area_cm 0.3"
+   ]
+  },
+  "min_area_cm_0": {
+   "name": "B1_small_min_area_0",
+   "params": {
+    "mode": "seed",
+    "cache_size": 2000000000,
+    "generations": 2,
+    "thread_limit": 1,
+    "min_area_cm": 0
+   },
+   "rc": 0,
+   "wall_s": 0.0,
+   "patch_dirs": [
+    "auto_grown_20261129171032155"
+   ],
+   "message_lines": [
+    "min_area_cm: 0",
+    "  DIST: 1 STRAIGHT: 0.2 SNAP: 0.1 NORMAL: 10 REFERENCE_RAY: 0 SDIR: 1",
+    "saving <root>/data/tracer_demos/B1_small_min_area_0/out/auto_grown_20261129171032155"
+   ],
+   "x_tif_sha256_16": "0fca8a160e4898b1",
+   "y_tif_sha256_16": "776a11b4d6604963",
+   "z_tif_sha256_16": "2fce82e4337773fc",
+   "patch_dir": "<root>/data/tracer_demos/B1_small_min_area_0/out/auto_grown_20261129171032155"
+  },
+  "note": "exit 0 with no patch directory under the default 0.3 cm^2; the same run keeps its patch when min_area_cm is 0"
+ },
+ "C": {
+  "no_grid": {
+   "valid_vertices": 3364,
+   "own_mask_on_sheet_all": 0.1858,
+   "own_mask_base_rate_bbox": 0.186,
+   "own_mask_on_sheet_inside_box": 0.1858,
+   "own_mask_base_rate_inside_box": 0.186,
+   "area_cm2_tool": 1.1466505265546802,
+   "ct_share_at_or_above_1": 0.253,
+   "ct_base_rate_1": 0.2471,
+   "ct_share_inside_box_1": 0.253
+  },
+  "empty_grid_dir": {
+   "valid_vertices": 3364,
+   "own_mask_on_sheet_all": 0.1798,
+   "own_mask_base_rate_bbox": 0.1874,
+   "own_mask_on_sheet_inside_box": 0.1798,
+   "own_mask_base_rate_inside_box": 0.1874,
+   "area_cm2_tool": 1.1466504285222927,
+   "ct_share_at_or_above_1": 0.2551,
+   "ct_base_rate_1": 0.2486,
+   "ct_share_inside_box_1": 0.2551
+  },
+  "complete_grids_run": {
+   "valid_vertices": 3364,
+   "own_mask_on_sheet_all": 0.1659,
+   "own_mask_base_rate_bbox": 0.2319,
+   "own_mask_on_sheet_inside_box": 0.1932,
+   "own_mask_base_rate_inside_box": 0.2327,
+   "area_cm2_tool": 1.173983503037821,
+   "ct_share_at_or_above_1": 0.0068,
+   "ct_base_rate_1": 0.3197,
+   "ct_share_inside_box_1": 0.0
+  },
+  "note": "own-mask and CT-only of the no-grid patch equal their base rates (it does not prefer predicted sheet and does not avoid masked air); the empty-grid patch behaves the same; the complete-grid patch collapses into masked air (CT-only 0.000 inside the box). The no-grid numbers reproduce an earlier no-grid check exactly (own-mask 0.1858 vs base 0.186; CT-only 0.253 vs 0.2471)."
+ }
+}

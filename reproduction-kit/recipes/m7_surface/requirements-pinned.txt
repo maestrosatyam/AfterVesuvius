@@ -1,0 +1,11 @@
+# initial reproduction run reproduction environment, as it ran (Python 3.13.18, Linux x86-64, CPU only).
+# Install order matters:
+#   python3.13 -m venv v && v/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+#   v/bin/pip install -r requirements-pinned.txt
+#   v/bin/pip install --no-deps dynamic-network-architectures==0.4.4
+# dynamic-network-architectures declares timm and einops as dependencies; initial reproduction run installed it with --no-deps and the
+# ResidualEncoderUNet import works without them. Licences: torch BSD-3-Clause, numpy BSD-3-Clause, scipy BSD-3-Clause,
+# numcodecs MIT, dynamic-network-architectures Apache-2.0.
+numpy==2.5.5
+scipy==1.18.1
+numcodecs==0.17.1

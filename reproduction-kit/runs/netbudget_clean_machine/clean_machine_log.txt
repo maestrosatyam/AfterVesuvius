@@ -1,0 +1,84 @@
+clean-machine log (second run, --no-cache-dir), started Sun Nov 29 22:46:35 IST 2026 / Sun Nov 29 09:16:35 PST 2026
+pip 26.2.2 from <workdir>/venv/lib/python3.13/site-packages/pip (python 3.13)
+  Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+  Downloading certifi-2026.10.18-py3-none-any.whl.metadata (2.5 kB)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+  Downloading charset_normalizer-3.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (45 kB)
+  Downloading numcodecs-0.17.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.2 kB)
+  Downloading zarr-3.4.2-py3-none-any.whl.metadata (5.8 kB)
+  Downloading donfig-0.8.1.post1-py3-none-any.whl.metadata (5.0 kB)
+  Downloading google_crc32c-1.9.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+  Downloading msgspec-0.22.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.0 kB)
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+  Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.10.18-py3-none-any.whl (134 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading charset_normalizer-3.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Downloading numcodecs-0.17.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.4 MB)
+Downloading zarr-3.4.2-py3-none-any.whl (410 kB)
+Downloading donfig-0.8.1.post1-py3-none-any.whl (21 kB)
+Downloading google_crc32c-1.9.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (36 kB)
+Downloading msgspec-0.22.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (230 kB)
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Saved ./wheels/numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./wheels/requests-2.34.2-py3-none-any.whl
+Saved ./wheels/urllib3-2.8.0-py3-none-any.whl
+Saved ./wheels/certifi-2026.10.18-py3-none-any.whl
+Saved ./wheels/idna-3.20-py3-none-any.whl
+Saved ./wheels/charset_normalizer-3.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./wheels/numcodecs-0.17.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./wheels/zarr-3.4.2-py3-none-any.whl
+Saved ./wheels/donfig-0.8.1.post1-py3-none-any.whl
+Saved ./wheels/google_crc32c-1.9.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Saved ./wheels/msgspec-0.22.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./wheels/packaging-26.3-py3-none-any.whl
+Saved ./wheels/pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./wheels/typing_extensions-4.16.0-py3-none-any.whl
+Successfully downloaded numpy requests urllib3 certifi idna charset-normalizer numcodecs zarr donfig google-crc32c msgspec packaging PyYAML typing_extensions
+download wall 6 s; bytes 20479405; files 14
+wheel hashes identical to first attempt
+Installing collected packages: urllib3, typing_extensions, PyYAML, packaging, numpy, msgspec, idna, google-crc32c, charset-normalizer, certifi, requests, numcodecs, donfig, zarr
+
+Successfully installed PyYAML-6.0.3 certifi-2026.10.18 charset-normalizer-3.5.1 donfig-0.8.1.post1 google-crc32c-1.9.0 idna-3.20 msgspec-0.22.0 numcodecs-0.17.1 numpy-2.5.3 packaging-26.3 requests-2.34.2 typing_extensions-4.16.0 urllib3-2.8.0 zarr-3.4.2
+install wall 1 s
+certifi==2026.10.18
+charset-normalizer==3.5.1
+donfig==0.8.1.post1
+google-crc32c==1.9.0
+idna==3.20
+msgspec==0.22.0
+numcodecs==0.17.1
+numpy==2.5.3
+packaging==26.3
+PyYAML==6.0.3
+requests==2.34.2
+typing_extensions==4.16.0
+urllib3==2.8.0
+zarr==3.4.2
+d50e34f8c549  example_usage.py
+16e0b04d5d22  netbudget_suite.py
+0af9314a4e9d  netbudget_v21.py
+5a2dd08d350e  run_tests.py
+da67c8f9b80c  rx_backstop.py
+--- run_tests.py
+PASS netbudget_v21 6a_cut_short_counted {"case": "6a_cut_short_counted", "path": "/cut", "cap": 1000000000, "counted": 400, "server_body_p1": 400, "second_server_hits": 0, "p1_hits": 1, "error": "Shor
+PASS netbudget_v21 6b_cut_short_retries_each_attempt_counted {"case": "6b_cut_short_retries_each_attempt_counted", "path": "/cut", "cap": 1000000000, "counted": 1200, "server_body_p1": 1200, "second_s
+PASS S1 the known-answer suite passes on the reader (32 cases) {"failed": []}
+PASS R1 RemoteArray reads a compressed zarr with absent chunks equal to the source {}
+PASS R2 ledger total equals the body bytes the server sent (chunks, .zarray, 404 bodies); no chunk requested twice {"ledger": 132800, "served": 132800}
+PASS R3 a second read is served from the chunk cache: no new bytes {}
+PASS E1 assert_real_run_env returns the effective allow-list when the test variable is unset {}
+PASS E2 it refuses when NETBUDGET_TEST_HOSTS is set and when the allow-list was widened {}
+PASS B1 rx_backstop parses /proc/net/dev {}
+PASS B2 under the cap: not killed, exit 0, interface delta reported {"delta": 1102719}
+PASS B3 over the cap: the process group (child and grandchild) is killed, exit 97, delta reported {"delta": 2504955}
+ALL PASS 9 checks
+tests wall 16 s rc=0

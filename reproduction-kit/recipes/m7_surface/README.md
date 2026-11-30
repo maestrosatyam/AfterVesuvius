@@ -1,0 +1,1 @@
+Recipe for the surface-mask reproduction: `code/` (runner and table builder), `CONFIG.json`, `blocks.csv` and `BLOCKS.md` (the 12 blocks), `CHECKPOINT.md` (checkpoint, revision, hashes, license as given, normalisation lines), `requirements-pinned.txt`, `NUMBERS.md`. Page: `docs/01-reproduce-m7-surface.md`. Logs: `runs/initial_run_attempt*/`.

@@ -1,0 +1,1 @@
+A seed that is safe to grow from has a non-zero scan value and a non-zero scan neighbourhood. Report the scan-based share beside any agreement with the prediction.

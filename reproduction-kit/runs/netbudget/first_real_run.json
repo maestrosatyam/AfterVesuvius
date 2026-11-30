@@ -1,0 +1,509 @@
+{
+ "launcher_sha256": "98b336bf072eaffd8649e3786b6fe592a408e6c5193b2e2864864316ccb5fcdd",
+ "script_hashes": {
+  "first_real_use.py": "be9704c8bf19f3f3f732b386a04fe50c0ec5cf03aa207954c755a89a5bc9df65",
+  "first_use_launch.py": "98b336bf072eaffd8649e3786b6fe592a408e6c5193b2e2864864316ccb5fcdd",
+  "netbudget_v21.py": "0af9314a4e9de062a8a3b5b7dbeb638315e8247daf414740cde240ea3e682cd9",
+  "netbudget_suite.py": "16e0b04d5d22de102a2dc6e4cc361f5318101907914e95350589a36093487758",
+  "netbudget_v21_test.py": "a19d7aac9a04ae1142f09172c10b28aea79cf708bd9a00814909d72e2a46cd51",
+  "rx_backstop.py": "da67c8f9b80c3273bb1878f1ddca63ea610e6842f370b35f3da3e4729ffa6659",
+  "first_use_dryrun.py": "7fc514e94ef0af2388093722c2a3568302e8211a9d6c4ab09cf21b9d94ed12d7"
+ },
+ "effective_allow_list": [
+  "vesuvius-challenge-open-data.s3.amazonaws.com",
+  "vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com"
+ ],
+ "standin": false,
+ "wall_s": 13.6,
+ "backstop": {
+  "iface": "eth0",
+  "backstop_cap": 116000000,
+  "cap_basis": "remaining budget 60000000",
+  "interval_s": 0.5,
+  "interval_clamped": false,
+  "interface_delta_bytes": 42717759,
+  "peak_delta_seen": 42716643,
+  "ledger_total_start": 0,
+  "ledger_total_end": 41944081,
+  "ledger_growth_bytes": 41944081,
+  "interface_over_ledger": 1.0184,
+  "ratio_in_expected_range": true,
+  "ratio_note": null,
+  "killed": false,
+  "rc": 0,
+  "seconds": 13.51,
+  "cmd": [
+   "python3",
+   "<root>/scripts/first_real_use.py",
+   "--base",
+   "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com",
+   "--out",
+   "<root>/logs/first_use_result_first-use.json",
+   "--ledger-name",
+   "first-use",
+   "--cap",
+   "60000000",
+   "--held-root",
+   "<root>/data/local_copy/chunk_cache",
+   "--cache",
+   "<root>/data/first_use_cache_first-use"
+  ]
+ },
+ "result": {
+  "stamp_start": "2026-11-29 15:39:39 IST",
+  "base": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com",
+  "standin": false,
+  "steps": [],
+  "heads": {
+   "scan_zarray_L2": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/.zarray",
+    "status": 200,
+    "content_length": 238,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"bf447fbd42326926c573d7becc7114c8\"",
+    "kind": "get"
+   },
+   "scan_zarray_L4": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/4/.zarray",
+    "status": 200,
+    "content_length": 236,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"a3bb77d6f03f5c623865d1ce9abeb04f\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/4/4": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/4/4",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"cab85fb5e00f3bf9083f9bc8530a50f2\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/4/5": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/4/5",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"6fb11bc993122d1710b0133216531000\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/4/6": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/4/6",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"346398504abd9441b22d8501ef5307dd\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/4/7": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/4/7",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"db61f39c7df6991fa126501f131ee85e\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/5/4": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/5/4",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"d3c8c3fafdd715e2358a5b5bfc24de54\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/5/5": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/5/5",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"0b7cb64543ee2b0892d7ff4f9db045ec\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/5/6": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/5/6",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"82492c6b0e236264503c0de7c10a1930\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/5/7": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/5/7",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"2c913ddc2934e393f4cff6a955261a74\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/6/4": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/6/4",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"7443ab2bd65377f5b85ec53fa4999526\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/6/5": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/6/5",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"f2b60056348f64921735299d83f83dc5\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/6/6": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/6/6",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"39cb656e1fcfc687f242e419172d1cf5\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/6/7": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/6/7",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"b0e418da2dd13d8ea5e0cfc9dba44da0\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/7/4": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/7/4",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"5c3b41dfe4b37c764c7705fe020f0a5d\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/7/5": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/7/5",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"f36f46128b4c8d9b4ea27f43d54f7ffe\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/7/6": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/7/6",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"4120a6e17639fcca85851ed84f56a228\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/29/7/7": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/29/7/7",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"c7fdaf5cfeddf695c08373274c8de25d\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/30/4/4": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/30/4/4",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"b48c1b5735cda1caf5f131549ac38c0e\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/30/4/5": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/30/4/5",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"f6357247b0e36216a7a79bf725b73c4f\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/30/4/6": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/30/4/6",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"5e61450bbc034d6955f3cc4a7ccf676d\"",
+    "kind": "get"
+   },
+   "scan_chunk_L2/30/4/7": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/2/30/4/7",
+    "status": 200,
+    "content_length": 2097152,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"0c278b62ae6cfa4e461ca42163c3613c\"",
+    "kind": "get"
+   },
+   "absent_key_L4": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/4/5/0/0",
+    "status": 404,
+    "content_length": null,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": null,
+    "kind": "absent"
+   },
+   "class_prediction_chunk": {
+    "url": "<base>/PHerc0841/representations/predictions/surfaces/20250821151531-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/78/11/12",
+    "status": 200,
+    "content_length": 485972,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"6271b3ec08bb96c3077358794aefb29a\"",
+    "kind": "head_only"
+   },
+   "class_mesh_x_tif": {
+    "url": "<base>/PHerc0841/segments/20260220213127-w00/mesh/intermediate/tifxyz_original/x.tif",
+    "status": 200,
+    "content_length": 144436,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"c47bd0fdcec3e107dd71faa47a4194e8\"",
+    "kind": "head_only"
+   },
+   "class_metadata_json_top_level": {
+    "url": "<base>/metadata.json",
+    "status": 200,
+    "content_length": 9387054,
+    "content_encoding": "gzip",
+    "server": "AmazonS3",
+    "etag": "\"a8e37a49e451ecc4ab0b61f883745c36\"",
+    "kind": "head_only"
+   },
+   "class_zarr_zattrs_scan": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/.zattrs",
+    "status": 200,
+    "content_length": 3018,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"c792decadf526e26820c786d48dcddf0\"",
+    "kind": "head_only"
+   },
+   "class_zarr_metadata_json_scan": {
+    "url": "<base>/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/metadata.json",
+    "status": 200,
+    "content_length": 8549,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"3771e6452268ae4caf820b8b6f3b07a8\"",
+    "kind": "head_only"
+   },
+   "class_zarr_zattrs_pred": {
+    "url": "<base>/PHerc0841/representations/predictions/surfaces/20250821151531-surface-20260413222639-surface-m7-L0-th0.2.zarr/.zattrs",
+    "status": 200,
+    "content_length": 3018,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"c792decadf526e26820c786d48dcddf0\"",
+    "kind": "head_only"
+   },
+   "class_zarr_metadata_json_pred": {
+    "url": "<base>/PHerc0841/representations/predictions/surfaces/20250821151531-surface-20260413222639-surface-m7-L0-th0.2.zarr/metadata.json",
+    "status": 200,
+    "content_length": 12217,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"512acc2e9de19c96545f81acd3e6b2cb\"",
+    "kind": "head_only"
+   },
+   "class_pred_zarray_L0": {
+    "url": "<base>/PHerc0841/representations/predictions/surfaces/20250821151531-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/.zarray",
+    "status": 200,
+    "content_length": 402,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"b2b295c0273de3988b2f776ff8740d2c\"",
+    "kind": "head_only"
+   },
+   "class_surface_volume_zarray": {
+    "url": "<base>/PHerc0841/segments/20260220213127-w00/surface-volumes/9.366um-1.2m-113keV-volume-20250821151531.zarr/0/.zarray",
+    "status": 200,
+    "content_length": 204,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"a16c448357924acab12b212dd3d6ca40\"",
+    "kind": "head_only"
+   },
+   "class_surface_volume_chunk": {
+    "url": "<base>/PHerc0841/segments/20260220213127-w00/surface-volumes/9.366um-1.2m-113keV-volume-20250821151531.zarr/0/0/16/18",
+    "status": 200,
+    "content_length": 458752,
+    "content_encoding": null,
+    "server": "AmazonS3",
+    "etag": "\"5e7e9458676256e561fdce11a6cdc137\"",
+    "kind": "head_only",
+    "key": "0/16/18",
+    "shape": [
+     28,
+     4220,
+     4760
+    ],
+    "chunks": [
+     28,
+     128,
+     128
+    ]
+   }
+  },
+  "verdict": "DONE",
+  "effective_allow_list": [
+   "vesuvius-challenge-open-data.s3.amazonaws.com",
+   "vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com"
+  ],
+  "findings": [
+   {
+    "object": "class_metadata_json_top_level",
+    "finding": "Content-Encoding 'gzip'",
+    "content_length": 9387054
+   }
+  ],
+  "head_phase_s": 11.31,
+  "expected_body_bytes_of_200_gets": 41943718,
+  "surface_zarray_len_equals_head_content_length": true,
+  "zarray_L2": {
+   "shape": [
+    4850,
+    1926,
+    1926
+   ],
+   "chunks": [
+    128,
+    128,
+    128
+   ],
+   "dtype": "uint8",
+   "compressor": null
+  },
+  "get_phase_s": 1.5,
+  "chunks_wall_s": 1.089,
+  "chunks_bytes": 41943040,
+  "throughput_MiB_s": 36.74,
+  "byte_equal_to_held": {
+   "29/4/4": true,
+   "29/4/5": true,
+   "29/4/6": true,
+   "29/4/7": true,
+   "29/5/4": true,
+   "29/5/5": true,
+   "29/5/6": true,
+   "29/5/7": true,
+   "29/6/4": true,
+   "29/6/5": true,
+   "29/6/6": true,
+   "29/6/7": true,
+   "29/7/4": true,
+   "29/7/5": true,
+   "29/7/6": true,
+   "29/7/7": true,
+   "30/4/4": true,
+   "30/4/5": true,
+   "30/4/6": true,
+   "30/4/7": true
+  },
+  "all_byte_equal": true,
+  "absent_key_returned_none": true,
+  "absent_key_body_bytes": 363,
+  "zarray_L4_bytes_measured": 236,
+  "ledger_total": 41944081,
+  "ledger_requests": 57,
+  "ledger_by_note": {
+   "first-use head": {
+    "bytes": 0,
+    "requests": 33,
+    "events": {
+     "head_status_200": 32,
+     "head_status_404": 1,
+     "head_content_encoding": 1
+    }
+   },
+   "first-use surface zarray": {
+    "bytes": 204,
+    "requests": 1,
+    "events": {
+     "status_200": 1
+    }
+   },
+   "first-use scan L2": {
+    "bytes": 41943278,
+    "requests": 21,
+    "events": {
+     "status_200": 21
+    }
+   },
+   "first-use scan L4 absent": {
+    "bytes": 599,
+    "requests": 2,
+    "events": {
+     "status_200": 1,
+     "status_404": 1
+    }
+   }
+  },
+  "sum_content_length_200_gets": 41943718,
+  "ledger_minus_sum_minus_absent_body": 0,
+  "refusal_events": {},
+  "get_phase_clean": true,
+  "stamp_end": "2026-11-29 15:39:52 IST"
+ },
+ "child_stdout": "r_total_end\": 41944081, \"ledger_growth_bytes\": 41944081, \"interface_over_ledger\": 1.0184, \"ratio_in_expected_range\": true, \"ratio_note\": null, \"killed\": false, \"rc\": 0, \"seconds\": 13.51, \"cmd\": [\"python3\", \"<root>/scripts/first_real_use.py\", \"--base\", \"https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com\", \"--out\", \"<root>/logs/first_use_result_first-use.json\", \"--ledger-name\", \"first-use\", \"--cap\", \"60000000\", \"--held-root\", \"<root>/data/local_copy/chunk_cache\", \"--cache\", \"<root>/data/first_use_cache_first-use\"]}\n",
+ "child_stderr": "",
+ "pass_table": [
+  {
+   "check": "ledger equals the sum of the Content-Length values of the 200 bodies plus the absent key's counted body",
+   "passed": true,
+   "ledger": 41944081,
+   "sum_content_length": 41943718,
+   "absent_body": 363
+  },
+  {
+   "check": "the absent key returned None and its body was counted (> 0 bytes)",
+   "passed": true,
+   "bytes": 363
+  },
+  {
+   "check": "20 chunks byte-equal to the held copies",
+   "passed": true
+  },
+  {
+   "check": "GET-phase objects: no status other than 200 (absent key excepted), no Content-Encoding, no redirect (HEAD-only findings are listed, not judged)",
+   "passed": true,
+   "n_findings": 1
+  },
+  {
+   "check": "interface delta / ledger between 1.00 and 1.15",
+   "passed": true,
+   "ratio": 1.0184,
+   "interface_delta": 42717759,
+   "ledger_growth": 41944081
+  },
+  {
+   "check": "backstop did not kill the run",
+   "passed": true
+  },
+  {
+   "check": "ledger within the cap",
+   "passed": true,
+   "cap": 60000000
+  }
+ ],
+ "all_pass": true
+}

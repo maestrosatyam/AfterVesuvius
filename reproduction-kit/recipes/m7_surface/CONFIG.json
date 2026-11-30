@@ -1,0 +1,40 @@
+{
+ "run": "initial reproduction run attempt 3",
+ "model": {
+  "repo": "scrollprize/surface_m7_nnunet",
+  "revision": "cd83ccf7e1d58b70bd9074a9a7e158cd2c894f20",
+  "file": "fold_0/checkpoint_best.pth",
+  "sha256": "17465b77591b794638e671f1a9f79c4cf1e79821f302e6fc235e3725e5da7d7e",
+  "network": "nnU-Net v2 ResidualEncoderUNet (3d_fullres, patch 192^3), built from plans.json",
+  "load": "torch.load(weights_only=True) with five allow-listed numpy names: numpy.dtype, numpy._core.multiarray.scalar, numpy.dtypes.Float32DType, numpy.dtypes.Float64DType, numpy.dtypes.Int64DType"
+ },
+ "inference": {
+  "device": "cpu",
+  "precision": "float32",
+  "threads": 4,
+  "patch_size": 192,
+  "patch_step_fraction": 0.5,
+  "patch_positions": "nnU-Net rule (compute_steps_for_sliding_window)",
+  "blend": "Gaussian weights, sigma = patch/8 = 24 voxels, peak-normalised; sum(weight*logits)/(sum(weight)+1e-8)",
+  "foreground_rule": "logit1 - logit0 > ln(0.2/0.8)  (probability > 0.2)",
+  "tta_mirroring": false,
+  "scored_region": "cell covered by exactly 8 patches (about 95^3 voxels) inside a context of about 288^3"
+ },
+ "arms": {
+  "declared_normalisation": "declared: clip to [0, 212] then (x - 87.54424285888672) / 47.74376678466797 (CTNormalization values from plans.json)",
+  "per_patch_zscore": "per-patch instance z-score: (x - mean(patch)) / max(std(patch), 1e-8) over all 192^3 voxels of each patch, population std",
+  "published_mask": "published prediction: stamp 20260413222639, threshold 0.2, TTA off per each prediction's metadata.json; uint8 array read as-is (non-zero = surface) when its values are all in {0,1} or {0,255}, else value/255 > 0.2 (all 12 cells were {0,255})"
+ },
+ "seed": 0,
+ "stochastic_steps": "none at inference; block choice deterministic",
+ "caps": {
+  "bytes": 2000000000,
+  "inference_s": 3600,
+  "wall_s": 7200,
+  "rss_mb": 13000,
+  "host_allow_list": [
+   "vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com"
+  ]
+ },
+ "measures": "Dice between arms on the scored cell; positive voxel counts; 26-connected component counts; context mean and sd. No labels."
+}

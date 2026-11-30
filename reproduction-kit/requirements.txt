@@ -1,0 +1,15 @@
+# Reader and tests environment (pinned, Python 3.13). The surface-mask recipe has its own pinned file in recipes/m7_surface/.
+numpy==2.5.3
+requests==2.34.2
+urllib3==2.8.0
+certifi==2026.10.18
+idna==3.20
+charset-normalizer==3.5.1
+numcodecs==0.17.1
+zarr==3.4.2
+donfig==0.8.1.post1
+google-crc32c==1.9.0
+msgspec==0.22.0
+packaging==26.3
+PyYAML==6.0.3
+typing_extensions==4.16.0

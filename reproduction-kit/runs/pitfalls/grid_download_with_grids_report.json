@@ -1,0 +1,324 @@
+{
+ "arm": "B",
+ "url_kind": "public bucket https URL of the PHerc0125 prediction (level 0)",
+ "params": {
+  "mode": "seed",
+  "cache_size": 2000000000,
+  "generations": 8,
+  "thread_limit": 1,
+  "min_area_cm": 0,
+  "normal_grid_path": "<scratch>/arm_B_1796012380/cache/s3/vesuvius-challenge-open-data/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.normal-grids"
+ },
+ "stamp_start": {
+  "ist": "Mon Nov 30 09:49:40 IST 2026",
+  "pst": "Sun Nov 29 20:19:40 PST 2026"
+ },
+ "stamp_end": {
+  "ist": "Mon Nov 30 09:50:02 IST 2026",
+  "pst": "Sun Nov 29 20:20:02 PST 2026"
+ },
+ "wall_s": 22.1,
+ "exit_code": 0,
+ "stop_conditions_hit": [],
+ "patch_written": true,
+ "tool_message_lines": [
+  "min_area_cm: 0",
+  "Loaded normal grid level 0 (coordinate_scale=1, output_spiral_step=20)",
+  "saving <work>/out/auto_grown_20261130041942442"
+ ],
+ "backstop": {
+  "cap": 1700000000,
+  "interface": "eth0",
+  "interval_s": 0.1,
+  "interface_delta_bytes": 470739414,
+  "peak_delta_seen": 470739414,
+  "killed": false,
+  "seconds": 22.07
+ },
+ "hard_cap": 1500000000,
+ "interface_bytes_over_cap": false,
+ "grid_files_in_cache_root": {
+  "files_per_direction": {
+   "xy": 332,
+   "xz": 243,
+   "yz": 273
+  },
+  "bytes_per_direction": {
+   "xy": 83089216,
+   "xz": 144090390,
+   "yz": 229135578
+  },
+  "grid_bytes_total": 456315184,
+  "grid_files_total": 848
+ },
+ "catalogue_copy_in_home_bytes": [
+  168,
+  38738121
+ ],
+ "marker_honoured": true,
+ "cache_root_layout": {
+  "total_bytes": 464569766,
+  "total_files": 1707,
+  "top": {
+   "s3": {
+    "bytes": 463414694,
+    "files": 857
+   }
+  }
+ },
+ "cache_listing_first60": [
+  {
+   "path": ".vc_reader_cache.sqlite3",
+   "bytes": 1155072
+  },
+  {
+   "path": ".vc_reader_locks/10004121066919574560.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10027526087333334821.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10029228657089083627.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10042829706419755961.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10044357871562434416.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10064531388827844448.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/1007149270897092279.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10077791899688052427.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10089341162993516571.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10093698929655330114.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10127234448918959611.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10137090465748067893.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10139689489143493456.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10155435540023901736.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10155954153099010076.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10168437570616392033.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10187476046903078912.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10208563984729705479.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10237217413612498054.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10251424708615564702.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10288952571760358682.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10334375229327923590.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10350406874940019084.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10374657913781733534.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10396887796948596094.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10404949041998470111.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/1042610610434132897.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10441467142090768356.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10446425468294559912.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10481777513088092579.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10499344328221441289.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10513167601695042652.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10539078173541022480.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/1061612081343975286.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10638140858138989546.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10644674312432209698.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10687953379414877171.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10751933598327722662.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10787976190032557260.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10797860863051609117.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10799151085653006453.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10820641171054197844.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/1086303468882270699.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10864851821529226022.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/1094185568502323899.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10986132395751932880.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/10996463307378929043.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/110847398493489297.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11139767339755671299.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11144066407901885098.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11158573851767767738.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/1116287642980573228.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11163416184916874325.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11234306687998458586.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/1124244943014911688.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11247408907917097426.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11248043757108028629.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11252648165316575024.lock",
+   "bytes": 0
+  },
+  {
+   "path": ".vc_reader_locks/11260353006257212812.lock",
+   "bytes": 0
+  }
+ ],
+ "cache_files_total": 1707,
+ "cache_bytes_total": 464569766,
+ "launcher_hashes": {
+  "grid_download_launch.py": "6ceb78a360c41c2c335970312cac9e92f46120de74ffbf5bf66ce1e556d37f1b",
+  "rx_backstop.py": "da67c8f9b80c3273bb1878f1ddca63ea610e6842f370b35f3da3e4729ffa6659"
+ },
+ "load_average_at_start": 0.0732421875,
+ "proxy_env_present": {
+  "HTTPS_PROXY": true,
+  "https_proxy": true,
+  "HTTP_PROXY": false,
+  "SSL_CERT_FILE": true
+ }
+}

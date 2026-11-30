@@ -1,0 +1,194 @@
+{
+ "status": "OK",
+ "blocks_sha256": "9eb757f9c7852d05f599f132c6fbce176e34a0267a6a025e4377aaa691a7a01e",
+ "derived_total_bytes": 1713636328,
+ "margin": 1.1,
+ "run_cap_bytes": 1885000000,
+ "ceiling_bytes": 4000000000,
+ "meta_allowance_per_scan": 100000,
+ "head_basis": {
+  "head": 781,
+  "absent": 0,
+  "fallback": 1
+ },
+ "blocks": [
+  {
+   "scan": "PHerc0175B 20250521125822",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 6291456,
+   "pred_bytes": 2094134,
+   "pred_recheck_bytes": 2094134,
+   "total": 67102828
+  },
+  {
+   "scan": "PHerc0191 20250821151635",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 0,
+   "pred_bytes": 4043347,
+   "pred_recheck_bytes": 4043347,
+   "total": 64709798
+  },
+  {
+   "scan": "PHerc0211 20250821151803",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 12582912,
+   "pred_bytes": 657044,
+   "pred_recheck_bytes": 657044,
+   "total": 89394472
+  },
+  {
+   "scan": "PHerc0257 20250821151750",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 6291456,
+   "pred_bytes": 4486784,
+   "pred_recheck_bytes": 4486784,
+   "total": 90762496
+  },
+  {
+   "scan": "PHerc0268 20251110183117",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 2097152,
+   "pred_bytes": 1932679,
+   "pred_recheck_bytes": 1932679,
+   "total": 62585614
+  },
+  {
+   "scan": "PHerc0306B 20250521133212",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 6291456,
+   "pred_bytes": 530915,
+   "pred_recheck_bytes": 530915,
+   "total": 82850758
+  },
+  {
+   "scan": "PHerc0343 20250521140437",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 2097152,
+   "pred_bytes": 2646910,
+   "pred_recheck_bytes": 2646910,
+   "total": 82888444
+  },
+  {
+   "scan": "PHerc0358 20250821151737",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 2097152,
+   "pred_bytes": 2734787,
+   "pred_recheck_bytes": 2734787,
+   "total": 83064198
+  },
+  {
+   "scan": "PHerc0483A 20250521140913",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 2097152,
+   "pred_bytes": 1284256,
+   "pred_recheck_bytes": 1284256,
+   "total": 80163136
+  },
+  {
+   "scan": "PHerc0483B 20251124083638",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 2097152,
+   "pred_bytes": 4529527,
+   "pred_recheck_bytes": 4529527,
+   "total": 67779310
+  },
+  {
+   "scan": "PHerc0490A 20250521151210",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 6291456,
+   "pred_bytes": 2294479,
+   "pred_recheck_bytes": 2294479,
+   "total": 86377886
+  },
+  {
+   "scan": "PHerc0490B 20250521151215",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 12582912,
+   "pred_bytes": 2124991,
+   "pred_recheck_bytes": 2124991,
+   "total": 92330366
+  },
+  {
+   "scan": "PHerc0800 20250521135224",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 6291456,
+   "pred_bytes": 702831,
+   "pred_recheck_bytes": 702831,
+   "total": 83194590
+  },
+  {
+   "scan": "PHerc0813 20250821151723",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 6291456,
+   "pred_bytes": 2537060,
+   "pred_recheck_bytes": 2537060,
+   "total": 67988680
+  },
+  {
+   "scan": "PHerc0814 20250804134230",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 12582912,
+   "pred_bytes": 1087661,
+   "pred_recheck_bytes": 1087661,
+   "total": 90255706
+  },
+  {
+   "scan": "PHerc0841 20250821151531",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 12582912,
+   "pred_bytes": 2348410,
+   "pred_recheck_bytes": 2348410,
+   "total": 73902836
+  },
+  {
+   "scan": "PHerc0846A 20250728152254",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 2097152,
+   "pred_bytes": 988430,
+   "pred_recheck_bytes": 988430,
+   "total": 60697116
+  },
+  {
+   "scan": "PHerc0846B 20250804142305",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 14680064,
+   "pred_bytes": 2052919,
+   "pred_recheck_bytes": 2052919,
+   "total": 75409006
+  },
+  {
+   "scan": "PHerc1203 20250820131727",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 2097152,
+   "pred_bytes": 2587962,
+   "pred_recheck_bytes": 2587962,
+   "total": 63896180
+  },
+  {
+   "scan": "PHerc1203 20260319130212",
+   "ct_bytes": 56623104,
+   "ct_recheck_bytes": 12582912,
+   "pred_bytes": 560082,
+   "pred_recheck_bytes": 560082,
+   "total": 70326180
+  },
+  {
+   "scan": "PHerc1218 20250521120456",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 6291456,
+   "pred_bytes": 797220,
+   "pred_recheck_bytes": 797220,
+   "total": 83383368
+  },
+  {
+   "scan": "PHercMAN5 20260311104824",
+   "ct_bytes": 75497472,
+   "ct_recheck_bytes": 12582912,
+   "pred_bytes": 2146488,
+   "pred_recheck_bytes": 2146488,
+   "total": 92373360
+  }
+ ],
+ "estimate_inference_s": 5597,
+ "probe_bytes_counted": 763792158
+}

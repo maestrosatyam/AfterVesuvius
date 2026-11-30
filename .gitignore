@@ -1,0 +1,7 @@
+# data and ledgers written when the checks and examples are run
+data/
+*_ledger.json
+backstop.json
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,1 @@
+Without grids the own-mask and CT-only shares sit at their base rates (a patch that ignores the data). Compare every agreement figure with its base rate.

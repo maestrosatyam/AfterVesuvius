@@ -1,0 +1,269 @@
+# dry test repeat run, started 2026-11-30 19:48:07 IST; tree sha256 (decoded archive) 8a729e99d9dc8c77b7d4848e7dfc11375735215d8a7208b33e724e89b5893643
+# python 3.13.18; torch 2.15.0+cpu numpy 2.5.5 scipy 1.18.1 numcodecs 0.17.1 requests 2.34.2 urllib3 2.8.0; CPU: Intel(R) Xeon(R) Processor @ 2.30GHz
+PASS identity real record PHerc0009B
+PASS identity real record PHerc0125
+PASS identity real record PHerc0175A
+PASS identity real record PHerc0343P
+PASS identity real record PHerc1545
+PASS identity rejects wrong volume / level / TTA / shape / threshold / empty
+PASS pins match this environment
+PASS pins mismatch is detected
+PASS geometry PHerc0009B
+PASS geometry PHerc0125
+PASS geometry PHerc0175A
+PASS geometry PHerc0343P
+PASS geometry PHerc1545
+PASS geometry code reproduces the 12 real blocks, contexts and scored cells of initial reproduction run
+PASS real blocks.json and reference rows carry the fields the runner reads
+PASS initial reproduction run result.json reproduces itself under the reproduction rule
+PASS reproduction REPRODUCED
+PASS reproduction NOT REPRODUCED (Dice off by 0.003)
+PASS reproduction NOT REPRODUCED (count off by 0.2 %)
+PASS reproduction INCOMPLETE
+PASS specific SPECIFIC (10 of 12)
+PASS specific NOT SPECIFIC (9 of 12)
+PASS specific INCOMPLETE
+PASS expected check passes (subset of chunks)
+PASS expected check fails on input chunk change
+PASS expected check fails on published cell change
+PASS arm hash mismatch fails when environments are equal
+PASS arm hash mismatch is informational when environments differ
+PASS expected check fails on number deviation
+PASS expected check fails when no chunk could be compared
+PASS ledger module known-answer suite passes on the copied module (32 cases)
+PASS module identity: version 2.1, file hash is the pinned one
+PASS re-read of a changed chunk raises ChunkChanged
+PASS re-read of unchanged chunks passes and counts
+PASS launcher refuses to run without a manifest
+PASS launcher refuses when the dry test did not pass
+{"exit_code": 0, "outcome": {"stub": "done"}}
+PASS launcher runs the child inside rx_backstop: exit 0, not killed, cap 1.1 x remaining + 50 MB for the same explicit cap
+PASS launch report carries ledger bytes equal to the server's payload and an interface/ledger ratio >= 1
+PASS launch report: hashes of all listed files, IST stamps, pass table
+PASS launch and backstop reports hold no absolute paths
+PASS launcher refuses a second run in the same directory
+PASS launcher refuses when a listed file differs from the manifest, before anything else (no directory created)
+PASS launcher: assert_real_run_env refuses a real-mode launch while NETBUDGET_TEST_HOSTS is set (module's own refusal)
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 OK
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc1545 OK
+block 0 PHerc0009B mean=139.5 D(declared,published)=0.7523 D(zscore,published)=1.0000 infer_s=2 bytes=61501142
+block 1 PHerc0125 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 infer_s=4 bytes=146067960
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=5 bytes=262034308
+block 3 PHerc0343P mean=87.5 D(declared,published)=0.9950 D(zscore,published)=1.0000 infer_s=7 bytes=359863692
+block 4 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=9 bytes=459052570
+block 5 PHerc0009B mean=139.5 D(declared,published)=0.7527 D(zscore,published)=1.0000 infer_s=10 bytes=523327896
+block 6 PHerc0125 mean=87.5 D(declared,published)=0.9950 D(zscore,published)=1.0000 infer_s=12 bytes=623142992
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=14 bytes=684639986
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=17 bytes=769205982
+block 9 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=19 bytes=885173526
+block 10 PHerc0009B mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 infer_s=21 bytes=983002004
+block 11 PHerc0125 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 infer_s=23 bytes=1082190992
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT SPECIFIC"}
+--- case full (12 blocks, the declared-normalisation, per-patch z-score and block-level z-score arms): rows=12 not_reached=0 dropped=[] ledger=1082190992 served=1082190992 45s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT SPECIFIC", "specific_info": {"blocks_with_margin": 0, "diffs": [0.0, 0.0, 0.0, 0.0, 0.0, 0
+PASS e2e full runs without error
+PASS e2e 12 blocks scored, none missing
+PASS e2e module recorded: netbudget_v21 version 2.1, file hash, effective allow-list
+PASS e2e ledger total equals the payload bytes the server wrote (clean run)
+PASS e2e ledger notes by kind: ct, pred, meta and both re-read kinds; no refusals or retries
+PASS e2e per-patch z-score arm reproduces the published cell (Dice >= 0.99 on all)
+PASS e2e block-level z-score arm present and close to ii when patch and context statistics agree
+PASS e2e hashes recorded: chunks, arm masks, published cell; re-read counts positive
+PASS e2e contrast outcome computed; reproduction not checked without reference
+PASS e2e bytes within the 1.5 GB cap
+PASS e2e expected_candidate.json written
+checkpoint loaded
+identity PHerc0175A OK
+identity PHerc0343P OK
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=1 bytes=84567344
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=2 bytes=200533692
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=3 bytes=262030686
+OUTCOME: {"reproduction": "REPRODUCED", "specific": "NOT RUN (no contrast arm)", "expected_check": {"input_chunks_compared": 117, "input_mismatch": [], "published_cell_mismatch": [], "arm_hash_mismatch": [], "arm_hashes_enforced": true, "number_deviations": [], "verdict": "CHECK PASSED"}}
+--- case quick + reference + expected: rows=3 not_reached=0 dropped=[] ledger=262030686 served=262030686 8s outcome={"reproduction": "REPRODUCED", "reproduction_info": {"deviations": []}, "specific": "NOT RUN (no contrast arm)", "expected_check": {"input_chunks_compared": 117
+PASS e2e quick selects blocks 8, 2, 7 with the declared-normalisation and per-patch arms
+PASS e2e quick REPRODUCED against the reference
+PASS e2e quick passes the expected-output check with exact hashes (same environment)
+checkpoint loaded
+identity PHerc0175A OK
+identity PHerc0343P OK
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=1 bytes=84567344
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=2 bytes=200533692
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=3 bytes=262030686
+OUTCOME: {"reproduction": "NOT REPRODUCED", "specific": "NOT RUN (no contrast arm)"}
+--- case quick, perturbed reference: rows=3 not_reached=0 dropped=[] ledger=262030686 served=262030686 7s outcome={"reproduction": "NOT REPRODUCED", "reproduction_info": {"deviations": [[8, "dice_declared_published", 0.9947055925577586, 1.0047055925577586]]}, "specific": "N
+PASS e2e NOT REPRODUCED against a perturbed reference
+checkpoint loaded
+identity PHerc0175A OK
+identity PHerc0343P OK
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=1 bytes=84567344
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=2 bytes=200533692
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=3 bytes=262030686
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT RUN (no contrast arm)", "expected_check": {"input_chunks_compared": 117, "input_mismatch": ["PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/4/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/4/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/4/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/4/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/5/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/5/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/5/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/5/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/6/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/6/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/6/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/6/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/7/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/7/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/7/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/7/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/4/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/4/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/4/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/4/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/5/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/5/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/5/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/5/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/6/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/6/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/6/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/6/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/7/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/7/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/7/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/3/7/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/4/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/4/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/4/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/4/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/5/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/5/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/5/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/5/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/6/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/6/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/6/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/6/5", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/7/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/7/3", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/7/4", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/4/7/5", "PHerc0175A/representations/predictions/surfaces/20252000000-sy-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/1/3/2", "PHerc0175A/representations/predictions/surfaces/20252000000-sy-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/1/4/2", "PHerc0175A/representations/predictions/surfaces/20252000000-sy-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/2/3/2", "PHerc0175A/representations/predictions/surfaces/20252000000-sy-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/2/4/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/0/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/0/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/0/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/1/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/1/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/1/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/2/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/2/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/0/2/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/0/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/0/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/0/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/1/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/1/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/1/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/2/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/2/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/1/2/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/0/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/0/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/0/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/1/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/1/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/1/2", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/2/0", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/2/1", "PHerc0175A/volumes/20252000000-synthetic-PHerc0175A.zarr/0/2/2/2", "PHerc0175A/representations/predictions/surfaces/20252000000-sy-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/1/1/1", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/2/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/2/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/2/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/3/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/3/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/3/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/4/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/4/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/4/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/5/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/5/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/1/5/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/2/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/2/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/2/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/3/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/3/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/3/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/4/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/4/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/4/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/5/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/5/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/2/5/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/2/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/2/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/2/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/3/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/3/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/3/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/4/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/4/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/4/6", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/5/4", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/5/5", "PHerc0343P/volumes/20253000000-synthetic-PHerc0343P.zarr/2/3/5/6", "PHerc0343P/representations/predictions/surfaces/20253000000-sy-surface-20260413222639-surface-m7-L2-th0.2.zarr/0/1/2/3"], "published_cell_mismatch": [], "arm_hash_mismatch": [], "arm_hashes_enforced": true, "number_deviations": [], "verdict": "CHECK FAILED"}}
+--- case quick, tampered expected: rows=3 not_reached=0 dropped=[] ledger=262030686 served=262030686 7s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT RUN (no contrast arm)", "expected_check": {"input_chunks_compared": 117, "input_mismatch":
+PASS e2e tampered expected output gives CHECK FAILED with the chunks named
+checkpoint loaded
+identity PHerc0175A OK
+identity PHerc0343P OK
+block 8 PHerc0343P mean=92.1 D(declared,published)=0.9954 D(zscore,published)=0.9696 infer_s=1 bytes=84532642
+block 2 PHerc0175A mean=136.9 D(declared,published)=0.6345 D(zscore,published)=0.9248 infer_s=3 bytes=200004380
+block 7 PHerc0175A mean=143.1 D(declared,published)=0.8813 D(zscore,published)=0.9452 infer_s=4 bytes=261252788
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT SPECIFIC"}
+--- case trend bucket, quick, three arms: rows=3 not_reached=0 dropped=[] ledger=261252788 served=261252788 9s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT SPECIFIC", "specific_info": {"blocks_with_margin": 0, "diffs": [-0.01187, -0.01588, -0.026
+PASS e2e block-level z-score arm differs from per-patch z-score arm when patch and context statistics differ
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 OK
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc1545 OK
+ABORT: input chunk changed between two reads in this run: PHerc0009B/volumes/20250000000-synthetic-PHerc0009B.zarr/2/0/0/0: d5f005673a22 then b4c0d7898104
+--- case chunk changes on second read: rows=0 not_reached=0 dropped=[] ledger=60112383 served=60112383 2s outcome="ABORT: input chunk changed between two reads in this run: PHerc0009B/volumes/20250000000-synthetic-PHerc0009B.zarr/2/0/0/0: d5f005673a22 then b4c0d7898104"
+PASS e2e ABORT when an input chunk changes between two reads
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 OK
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc1545 OK
+block 0 PHerc0009B mean=139.5 D(declared,published)=0.7523 D(zscore,published)=1.0000 infer_s=2 bytes=61501142
+block 1 PHerc0125 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 infer_s=3 bytes=146067960
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=4 bytes=262034308
+OUTCOME: {"reproduction": "INCOMPLETE", "specific": "INCOMPLETE"}
+--- case byte cap 300 MB: rows=3 not_reached=9 dropped=[] ledger=299783044 served=299783044 9s outcome={"reproduction": "INCOMPLETE", "reproduction_info": {"scored": 3, "expected": 12}, "specific": "INCOMPLETE", "specific_info": {"scored": 3, "expected": 12}}
+PASS e2e byte cap: clean stop, blocks listed, ledger never over the cap (reserve-before-read), reproduction INCOMPLETE
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 OK
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc1545 OK
+OUTCOME: {"reproduction": "INCOMPLETE", "specific": "INCOMPLETE"}
+--- case inference cap: rows=0 not_reached=12 dropped=[] ledger=3368 served=3368 1s outcome={"reproduction": "INCOMPLETE", "reproduction_info": {"scored": 0, "expected": 12}, "specific": "INCOMPLETE", "specific_info": {"scored": 0, "expected": 12}}
+PASS e2e inference cap: nothing starts, all 12 listed, INCOMPLETE
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 OK
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc1545 OK
+block 0 PHerc0009B mean=139.5 D(declared,published)=0.7523 D(zscore,published)=1.0000 infer_s=2 bytes=61501142
+block 1 PHerc0125 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 infer_s=3 bytes=146067960
+block 3 PHerc0343P mean=87.5 D(declared,published)=0.9950 D(zscore,published)=1.0000 infer_s=4 bytes=243897349
+block 4 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=6 bytes=343086227
+block 5 PHerc0009B mean=139.5 D(declared,published)=0.7527 D(zscore,published)=1.0000 infer_s=7 bytes=407361553
+block 6 PHerc0125 mean=87.5 D(declared,published)=0.9950 D(zscore,published)=1.0000 infer_s=8 bytes=507176649
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=10 bytes=591742650
+block 9 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=11 bytes=707710194
+block 10 PHerc0009B mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 infer_s=13 bytes=805538672
+block 11 PHerc0125 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 infer_s=14 bytes=904727660
+OUTCOME: {"reproduction": "INCOMPLETE", "specific": "INCOMPLETE"}
+--- case redirect on one scan's CT chunks: rows=10 not_reached=2 dropped=[] ledger=904727660 served=904727660 27s outcome={"reproduction": "INCOMPLETE", "reproduction_info": {"scored": 10, "expected": 12}, "specific": "INCOMPLETE", "specific_info": {"scored": 10, "expected": 12}}
+PASS e2e module refuses the redirect: affected blocks not scored and named, others scored, Location never requested, refused_redirect in the ledger
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 OK
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc1545 OK
+block 0 PHerc0009B mean=139.5 D(declared,published)=0.7523 D(zscore,published)=1.0000 infer_s=1 bytes=61501142
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=3 bytes=252967962
+block 3 PHerc0343P mean=87.5 D(declared,published)=0.9950 D(zscore,published)=1.0000 infer_s=4 bytes=350797346
+block 4 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=5 bytes=449986224
+block 5 PHerc0009B mean=139.5 D(declared,published)=0.7527 D(zscore,published)=1.0000 infer_s=6 bytes=514261550
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=8 bytes=651259016
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=9 bytes=735825012
+block 9 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=10 bytes=851792556
+block 10 PHerc0009B mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 infer_s=11 bytes=949621034
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "INCOMPLETE"}
+--- case gzip on one scan's published chunks: rows=9 not_reached=3 dropped=[] ledger=1025121506 served=1025121506 24s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "INCOMPLETE", "specific_info": {"scored": 9, "expected": 12}}
+PASS e2e module refuses Content-Encoding: affected blocks not scored and named, refused_content_encoding in the ledger
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 OK
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc1545 OK
+block 0 PHerc0009B mean=139.5 D(declared,published)=0.7523 D(zscore,published)=1.0000 infer_s=1 bytes=61501146
+block 1 PHerc0125 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 infer_s=3 bytes=146067964
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=4 bytes=262034312
+block 3 PHerc0343P mean=87.5 D(declared,published)=0.9950 D(zscore,published)=1.0000 infer_s=5 bytes=359863696
+block 4 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=7 bytes=459052574
+block 5 PHerc0009B mean=139.5 D(declared,published)=0.7527 D(zscore,published)=1.0000 infer_s=8 bytes=523327900
+block 6 PHerc0125 mean=87.5 D(declared,published)=0.9950 D(zscore,published)=1.0000 infer_s=9 bytes=623142996
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=11 bytes=684639990
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=12 bytes=769205986
+block 9 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=14 bytes=885173530
+block 10 PHerc0009B mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 infer_s=15 bytes=983002008
+block 11 PHerc0125 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 infer_s=16 bytes=1082190996
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT SPECIFIC"}
+--- case 503 then 200 on a CT .zarray: rows=12 not_reached=0 dropped=[] ledger=1082190996 served=1082190996 32s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT SPECIFIC", "specific_info": {"blocks_with_margin": 0, "diffs": [0.0, 0.0, 0.0, 0.0, 0.0, 0
+PASS e2e module retries a 503, every attempt charged: run completes, retry event recorded, ledger equals the server's payload
+checkpoint loaded
+identity PHerc0009B DROPPED
+identity PHerc0125 DROPPED
+identity PHerc0175A DROPPED
+identity PHerc0343P DROPPED
+identity PHerc1545 DROPPED
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "INCOMPLETE"}
+--- case host not on the allow-list: rows=0 not_reached=12 dropped=['PHerc0009B', 'PHerc0125', 'PHerc0175A', 'PHerc0343P', 'PHerc1545'] ledger=None served=0 1s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "INCOMPLETE", "specific_info": {"scored": 0, "expected": 12}}
+PASS e2e module refuses a host off the allow-list: every scan dropped with the refusal named, the other server received 0 requests, 0 bytes in the ledger
+{'run': 'REFUSED: NETBUDGET_TEST_HOSTS is set: not a real run'}
+--- case real mode while NETBUDGET_TEST_HOSTS is set: rows=0 not_reached=0 dropped=[] ledger=None served=0 0s outcome={"run": "REFUSED: NETBUDGET_TEST_HOSTS is set: not a real run"}
+PASS e2e assert_real_run_env refuses (NETBUDGET_TEST_HOSTS set), nothing requested, outcome REFUSED
+checkpoint loaded
+identity PHerc0175A OK
+identity PHerc0343P OK
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=1 bytes=84567344
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=2 bytes=200533692
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=3 bytes=262030686
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT RUN (no contrast arm)"}
+--- case first run in a directory: rows=3 not_reached=0 dropped=[] ledger=262030686 served=262030686 7s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT RUN (no contrast arm)"}
+{'run': 'REFUSED: a ledger exists in the output directory: one run per directory'}
+--- case second run in the same directory: rows=0 not_reached=0 dropped=[] ledger=262030686 served=0 0s outcome={"run": "REFUSED: a ledger exists in the output directory: one run per directory"}
+PASS e2e second run in the same output directory is refused
+PASS real mode in a clean process: assert_real_run_env passes and records exactly the two S3 hosts before anything else runs; no request to the stand-in
+{'run': 'REFUSED: environment differs from the pins', 'mismatch': {'scipy': ('0.0', '1.18.1')}}
+--- case environment mismatch, no flag: rows=0 not_reached=0 dropped=[] ledger=None served=0 0s outcome={"run": "REFUSED: environment differs from the pins", "mismatch": {"scipy": ["0.0", "1.18.1"]}}
+PASS e2e environment mismatch refuses to run, no request made
+checkpoint loaded
+identity PHerc0175A OK
+identity PHerc0343P OK
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=1 bytes=84567344
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=2 bytes=200533692
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=3 bytes=262030686
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT RUN (no contrast arm)"}
+--- case environment mismatch with --allow-env-mismatch: rows=3 not_reached=0 dropped=[] ledger=262030686 served=262030686 7s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT RUN (no contrast arm)"}
+PASS e2e --allow-env-mismatch runs and records the mismatch
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 DROPPED
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc1545 OK
+block 0 PHerc0009B mean=139.5 D(declared,published)=0.7523 D(zscore,published)=1.0000 infer_s=1 bytes=61501143
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=3 bytes=177467491
+block 3 PHerc0343P mean=87.5 D(declared,published)=0.9950 D(zscore,published)=1.0000 infer_s=4 bytes=275296875
+block 4 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=6 bytes=374485753
+block 5 PHerc0009B mean=139.5 D(declared,published)=0.7527 D(zscore,published)=1.0000 infer_s=7 bytes=438761079
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=8 bytes=500258073
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=10 bytes=584824069
+block 9 PHerc1545 mean=39.5 D(declared,published)=0.0000 D(zscore,published)=1.0000 infer_s=11 bytes=700791613
+block 10 PHerc0009B mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 infer_s=13 bytes=798620091
+OUTCOME: {"reproduction": "INCOMPLETE", "specific": "INCOMPLETE"}
+--- case identity mismatch on one scan: rows=9 not_reached=3 dropped=['PHerc0125'] ledger=798620091 served=798620091 25s outcome={"reproduction": "INCOMPLETE", "reproduction_info": {"scored": 9, "expected": 12}, "specific": "INCOMPLETE", "specific_info": {"scored": 9, "expected": 12}}
+PASS e2e identity mismatch drops that scan only; its blocks listed; INCOMPLETE
+checkpoint loaded
+identity PHerc0175A OK
+identity PHerc0343P OK
+block 8 PHerc0343P mean=87.5 D(declared,published)=0.9947 D(zscore,published)=1.0000 infer_s=1 bytes=84567340
+block 2 PHerc0175A mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 infer_s=2 bytes=200533688
+block 7 PHerc0175A mean=139.5 D(declared,published)=0.7536 D(zscore,published)=1.0000 infer_s=3 bytes=262030682
+OUTCOME: {"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT RUN (no contrast arm)"}
+--- case resolution stored as integer: rows=3 not_reached=0 dropped=[] ledger=262030682 served=262030682 8s outcome={"reproduction": "NOT CHECKED (no reference given)", "specific": "NOT RUN (no contrast arm)"}
+PASS e2e resolution as integer or string both pass identity
+
+DRY TEST repeat run: 74 passed, 0 failed, 234 s
+# exit status 0; finished 2026-11-30 19:52:03 IST

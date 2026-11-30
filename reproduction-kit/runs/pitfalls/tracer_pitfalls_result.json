@@ -1,0 +1,151 @@
+{
+ "1_2_grids": {
+  "no_grid": {
+   "name": "no_grid",
+   "command": "OMP_NUM_THREADS=1 <tool> -v <pred> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+   "params": {
+    "mode": "seed",
+    "cache_size": 2000000000,
+    "generations": 30,
+    "thread_limit": 1
+   },
+   "exit_code": 0,
+   "wall_s": 6.7,
+   "patch_directory_written": true,
+   "messages": [
+    "min_area_cm: 0.3"
+   ]
+  },
+  "empty_grid_dir": {
+   "name": "empty_grid_dir",
+   "command": "OMP_NUM_THREADS=1 <tool> -v <pred> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+   "params": {
+    "mode": "seed",
+    "cache_size": 2000000000,
+    "generations": 30,
+    "thread_limit": 1,
+    "normal_grid_path": "<empty grid dir>"
+   },
+   "exit_code": 0,
+   "wall_s": 14.2,
+   "patch_directory_written": true,
+   "messages": [
+    "min_area_cm: 0.3",
+    "Loaded normal grid level 0 (coordinate_scale=1, output_spiral_step=20)"
+   ]
+  },
+  "max_abs_difference_voxels": 9.1640625,
+  "identical": false
+ },
+ "3_min_area": {
+  "default": {
+   "name": "small_default_min_area",
+   "command": "OMP_NUM_THREADS=1 <tool> -v <pred> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+   "params": {
+    "mode": "seed",
+    "cache_size": 2000000000,
+    "generations": 2,
+    "thread_limit": 1
+   },
+   "exit_code": 0,
+   "wall_s": 0.1,
+   "patch_directory_written": false,
+   "messages": [
+    "min_area_cm: 0.3",
+    "discarding generated surface because area_cm2 0.000351551 is below min_area_cm 0.3"
+   ]
+  },
+  "min_area_cm_0": {
+   "name": "small_min_area_0",
+   "command": "OMP_NUM_THREADS=1 <tool> -v <pred> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+   "params": {
+    "mode": "seed",
+    "cache_size": 2000000000,
+    "generations": 2,
+    "thread_limit": 1,
+    "min_area_cm": 0
+   },
+   "exit_code": 0,
+   "wall_s": 0.1,
+   "patch_directory_written": true,
+   "messages": [
+    "min_area_cm: 0",
+    "saving <out>/small_min_area_0/out/auto_grown_20261129172844140"
+   ]
+  }
+ },
+ "4_repeatability": {
+  "single_thread": [
+   {
+    "name": "single_thread_run_a",
+    "command": "OMP_NUM_THREADS=1 <tool> -v <pred> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+    "params": {
+     "mode": "seed",
+     "cache_size": 2000000000,
+     "generations": 30,
+     "thread_limit": 1
+    },
+    "exit_code": 0,
+    "wall_s": 6.6,
+    "patch_directory_written": true,
+    "messages": [
+     "min_area_cm: 0.3"
+    ]
+   },
+   {
+    "name": "single_thread_run_b",
+    "command": "OMP_NUM_THREADS=1 <tool> -v <pred> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+    "params": {
+     "mode": "seed",
+     "cache_size": 2000000000,
+     "generations": 30,
+     "thread_limit": 1
+    },
+    "exit_code": 0,
+    "wall_s": 6.5,
+    "patch_directory_written": true,
+    "messages": [
+     "min_area_cm: 0.3"
+    ]
+   }
+  ],
+  "single_thread_max_abs_difference_voxels": 0.0,
+  "four_threads": [
+   {
+    "name": "four_threads_run_a",
+    "command": "OMP_NUM_THREADS=4 <tool> -v <pred> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+    "params": {
+     "mode": "seed",
+     "cache_size": 2000000000,
+     "generations": 30,
+     "thread_limit": 4
+    },
+    "exit_code": 0,
+    "wall_s": 2.8,
+    "patch_directory_written": true,
+    "messages": [
+     "min_area_cm: 0.3",
+     "WARNING: --rng-seed is only repeatable single-threaded, but running with 4 threads; set \"thread_limit\": 1 or OMP_NUM_THREADS=1."
+    ]
+   },
+   {
+    "name": "four_threads_run_b",
+    "command": "OMP_NUM_THREADS=4 <tool> -v <pred> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+    "params": {
+     "mode": "seed",
+     "cache_size": 2000000000,
+     "generations": 30,
+     "thread_limit": 4
+    },
+    "exit_code": 0,
+    "wall_s": 2.6,
+    "patch_directory_written": true,
+    "messages": [
+     "min_area_cm: 0.3",
+     "WARNING: --rng-seed is only repeatable single-threaded, but running with 4 threads; set \"thread_limit\": 1 or OMP_NUM_THREADS=1."
+    ]
+   }
+  ],
+  "four_threads_max_abs_difference_voxels": 130.4404296875
+ }
+}

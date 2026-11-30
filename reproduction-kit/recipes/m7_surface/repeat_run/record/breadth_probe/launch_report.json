@@ -1,0 +1,87 @@
+{
+ "stage": "probe",
+ "launcher_sha256": "4d4dc28c771f0284bc4e41a7f0373053fdab4fe6df151428d15b92200f6d833b",
+ "manifest_hashes": {
+  "reproduce_breadth_run.py": "ae1acb219f12f1959fb5f7651868f03f8a19f320ea566239251052ced518fbbf",
+  "launch_breadth_run.py": "4d4dc28c771f0284bc4e41a7f0373053fdab4fe6df151428d15b92200f6d833b",
+  "dry_test_breadth_run.py": "6bf6b9358e50dce65eef0effb9780ee764df53e4e74ce4d82e7e27124da455fc",
+  "ledger/netbudget_v21.py": "e4494d878040e3aa836e9d352cce3f2824e41dcff7cf1fe518aeb869b5fad8bb",
+  "ledger/netbudget_suite.py": "d7b247f8b78a65543ee0c3e0ac7752fbef8c4300bce3f30d1e292d4c53644b4e",
+  "ledger/netbudget_v21_test.py": "a19d7aac9a04ae1142f09172c10b28aea79cf708bd9a00814909d72e2a46cd51",
+  "ledger/rx_backstop.py": "592329f3ba711ca2a8fcfeb021783a948f8da748ebb83e100f7cf04576348019"
+ },
+ "manifest_stamp": "2026-11-30 08:52:11 IST",
+ "effective_allow_list": [
+  "vesuvius-challenge-open-data.s3.amazonaws.com",
+  "vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com"
+ ],
+ "standin": false,
+ "cap_bytes": 1000000000,
+ "started": "2026-11-30 09:46:10 IST",
+ "ended": "2026-11-30 09:49:48 IST",
+ "wall_s": 218.7,
+ "exit_code": 0,
+ "backstop": {
+  "iface": "eth0",
+  "backstop_cap": 1150000000,
+  "cap_basis": "remaining budget 1000000000",
+  "interval_s": 0.5,
+  "interval_clamped": false,
+  "interface_delta_bytes": 818323818,
+  "peak_delta_seen": 816203102,
+  "ledger_total_start": 0,
+  "ledger_total_end": 803664662,
+  "ledger_growth_bytes": 803664662,
+  "interface_over_ledger": 1.0182,
+  "ratio_in_expected_range": true,
+  "ratio_note": null,
+  "killed": false,
+  "rc": 0,
+  "seconds": 218.64,
+  "cmd": [
+   "python",
+   "-I",
+   "reproduce_breadth_run.py",
+   "--stage",
+   "probe",
+   "--out",
+   "breadth_probe_20261130_094609",
+   "--cap",
+   "1000000000"
+  ]
+ },
+ "script_outcome": {
+  "stage": "probe",
+  "status": "OK",
+  "blocks": 22,
+  "no_bright": 13,
+  "dropped": 0,
+  "not_probed": 0,
+  "derived_total_bytes": 1713636328,
+  "run_cap_bytes": 1885000000,
+  "blocks_sha256": "9eb757f9c7852d05f599f132c6fbce176e34a0267a6a025e4377aaa691a7a01e",
+  "budget_sha256": "57ae28a723578e8f49f54969317ea0ca1d60d2dd07c948db59134012d43c41d5"
+ },
+ "ledger_bytes": 803664662,
+ "pass_table": [
+  {
+   "check": "ledger total within the explicit cap",
+   "passed": true,
+   "ledger": 803664662,
+   "cap": 1000000000
+  },
+  {
+   "check": "backstop did not kill the run",
+   "passed": true
+  },
+  {
+   "check": "interface delta / ledger growth between 1.00 and 1.15 (reported; refusals and small runs inflate it)",
+   "passed": true,
+   "ratio": 1.0182,
+   "interface_delta": 818323818,
+   "ledger_growth": 803664662
+  }
+ ],
+ "child_stdout_tail": " 1885000000, \"blocks_sha256\": \"9eb757f9c7852d05f599f132c6fbce176e34a0267a6a025e4377aaa691a7a01e\", \"budget_sha256\": \"57ae28a723578e8f49f54969317ea0ca1d60d2dd07c948db59134012d43c41d5\"}\n{\"iface\": \"eth0\", \"backstop_cap\": 1150000000, \"cap_basis\": \"remaining budget 1000000000\", \"interval_s\": 0.5, \"interval_clamped\": false, \"interface_delta_bytes\": 818323818, \"peak_delta_seen\": 816203102, \"ledger_total_start\": 0, \"ledger_total_end\": 803664662, \"ledger_growth_bytes\": 803664662, \"interface_over_ledger\": 1.0182, \"ratio_in_expected_range\": true, \"ratio_note\": null, \"killed\": false, \"rc\": 0, \"seconds\": 218.64, \"cmd\": [\"python\", \"-I\", \"reproduce_breadth_run.py\", \"--stage\", \"probe\", \"--out\", \"breadth_probe_20261130_094609\", \"--cap\", \"1000000000\"]}\n",
+ "child_stderr_tail": ""
+}

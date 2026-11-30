@@ -1,0 +1,5 @@
+# runs/pitfalls/tracer_pitfalls_result.json
+## generations 2, min_area_cm 0
+exit code 0; wall 0.1 s; patch directory written: True
+tool message: min_area_cm: 0
+tool message: saving <out>/small_min_area_0/out/auto_grown_20261129172844140

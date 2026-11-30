@@ -1,0 +1,1 @@
+Default: exit 0, no patch directory, and the message 'discarding generated surface because area_cm2 0.000351551 is below min_area_cm 0.3'. With min_area_cm 0: exit 0 and a saved patch. Treat 'exit 0 and no patch directory' as its own ending.

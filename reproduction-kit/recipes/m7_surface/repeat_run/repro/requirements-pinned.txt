@@ -1,0 +1,10 @@
+# repeat run environment (Python 3.13.18, Linux x86-64, CPU only). Install order:
+#   python3.13 -m venv v && v/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+#   v/bin/pip install -r requirements-pinned.txt
+#   v/bin/pip install --no-deps dynamic-network-architectures==0.4.4
+# requests and urllib3 are the dependencies of ledger/netbudget_v21.py. Licences: requests Apache-2.0, urllib3 MIT, others as in the initial reproduction run kit.
+numpy==2.5.5
+scipy==1.18.1
+numcodecs==0.17.1
+requests==2.34.2
+urllib3==2.8.0

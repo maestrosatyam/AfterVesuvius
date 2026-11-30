@@ -1,0 +1,624 @@
+# dry test breadth run, started 2026-11-30 19:52:03 IST; tree sha256 (decoded archive) 8a729e99d9dc8c77b7d4848e7dfc11375735215d8a7208b33e724e89b5893643
+# python 3.13.18; torch 2.15.0+cpu numpy 2.5.5 scipy 1.18.1 numcodecs 0.17.1 requests 2.34.2 urllib3 2.8.0; CPU: Intel(R) Xeon(R) Processor @ 2.30GHz
+PASS scan list file is the fixed one (sha256 0953e85237f998f6...)
+PASS script table equals the list file: 35 scans, volume folders and levels identical
+PASS table: 24 level-0 and 11 level-2 scans, 30 scrolls, sorted by (scroll, stamp), no duplicates, stamp = prefix of the volume folder
+PASS table excludes the five scans that gave initial reproduction run blocks and the mirrored PHercParis4
+PASS table includes PHerc0500P2 (two scans), PHerc1447 and PHercMANBp
+PASS identity ok on a good record (resolution as string and as integer)
+PASS identity rejects wrong volume / level / TTA / shape / threshold / topo / coarse shape / small volume / dtype / empty
+PASS pins match this environment
+PASS pins mismatch is detected
+PASS choose_block: no bright candidate gives None (near, dark and between only)
+PASS choose_block: odd count picks the middle one, even count the LOWER median
+PASS choose_block: stratum bright means strictly above 120
+PASS choose_block: ties by lowest (z, y, x) of the context origin
+PASS choose_block ignores non-bright candidates when counting the median
+PASS derive_budget: CT + re-read of chunks with index sum % 8 == 0 + 2 x published + 100 KB per scan
+PASS derive_budget: run cap is 1.1 x total rounded up to the next million bytes
+PASS derive_budget: 35 blocks of 35 uncompressed chunks (5 of them re-read) sit near the repeat run figure (about 3 GB derived, cap below the 4 GB ceiling)
+PASS block_class: boundaries (Dice(declared,zscore) 0.95 is INDISTINGUISHABLE, 0.9499 distinguishable; match 0.99 inclusive)
+PASS stage CONSISTENT: every distinguishable block agrees with per-patch z-score
+PASS stage MIXED: one agrees with declared normalisation block
+PASS stage CONSISTENT with an INDISTINGUISHABLE (run) block present (it is not distinguishable, not an exception)
+PASS stage MIXED: one OTHER block with 4 of 5 blocks matching (runner valid fraction exactly 0.8)
+PASS stage INCONCLUSIVE (runner): fewer than 80 % of counted blocks have a Dice >= 0.99 against the published mask
+PASS stage INCONCLUSIVE (no distinguishable block)
+PASS stage INCONCLUSIVE when no block is counted (empty, or only blocks below 1,000 positives)
+PASS a block below 1,000 positives in every arm is not counted (and cannot make the stage MIXED)
+PASS ledger module known-answer suite passes on the copied module (32 cases)
+PASS module identity: version 2.1, file hash is the published one
+PASS re-read of a changed chunk raises ChunkChanged
+PASS re-read of unchanged chunks passes and counts
+PASS object_size: HEAD gives the exact chunk size and adds 0 bytes to the ledger
+PASS object_size: HEAD refused (405) falls back to the raw chunk size for an uncompressed array
+PASS object_size: fallback for a compressed array is the worst-case bound
+PASS object_size: compressed chunk size from HEAD equals the served body; an absent chunk counts as 600
+PASS launcher refuses to run without a manifest
+PASS launcher refuses when the dry test did not pass
+{"exit_code": 0, "outcome": {"stub": "done"}}
+PASS launcher passes the stage to the script, runs it inside rx_backstop: exit 0, not killed, cap 1.1 x remaining + 50 MB for the same explicit cap, ledger named for the stage
+PASS launch report: ledger bytes equal the server's payload, interface/ledger ratio >= 1, hashes of all listed files, IST stamps, pass table
+PASS launcher passes stage, out, cap and the script arguments to the script in order, then the stand-in switches
+PASS launch and backstop reports hold no absolute paths
+PASS launcher refuses a second launch in the same directory
+Launcher of breadth run (hash-then-run), one launch per stage.
+
+  launch_breadth_run.py --write-manifest                                       after the offline dry test passed: records the sha256 of every listed file
+  launch_breadth_run.py --stage probe|run --out DIR --cap N [-- script args]   the real launch; --cap is required (no default)
+
+Order: (1) every listed file must match BREADTH_RUN_MANIFEST.json (written only after the dry test passed), else REFUSED, before anything else;
+(2) netbudget_v21.assert_real_run_env() (refuses test hosts) and the effective allow-list is recorded; (3) a second run in the same output
+directory is refused; (4) reproduce_breadth_run.py runs inside rx_backstop (cap = 1.1 x the remaining budget + 50 MB, the SAME explicit cap number
+as the module's cap, interval 0.5 s, interface eth0) in isolated mode; (5) launch_report.json records launcher and script hashes, IST stamps,
+the module's ledger summary, the backstop report (paths reduced to base names) and the pass table.
+Stand-in mode for the dry test only: --standin PORT (loopback server; NETBUDGET_TEST_HOSTS must be set by the caller).
+
+Launcher of breadth run (hash-then-run), one launch per stage.
+
+  launch_breadth_run.py --write-manifest                                       after the offline dry test passed: records the sha256 of every listed file
+  launch_breadth_run.py --stage probe|run --out DIR --cap N [-- script args]   the real launch; --cap is required (no default)
+
+Order: (1) every listed file must match BREADTH_RUN_MANIFEST.json (written only after the dry test passed), else REFUSED, before anything else;
+(2) netbudget_v21.assert_real_run_env() (refuses test hosts) and the effective allow-list is recorded; (3) a second run in the same output
+directory is refused; (4) reproduce_breadth_run.py runs inside rx_backstop (cap = 1.1 x the remaining budget + 50 MB, the SAME explicit cap number
+as the module's cap, interval 0.5 s, interface eth0) in isolated mode; (5) launch_report.json records launcher and script hashes, IST stamps,
+the module's ledger summary, the backstop report (paths reduced to base names) and the pass table.
+Stand-in mode for the dry test only: --standin PORT (loopback server; NETBUDGET_TEST_HOSTS must be set by the caller).
+
+PASS launcher without --cap, or without a valid --stage, prints the usage and runs nothing
+PASS launcher refuses when a listed file differs from the manifest, before anything else (no directory created)
+PASS launcher: assert_real_run_env refuses a real-mode launch while NETBUDGET_TEST_HOSTS is set (module's own refusal)
+PASS independent expectation: bright blocks exist for the A, B, C, D, T kinds only (25), none for N, Z, Y; X is bright but fails identity
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0175B 20250521125822 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0211 20250821151803 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0257 20250821151750 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+identity PHerc0268 20251110183117 DROPPED
+probe PHerc0306B 20250521133212 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0332 20251211183505 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0343 20250521140437 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0358 20250821151737 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0483A 20250521140913 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0483B 20251124083638 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0490A 20250521151210 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0490B 20250521151215 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0500P2 20250526151718 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0500P2 20250820143440 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0800 20250521135224 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0813 20250821151723 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0814 20250804134230 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0814 20260309142202 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+identity PHerc0826 20250821151701 DROPPED
+probe PHerc0841 20250821151531 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0841 20260319124803 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0846A 20250728152254 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0846A 20260319102732 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0846B 20250804142305 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc1203 20250820131727 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1203 20260319130212 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1218 20250521120456 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1299 20260309130042 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1447 20250521151220 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc1451 20260319101107 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHercMAN5 20260311104824 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHercMANB 20260323091048 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHercMANBp 20251216152116 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 25, "no_bright": 8, "dropped": 2, "not_probed": 0, "derived_total_bytes": 1706452052, "run_cap_bytes": 1878000000, "blocks_sha256": "fcbd8bb55f0c76e721ae722d267ed9952ec82ed5c25cc2c18d19f5cfe3648208", "budget_sha256": "d7f3eb900b0e5c76392091506a2bd1b587e89cf61d81068852dc052667adf592"}
+--- probe case full probe (35 scans): status=COMPLETE blocks=25 ledger=415266398 served=415266398 20s outcome={"stage": "probe", "status": "OK", "blocks": 25, "no_bright": 8, "dropped": 2, "not_probed": 0, "derived_total_bytes": 1706452052, "run_cap_bytes": 1878000000, "blocks_sha256": "fcbd8bb55f0c76e721ae72
+PASS probe runs without error; status COMPLETE; 25 blocks, 8 scans with no bright candidate, 2 dropped for identity, 0 not probed
+PASS every chosen block equals the independent expectation (lower median of the bright candidates, ties by lowest origin)
+PASS constant-coarse scans (every bright candidate ties on the mean) get the candidate with the lowest (z, y, x) origin, among more than one candidate
+PASS no-bright scans are labelled INDISTINGUISHABLE (no bright candidate; not run) and are exactly the N, Z, Y scans
+PASS identity-failed scans (kind X) are dropped and named; no substitution
+PASS probe ledger equals the server's payload; every request is in the ledger (GET and HEAD); no refusals or retries
+PASS HEAD requests cost 0 ledger bytes: the ledger's 'head_ct' and 'head_pred' notes hold bytes 0 and positive request counts
+PASS derived total equals the first-principles sum (CT chunks, re-reads of index-sum % 8 chunks, 2 x published, 100 KB per scan)
+PASS run cap = 1.1 x derived total rounded up to the next million; status OK; below the 4 GB ceiling; all sizes from HEAD (no fallback)
+PASS budget file pins the blocks file by sha256; the observed outcome carries both hashes
+PASS blocks file carries the coarse chunk hashes, probe chunks and candidate counts by stratum for every probed scan
+PASS probe stage needs no checkpoint and loads no model: it ran without --ckpt/--plans and observed.json has no inference time
+PASS e2e probe cap: the stage cap was the explicit 1,000,000,000 and the ledger stayed under it
+OUTCOME: {"stage": "probe", "status": "INCOMPLETE PROBE", "blocks": 0, "no_bright": 0, "dropped": 0, "not_probed": 35, "derived_total_bytes": 0, "run_cap_bytes": 0, "blocks_sha256": "14a3b0aba0ebd4edb00c44db67e5d8f68e8280a3b3861c24dec0bef3b4b9c355", "budget_sha256": "a10a1fcdd02e2406c623d7564ed6ea294ef338248a731318f0eb933e4ec71d24"}
+--- probe case probe cap 5 MB: status=INCOMPLETE blocks=0 ledger=4195170 served=4195170 0s outcome={"stage": "probe", "status": "INCOMPLETE PROBE", "blocks": 0, "no_bright": 0, "dropped": 0, "not_probed": 35, "derived_total_bytes": 0, "run_cap_bytes": 0, "blocks_sha256": "14a3b0aba0ebd4edb00c44db67
+PASS probe byte cap: clean stop, ledger never over the cap, scans not probed are listed, status INCOMPLETE, budget status INCOMPLETE PROBE
+{'run': 'REFUSED: probe cap 2000000000 is above the fixed maximum 1000000000'}
+--- probe case probe cap above the maximum: status=None blocks=None ledger=None served=0 0s outcome={"run": "REFUSED: probe cap 2000000000 is above the fixed maximum 1000000000"}
+PASS probe refuses a cap above the fixed maximum, nothing requested
+probe PHerc0139 20250728140407 DROPPED ContentEncodingRefused
+probe PHerc0175B 20250521125822 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0211 20250821151803 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0257 20250821151750 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+identity PHerc0268 20251110183117 DROPPED
+probe PHerc0306B 20250521133212 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0332 20251211183505 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0343 20250521140437 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0358 20250821151737 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0483A 20250521140913 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0483B 20251124083638 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0490A 20250521151210 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0490B 20250521151215 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0500P2 20250526151718 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0500P2 20250820143440 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0800 20250521135224 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0813 20250821151723 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0814 20250804134230 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0814 20260309142202 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+identity PHerc0826 20250821151701 DROPPED
+probe PHerc0841 20250821151531 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0841 20260319124803 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0846A 20250728152254 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0846A 20260319102732 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0846B 20250804142305 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc1203 20250820131727 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1203 20260319130212 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1218 20250521120456 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1299 20260309130042 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1447 20250521151220 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc1451 20260319101107 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHercMAN5 20260311104824 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHercMANB 20260323091048 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHercMANBp 20251216152116 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 24, "no_bright": 8, "dropped": 3, "not_probed": 0, "derived_total_bytes": 1634369190, "run_cap_bytes": 1798000000, "blocks_sha256": "45fede8f0e3496e4f47f38a8254641cd0bf4553bb9b1de63949d1a0c20a31b92", "budget_sha256": "c10614ccce8f54edc8d42885c13a3cdadb4b1bf9c487a23e462360de64c109f3"}
+--- probe case gzip on one scan's coarse chunks: status=COMPLETE blocks=24 ledger=402686486 served=402686486 18s outcome={"stage": "probe", "status": "OK", "blocks": 24, "no_bright": 8, "dropped": 3, "not_probed": 0, "derived_total_bytes": 1634369190, "run_cap_bytes": 1798000000, "blocks_sha256": "45fede8f0e3496e4f47f38
+PASS module refuses Content-Encoding on one scan's coarse chunks: that scan dropped with the refusal named, the other 34 handled as before, event in the ledger
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0175B 20250521125822 DROPPED RedirectRefused
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0211 20250821151803 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0257 20250821151750 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+identity PHerc0268 20251110183117 DROPPED
+probe PHerc0306B 20250521133212 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0332 20251211183505 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0343 20250521140437 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0358 20250821151737 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0483A 20250521140913 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0483B 20251124083638 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0490A 20250521151210 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0490B 20250521151215 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0500P2 20250526151718 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0500P2 20250820143440 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0800 20250521135224 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0813 20250821151723 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0814 20250804134230 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0814 20260309142202 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+identity PHerc0826 20250821151701 DROPPED
+probe PHerc0841 20250821151531 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0841 20260319124803 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0846A 20250728152254 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0846A 20260319102732 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0846B 20250804142305 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc1203 20250820131727 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1203 20260319130212 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1218 20250521120456 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1299 20260309130042 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1447 20250521151220 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc1451 20260319101107 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHercMAN5 20260311104824 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHercMANB 20260323091048 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHercMANBp 20251216152116 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 24, "no_bright": 8, "dropped": 3, "not_probed": 0, "derived_total_bytes": 1637134340, "run_cap_bytes": 1801000000, "blocks_sha256": "e2f0e24807deb629688c66727252b2c766d3b1be14629af66f2c01012b2aff96", "budget_sha256": "68b0e4efa75ec87a7d6fdbcfd003c6763a55ca048711faf0b33892e6940cfbad"}
+--- probe case redirect on a HEAD of one scan's published chunks: status=COMPLETE blocks=24 ledger=415266398 served=415266398 17s outcome={"stage": "probe", "status": "OK", "blocks": 24, "no_bright": 8, "dropped": 3, "not_probed": 0, "derived_total_bytes": 1637134340, "run_cap_bytes": 1801000000, "blocks_sha256": "e2f0e24807deb629688c66
+PASS module refuses a redirect on HEAD: the scan is dropped with RedirectRefused named, Location never requested, refused/redirect recorded in the ledger
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0175B 20250521125822 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0211 20250821151803 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0257 20250821151750 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+identity PHerc0268 20251110183117 DROPPED
+probe PHerc0306B 20250521133212 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0332 20251211183505 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0343 20250521140437 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0358 20250821151737 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0483A 20250521140913 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0483B 20251124083638 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0490A 20250521151210 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0490B 20250521151215 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0500P2 20250526151718 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0500P2 20250820143440 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0800 20250521135224 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0813 20250821151723 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0814 20250804134230 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0814 20260309142202 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+identity PHerc0826 20250821151701 DROPPED
+probe PHerc0841 20250821151531 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0841 20260319124803 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0846A 20250728152254 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0846A 20260319102732 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0846B 20250804142305 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc1203 20250820131727 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1203 20260319130212 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1218 20250521120456 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1299 20260309130042 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1447 20250521151220 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc1451 20260319101107 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHercMAN5 20260311104824 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHercMANB 20260323091048 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHercMANBp 20251216152116 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 25, "no_bright": 8, "dropped": 2, "not_probed": 0, "derived_total_bytes": 2005935520, "run_cap_bytes": 2207000000, "blocks_sha256": "fcbd8bb55f0c76e721ae722d267ed9952ec82ed5c25cc2c18d19f5cfe3648208", "budget_sha256": "c24fc4b18dc11ee28e6bcb3999d47f3253920b7012a50c31647a12245714dd1e"}
+--- probe case HEAD not supported (405): status=COMPLETE blocks=25 ledger=415266398 served=415266398 7s outcome={"stage": "probe", "status": "OK", "blocks": 25, "no_bright": 8, "dropped": 2, "not_probed": 0, "derived_total_bytes": 2005935520, "run_cap_bytes": 2207000000, "blocks_sha256": "fcbd8bb55f0c76e721ae72
+PASS HEAD refused everywhere: sizes fall back (CT exact because uncompressed, published by the worst-case bound); status OK; fallback count recorded; derived total larger than with HEAD
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0175B 20250521125822 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0211 20250821151803 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0257 20250821151750 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+identity PHerc0268 20251110183117 DROPPED
+probe PHerc0306B 20250521133212 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0332 20251211183505 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0343 20250521140437 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0358 20250821151737 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0483A 20250521140913 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0483B 20251124083638 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0490A 20250521151210 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0490B 20250521151215 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0500P2 20250526151718 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0500P2 20250820143440 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0800 20250521135224 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc0813 20250821151723 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0814 20250804134230 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0814 20260309142202 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+identity PHerc0826 20250821151701 DROPPED
+probe PHerc0841 20250821151531 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0841 20260319124803 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0846A 20250728152254 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0846A 20260319102732 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0846B 20250804142305 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc1203 20250820131727 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1203 20260319130212 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1218 20250521120456 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc1299 20260309130042 {'bright': 0, 'near': 0, 'dark': 0} no bright candidate
+probe PHerc1447 20250521151220 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc1451 20260319101107 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHercMAN5 20260311104824 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHercMANB 20260323091048 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHercMANBp 20251216152116 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 25, "no_bright": 8, "dropped": 2, "not_probed": 0, "derived_total_bytes": 1706452052, "run_cap_bytes": 1878000000, "blocks_sha256": "fcbd8bb55f0c76e721ae722d267ed9952ec82ed5c25cc2c18d19f5cfe3648208", "budget_sha256": "87648509c4b16018305b7e93e1796122939e939c9e63be0d16f12831b61af855"}
+--- probe case 503 then 200 on a coarse .zarray: status=COMPLETE blocks=25 ledger=415266402 served=415266402 19s outcome={"stage": "probe", "status": "OK", "blocks": 25, "no_bright": 8, "dropped": 2, "not_probed": 0, "derived_total_bytes": 1706452052, "run_cap_bytes": 1878000000, "blocks_sha256": "fcbd8bb55f0c76e721ae72
+PASS module retries a 503, every attempt charged: probe completes, retry event recorded, ledger equals the server's payload
+probe PHerc0139 20250728140407 DROPPED HostNotAllowed
+probe PHerc0175B 20250521125822 DROPPED HostNotAllowed
+probe PHerc0191 20250821151635 DROPPED HostNotAllowed
+probe PHerc0211 20250821151803 DROPPED HostNotAllowed
+probe PHerc0257 20250821151750 DROPPED HostNotAllowed
+probe PHerc0268 20251110183117 DROPPED HostNotAllowed
+probe PHerc0306B 20250521133212 DROPPED HostNotAllowed
+probe PHerc0332 20251211183505 DROPPED HostNotAllowed
+probe PHerc0343 20250521140437 DROPPED HostNotAllowed
+probe PHerc0358 20250821151737 DROPPED HostNotAllowed
+probe PHerc0483A 20250521140913 DROPPED HostNotAllowed
+probe PHerc0483B 20251124083638 DROPPED HostNotAllowed
+probe PHerc0490A 20250521151210 DROPPED HostNotAllowed
+probe PHerc0490B 20250521151215 DROPPED HostNotAllowed
+probe PHerc0500P2 20250526151718 DROPPED HostNotAllowed
+probe PHerc0500P2 20250820143440 DROPPED HostNotAllowed
+probe PHerc0800 20250521135224 DROPPED HostNotAllowed
+probe PHerc0813 20250821151723 DROPPED HostNotAllowed
+probe PHerc0814 20250804134230 DROPPED HostNotAllowed
+probe PHerc0814 20260309142202 DROPPED HostNotAllowed
+probe PHerc0826 20250821151701 DROPPED HostNotAllowed
+probe PHerc0841 20250821151531 DROPPED HostNotAllowed
+probe PHerc0841 20260319124803 DROPPED HostNotAllowed
+probe PHerc0846A 20250728152254 DROPPED HostNotAllowed
+probe PHerc0846A 20260319102732 DROPPED HostNotAllowed
+probe PHerc0846B 20250804142305 DROPPED HostNotAllowed
+probe PHerc1203 20250820131727 DROPPED HostNotAllowed
+probe PHerc1203 20260319130212 DROPPED HostNotAllowed
+probe PHerc1218 20250521120456 DROPPED HostNotAllowed
+probe PHerc1299 20260309130042 DROPPED HostNotAllowed
+probe PHerc1447 20250521151220 DROPPED HostNotAllowed
+probe PHerc1451 20260319101107 DROPPED HostNotAllowed
+probe PHercMAN5 20260311104824 DROPPED HostNotAllowed
+probe PHercMANB 20260323091048 DROPPED HostNotAllowed
+probe PHercMANBp 20251216152116 DROPPED HostNotAllowed
+OUTCOME: {"stage": "probe", "status": "NO BLOCKS", "blocks": 0, "no_bright": 0, "dropped": 35, "not_probed": 0, "derived_total_bytes": 0, "run_cap_bytes": 0, "blocks_sha256": "a25298495b44ce63e01692b65a6d5f08b4c6d4ac64820739a9ebec393e5b3913", "budget_sha256": "71a1b7960a8b6690910152edafc53e5ce75d82d1dfaf73ab9ddb7efc688eda91"}
+--- probe case host not on the allow-list: status=COMPLETE blocks=0 ledger=None served=0 0s outcome={"stage": "probe", "status": "NO BLOCKS", "blocks": 0, "no_bright": 0, "dropped": 35, "not_probed": 0, "derived_total_bytes": 0, "run_cap_bytes": 0, "blocks_sha256": "a25298495b44ce63e01692b65a6d5f08b
+PASS host off the allow-list: every scan dropped with the refusal named, the other server received 0 requests, 0 bytes in the ledger, budget status NO BLOCKS
+{'run': 'REFUSED: NETBUDGET_TEST_HOSTS is set: not a real run'}
+--- probe case real mode while NETBUDGET_TEST_HOSTS is set: status=None blocks=None ledger=None served=0 0s outcome={"run": "REFUSED: NETBUDGET_TEST_HOSTS is set: not a real run"}
+PASS assert_real_run_env refuses (NETBUDGET_TEST_HOSTS set), nothing requested, outcome REFUSED
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144165786, "run_cap_bytes": 159000000, "blocks_sha256": "cec3aefd931695b0588e6409a50703b69eb894c1097fd4dcd35a84f90a3f2b65", "budget_sha256": "e6bb825b59408cda22f5b5535318593e82192efd6666013a5ccdc2b70aa59f3b"}
+--- probe case first probe in a directory: status=COMPLETE blocks=2 ledger=25167556 served=25167556 1s outcome={"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144165786, "run_cap_bytes": 159000000, "blocks_sha256": "cec3aefd931695b0588e6409a
+{'run': 'REFUSED: a ledger exists in the output directory: one run per directory'}
+--- probe case second probe in the same directory: status=COMPLETE blocks=2 ledger=25167556 served=0 0s outcome={"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144165786, "run_cap_bytes": 159000000, "blocks_sha256": "cec3aefd931695b0588e6409a
+PASS a second run in the same output directory is refused and does NOT overwrite the first run's observed.json (written to observed_refused.json)
+{'run': 'REFUSED: environment differs from the pins', 'mismatch': {'scipy': ('0.0', '1.18.1')}}
+--- probe case environment mismatch, no flag: status=None blocks=None ledger=None served=0 0s outcome={"run": "REFUSED: environment differs from the pins", "mismatch": {"scipy": ["0.0", "1.18.1"]}}
+PASS environment mismatch refuses to run, no request made
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144165786, "run_cap_bytes": 159000000, "blocks_sha256": "cec3aefd931695b0588e6409a50703b69eb894c1097fd4dcd35a84f90a3f2b65", "budget_sha256": "e6bb825b59408cda22f5b5535318593e82192efd6666013a5ccdc2b70aa59f3b"}
+--- probe case environment mismatch with --allow-env-mismatch: status=COMPLETE blocks=2 ledger=25167556 served=25167556 2s outcome={"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144165786, "run_cap_bytes": 159000000, "blocks_sha256": "cec3aefd931695b0588e6409a
+PASS --allow-env-mismatch runs and records the mismatch
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144165786, "run_cap_bytes": 159000000, "blocks_sha256": "cec3aefd931695b0588e6409a50703b69eb894c1097fd4dcd35a84f90a3f2b65", "budget_sha256": "f3b2809ea655db2bc0956c1654e932a5ef0a606d9426f8268686bcbfafd8df26"}
+--- probe case resolution stored as integer: status=COMPLETE blocks=2 ledger=25167552 served=25167552 1s outcome={"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144165786, "run_cap_bytes": 159000000, "blocks_sha256": "cec3aefd931695b0588e6409a
+PASS resolution as integer or string both pass identity
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0306B 20250521133212 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OVER CEILING", "blocks": 3, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 205762128, "run_cap_bytes": 227000000, "blocks_sha256": "c7e424af109ff8c82ab0e542131de1f4011984ab7a87e37d97497f57b0c0b6e8", "budget_sha256": "ee710b7d5bfb54da475be05fa20dad729e73c72da2aadbf2431a0648e4644952"}
+--- probe case run cap above the ceiling: status=COMPLETE blocks=3 ledger=37751334 served=37751334 2s outcome={"stage": "probe", "status": "OVER CEILING", "blocks": 3, "no_bright": 0, "dropped": 0, "not_probed": 0, "derived_total_bytes": 205762128, "run_cap_bytes": 227000000, "blocks_sha256": "c7e424af109ff8c
+PASS derived cap above the ceiling: budget status OVER CEILING (the run stage will refuse it)
+{"exit_code": 0, "outcome": {"stage": "probe", "status": "OK", "blocks": 25, "no_bright": 8, "dropped": 2, "not_probed": 0, "derived_total_bytes": 1706452052, "run_cap_bytes": 1878000000, "blocks_sha256": "fcbd8bb55f0c76e721ae722d267ed9952ec82ed5c25cc2c18d19f5cfe3648208", "budget_sha256": "d7f3eb900b0e5c76392091506a2bd1b587e89cf61d81068852dc052667adf592"}}
+PASS the real probe script through the launcher and rx_backstop (separate process, isolated mode): exit 0, not killed, outcome OK with 25 blocks, ledger equals the server's payload
+PASS launcher + script wiring: ledger file named for the stage, launch report records the stage and all hashes, backstop cap = 1.1 x the same explicit cap + 50 MB, pass table has 3 rows, no absolute paths in the reports
+PASS the script run by the launcher records its own sha256 equal to the manifest's, and the launch report's script outcome carries the two hashes the run stage needs
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0191 20250821151635 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0306B 20250521133212 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+identity PHerc0358 20250821151737 OK
+identity PHerc0483B 20251124083638 OK
+identity PHerc0490A 20250521151210 OK
+identity PHerc0500P2 20250526151718 OK
+identity PHerc0500P2 20250820143440 OK
+identity PHerc0813 20250821151723 OK
+identity PHerc0814 20250804134230 OK
+identity PHerc0814 20260309142202 OK
+identity PHerc0841 20250821151531 OK
+identity PHerc0841 20260319124803 OK
+identity PHerc0846A 20260319102732 OK
+identity PHerc0846B 20250804142305 OK
+identity PHerc1203 20260319130212 OK
+identity PHerc1218 20250521120456 OK
+identity PHerc1447 20250521151220 OK
+identity PHerc1451 20260319101107 OK
+identity PHercMANB 20260323091048 OK
+identity PHercMANBp 20251216152116 OK
+block 0 PHerc0139 20250728140407 mean=139.5 D(declared,published)=0.7525 D(zscore,published)=1.0000 D(declared,zscore)=0.7525 agrees with per-patch z-score infer_s=1 bytes=71999929
+block 1 PHerc0175B 20250521125822 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7516 D(declared,zscore)=0.7516 agrees with declared normalisation infer_s=2 bytes=141217641
+block 2 PHerc0191 20250821151635 mean=139.5 D(declared,published)=0.7521 D(zscore,published)=1.0000 D(declared,zscore)=0.7521 agrees with per-patch z-score infer_s=3 bytes=213200565
+block 3 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=4 bytes=285184233
+block 4 PHerc0306B 20250521133212 mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 D(declared,zscore)=0.7518 agrees with per-patch z-score infer_s=5 bytes=346680575
+block 5 PHerc0332 20251211183505 mean=139.5 D(declared,published)=0.8762 D(zscore,published)=0.8726 D(declared,zscore)=0.7528 OTHER infer_s=5 bytes=407952647
+block 6 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=6 bytes=469449483
+block 7 PHerc0358 20250821151737 mean=139.5 D(declared,published)=0.7524 D(zscore,published)=1.0000 D(declared,zscore)=0.7524 agrees with per-patch z-score infer_s=7 bytes=530946751
+block 8 PHerc0483B 20251124083638 mean=139.5 D(declared,published)=0.7520 D(zscore,published)=1.0000 D(declared,zscore)=0.7520 agrees with per-patch z-score infer_s=8 bytes=592443409
+block 9 PHerc0490A 20250521151210 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7525 D(declared,zscore)=0.7525 agrees with declared normalisation infer_s=8 bytes=661661121
+block 10 PHerc0500P2 20250526151718 mean=139.5 D(declared,published)=0.7520 D(zscore,published)=1.0000 D(declared,zscore)=0.7520 agrees with per-patch z-score infer_s=9 bytes=733644089
+block 11 PHerc0500P2 20250820143440 mean=87.5 D(declared,published)=0.9949 D(zscore,published)=1.0000 D(declared,zscore)=0.9949 INDISTINGUISHABLE (run) infer_s=10 bytes=805627615
+block 12 PHerc0813 20250821151723 mean=139.5 D(declared,published)=0.7521 D(zscore,published)=1.0000 D(declared,zscore)=0.7521 agrees with per-patch z-score infer_s=11 bytes=877609711
+block 13 PHerc0814 20250804134230 mean=139.5 D(declared,published)=0.8761 D(zscore,published)=0.8722 D(declared,zscore)=0.7522 OTHER infer_s=11 bytes=949367933
+block 14 PHerc0814 20260309142202 mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 D(declared,zscore)=0.7518 agrees with per-patch z-score infer_s=12 bytes=1021350393
+block 15 PHerc0841 20250821151531 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7520 D(declared,zscore)=0.7520 agrees with declared normalisation infer_s=13 bytes=1090568105
+block 16 PHerc0841 20260319124803 mean=139.5 D(declared,published)=0.7524 D(zscore,published)=1.0000 D(declared,zscore)=0.7524 agrees with per-patch z-score infer_s=14 bytes=1162551013
+block 17 PHerc0846A 20260319102732 mean=139.5 D(declared,published)=0.7530 D(zscore,published)=1.0000 D(declared,zscore)=0.7530 agrees with per-patch z-score infer_s=15 bytes=1224048307
+block 18 PHerc0846B 20250804142305 mean=139.5 D(declared,published)=0.7517 D(zscore,published)=1.0000 D(declared,zscore)=0.7517 agrees with per-patch z-score infer_s=16 bytes=1285546529
+block 19 PHerc1203 20260319130212 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=16 bytes=1357530353
+block 20 PHerc1218 20250521120456 mean=139.5 D(declared,published)=0.7525 D(zscore,published)=1.0000 D(declared,zscore)=0.7525 agrees with per-patch z-score infer_s=17 bytes=1429513493
+block 21 PHerc1447 20250521151220 mean=139.5 D(declared,published)=0.8765 D(zscore,published)=0.8721 D(declared,zscore)=0.7525 OTHER infer_s=18 bytes=1501271037
+block 22 PHerc1451 20260319101107 mean=139.5 D(declared,published)=0.7520 D(zscore,published)=1.0000 D(declared,zscore)=0.7520 agrees with per-patch z-score infer_s=19 bytes=1573254211
+block 23 PHercMANB 20260323091048 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7516 D(declared,zscore)=0.7516 agrees with declared normalisation infer_s=20 bytes=1631986163
+block 24 PHercMANBp 20251216152116 mean=139.5 D(declared,published)=0.7525 D(zscore,published)=1.0000 D(declared,zscore)=0.7525 agrees with per-patch z-score infer_s=21 bytes=1703969119
+OUTCOME: {"stage": "MIXED", "no_bright_scans": 8, "dropped_in_probe": 2, "blocks_chosen": 25, "blocks_scored": 25, "blocks_not_reached": 0}
+--- run case full run stage (25 blocks): rows=25 not_reached=0 dropped=0 ledger=1703969119 served=1703969119 47s outcome={"stage": "MIXED", "stage_info": {"scored": 25, "counted": 25, "classes": {"agrees with per-patch z-score": 15, "agrees with declared normalisation": 4, "INDISTINGUISHABLE (run)": 3, "OTHER": 3}, "runner_valid_fraction": 0.88, "distinguishable": 22}, "no_brigh
+PASS run stage: no error; 25 blocks scored; none missing, none dropped
+PASS blocks and budget files are recorded by hash in observed.json; module recorded with the published file hash and the effective allow-list
+PASS every block gets the class its synthetic kind implies (published = per-patch z-score arm: agrees with per-patch z-score; = declared-normalisation arm: agrees with declared normalisation; neither: OTHER; arms alike: INDISTINGUISHABLE)
+PASS stage outcome MIXED (agrees with declared normalisation and OTHER blocks present); counts of no-bright and dropped scans carried from the probe
+PASS clean run: ledger equals the server's payload; within the explicit cap; and within 5 % of the derived total (so the derivation, not the margin, covers the run)
+PASS ledger notes: ct, pred, meta and both re-read kinds; no refusals, retries or short reads
+PASS rows carry hashes (arm masks i, ii, published cell), re-read counts, counted flag, class, candidate counts; chunk hashes recorded
+PASS the declared-normalisation and per-patch z-score arms differ where they should (Dice(declared,zscore) < 0.95 on every non-D block) and agree on D (>= 0.95)
+PASS expected_candidate.json written
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0191 20250821151635 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0211 20250821151803 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0257 20250821151750 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0306B 20250521133212 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0343 20250521140437 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+probe PHerc0358 20250821151737 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 6, "no_bright": 1, "dropped": 0, "not_probed": 0, "derived_total_bytes": 401039900, "run_cap_bytes": 442000000, "blocks_sha256": "a6ac01dce8a32deea52fc383c7cc3997a04d3a3d6742e5936df78a1332491d02", "budget_sha256": "841c26d5c8db0dc180e49c60bab256e3c9efb7d6512cd003061d15971eac675d"}
+--- probe case probe CONSISTENT set: status=COMPLETE blocks=6 ledger=88086446 served=88086446 5s outcome={"stage": "probe", "status": "OK", "blocks": 6, "no_bright": 1, "dropped": 0, "not_probed": 0, "derived_total_bytes": 401039900, "run_cap_bytes": 442000000, "blocks_sha256": "a6ac01dce8a32deea52fc383c
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0191 20250821151635 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0306B 20250521133212 OK
+identity PHerc0343 20250521140437 OK
+identity PHerc0358 20250821151737 OK
+block 0 PHerc0139 20250728140407 mean=139.5 D(declared,published)=0.7525 D(zscore,published)=1.0000 D(declared,zscore)=0.7525 agrees with per-patch z-score infer_s=1 bytes=71986960
+block 1 PHerc0191 20250821151635 mean=139.5 D(declared,published)=0.7521 D(zscore,published)=1.0000 D(declared,zscore)=0.7521 agrees with per-patch z-score infer_s=2 bytes=143969884
+block 2 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=3 bytes=215953552
+block 3 PHerc0306B 20250521133212 mean=139.5 D(declared,published)=0.7518 D(zscore,published)=1.0000 D(declared,zscore)=0.7518 agrees with per-patch z-score infer_s=5 bytes=277449894
+block 4 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=6 bytes=338946730
+block 5 PHerc0358 20250821151737 mean=139.5 D(declared,published)=0.7524 D(zscore,published)=1.0000 D(declared,zscore)=0.7524 agrees with per-patch z-score infer_s=7 bytes=400443998
+OUTCOME: {"stage": "CONSISTENT", "no_bright_scans": 1, "dropped_in_probe": 0, "blocks_chosen": 6, "blocks_scored": 6, "blocks_not_reached": 0}
+--- run case CONSISTENT set: rows=6 not_reached=0 dropped=0 ledger=400443998 served=400443998 16s outcome={"stage": "CONSISTENT", "stage_info": {"scored": 6, "counted": 6, "classes": {"agrees with per-patch z-score": 5, "INDISTINGUISHABLE (run)": 1}, "runner_valid_fraction": 1.0, "distinguishable": 5}, "no_bright_scans": 1, "dropped_in_probe": 0, "blocks_chosen": 
+PASS stage CONSISTENT on a set whose distinguishable blocks all match per-patch z-score arm (an INDISTINGUISHABLE block present)
+probe PHerc0211 20250821151803 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0257 20250821151750 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0490B 20250521151215 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+probe PHerc0500P2 20250820143440 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 2, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144167194, "run_cap_bytes": 159000000, "blocks_sha256": "403bb09bf04078a8b5e30cedf7319b5ec67d2528375d6c9b5dd1aa989243277a", "budget_sha256": "0f26686e0e1b6501b5663b3cef1402eeef306a7a39bced4681c240dc571dfee2"}
+--- probe case probe indistinguishable set: status=COMPLETE blocks=2 ledger=50335112 served=50335112 2s outcome={"stage": "probe", "status": "OK", "blocks": 2, "no_bright": 2, "dropped": 0, "not_probed": 0, "derived_total_bytes": 144167194, "run_cap_bytes": 159000000, "blocks_sha256": "403bb09bf04078a8b5e30cedf
+checkpoint loaded
+identity PHerc0211 20250821151803 OK
+identity PHerc0500P2 20250820143440 OK
+block 0 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=1 bytes=71985034
+block 1 PHerc0500P2 20250820143440 mean=87.5 D(declared,published)=0.9949 D(zscore,published)=1.0000 D(declared,zscore)=0.9949 INDISTINGUISHABLE (run) infer_s=2 bytes=143968560
+OUTCOME: {"stage": "INCONCLUSIVE (no distinguishable block)", "no_bright_scans": 2, "dropped_in_probe": 0, "blocks_chosen": 2, "blocks_scored": 2, "blocks_not_reached": 0}
+--- run case indistinguishable set: rows=2 not_reached=0 dropped=0 ledger=143968560 served=143968560 6s outcome={"stage": "INCONCLUSIVE (no distinguishable block)", "stage_info": {"scored": 2, "counted": 2, "classes": {"INDISTINGUISHABLE (run)": 2}, "runner_valid_fraction": 1.0, "distinguishable": 0}, "no_bright_scans": 2, "dropped_in_probe": 0, "blocks_chosen": 2, "blo
+PASS stage INCONCLUSIVE (no distinguishable block) when only D scans have blocks
+probe PHerc0139 20250728140407 {'bright': 693, 'near': 0, 'dark': 0} block [2, 11, 4] mean=154.7
+probe PHerc0175B 20250521125822 {'bright': 693, 'near': 0, 'dark': 0} block [2, 6, 12] mean=154.7
+probe PHerc0211 20250821151803 {'bright': 693, 'near': 0, 'dark': 0} block [4, 3, 12] mean=154.7
+probe PHerc0257 20250821151750 {'bright': 0, 'near': 693, 'dark': 0} no bright candidate
+identity PHerc0268 20251110183117 DROPPED
+probe PHerc0332 20251211183505 {'bright': 693, 'near': 0, 'dark': 0} block [6, 5, 4] mean=154.7
+probe PHerc0343 20250521140437 {'bright': 693, 'near': 0, 'dark': 0} block [1, 1, 1] mean=150.0
+OUTCOME: {"stage": "probe", "status": "OK", "blocks": 5, "no_bright": 1, "dropped": 1, "not_probed": 0, "derived_total_bytes": 336453150, "run_cap_bytes": 371000000, "blocks_sha256": "e1500acbbe663c8f91d9b536bdd6be02af44dc8934c288d870dae370187b0a1c", "budget_sha256": "0e1eb4ed630f88df98f1a8a0992551d5eda9cd9f5980f18835fdc2edcfe77610"}
+--- probe case probe fault subset: status=COMPLETE blocks=5 ledger=75503534 served=75503534 4s outcome={"stage": "probe", "status": "OK", "blocks": 5, "no_bright": 1, "dropped": 1, "not_probed": 0, "derived_total_bytes": 336453150, "run_cap_bytes": 371000000, "blocks_sha256": "e1500acbbe663c8f91d9b536b
+{'run': 'REFUSED: blocks file sha256 differs from --blocks-sha256'}
+--- run case wrong blocks hash: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: blocks file sha256 differs from --blocks-sha256"}
+PASS run refuses a blocks file whose sha256 differs from --blocks-sha256; nothing requested
+{'run': 'REFUSED: budget file sha256 differs from --budget-sha256'}
+--- run case wrong budget hash: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: budget file sha256 differs from --budget-sha256"}
+PASS run refuses a budget file whose sha256 differs from --budget-sha256; nothing requested
+{'run': 'REFUSED: --budget-sha256 is required for the run stage'}
+--- run case missing argument: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: --budget-sha256 is required for the run stage"}
+PASS run refuses a missing --budget-sha256; nothing requested
+{'run': 'REFUSED: --cap 372000000 differs from the derived run cap 371000000'}
+--- run case cap differs from the derived cap: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: --cap 372000000 differs from the derived run cap 371000000"}
+PASS run refuses a --cap that differs from the derived run cap; nothing requested
+{'run': 'REFUSED: blocks are not in (scroll, stamp) order'}
+--- run case unsorted blocks: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: blocks are not in (scroll, stamp) order"}
+PASS run refuses blocks that are not in (scroll, stamp) order; nothing requested
+{'run': "REFUSED: blocks status 'INCOMPLETE' / budget status 'OK': not a complete probe"}
+--- run case incomplete probe: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: blocks status 'INCOMPLETE' / budget status 'OK': not a complete probe"}
+PASS run refuses a blocks file from an incomplete probe; nothing requested
+{'run': "REFUSED: blocks status 'COMPLETE' / budget status 'OVER CEILING': not a complete probe"}
+--- run case over ceiling budget: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: blocks status 'COMPLETE' / budget status 'OVER CEILING': not a complete probe"}
+PASS run refuses a budget whose status is not OK; nothing requested
+{'run': 'REFUSED: the budget file was derived from a different blocks file'}
+--- run case budget of another blocks file: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: the budget file was derived from a different blocks file"}
+PASS run refuses a budget derived from a different blocks file; nothing requested
+{'run': 'REFUSED: NETBUDGET_TEST_HOSTS is set: not a real run'}
+--- run case real mode while NETBUDGET_TEST_HOSTS is set: rows=0 not_reached=0 dropped=0 ledger=None served=0 0s outcome={"run": "REFUSED: NETBUDGET_TEST_HOSTS is set: not a real run"}
+PASS run: assert_real_run_env refuses, nothing requested, outcome REFUSED
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+ABORT: input chunk changed between two reads in this run: PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr/0/1/10/5: 53a0df0fb489 then 1058f823ef0c
+--- run case chunk changes on second read: rows=0 not_reached=0 dropped=0 ledger=60112093 served=60112093 2s outcome="ABORT: input chunk changed between two reads in this run: PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr/0/1/10/5: 53a0df0fb489 then 1058f823ef0c"
+PASS ABORT when an input chunk changes between two reads of the same run
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+block 0 PHerc0139 20250728140407 mean=139.5 D(declared,published)=0.7525 D(zscore,published)=1.0000 D(declared,zscore)=0.7525 agrees with per-patch z-score infer_s=1 bytes=71986276
+OUTCOME: {"stage": "CONSISTENT", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 1, "blocks_not_reached": 4}
+--- run case byte cap 120 MB: rows=1 not_reached=4 dropped=0 ledger=118123620 served=118123620 4s outcome={"stage": "CONSISTENT", "stage_info": {"scored": 1, "counted": 1, "classes": {"agrees with per-patch z-score": 1}, "runner_valid_fraction": 1.0, "distinguishable": 1}, "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 1, "blocks
+PASS run byte cap: clean stop, ledger never over the cap (reserve-before-read), blocks not reached listed with the cap named, rows + not reached = all blocks
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+OUTCOME: {"stage": "INCONCLUSIVE (no counted block)", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 0, "blocks_not_reached": 5}
+--- run case inference cap: rows=0 not_reached=5 dropped=0 ledger=3414 served=3414 1s outcome={"stage": "INCONCLUSIVE (no counted block)", "stage_info": {"scored": 0, "counted": 0, "classes": {}}, "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 0, "blocks_not_reached": 5}
+PASS inference cap: nothing starts, every block listed as not reached
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+block 1 PHerc0175B 20250521125822 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7516 D(declared,zscore)=0.7516 agrees with declared normalisation infer_s=1 bytes=69221131
+block 2 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=2 bytes=141204799
+block 3 PHerc0332 20251211183505 mean=139.5 D(declared,published)=0.8762 D(zscore,published)=0.8726 D(declared,zscore)=0.7528 OTHER infer_s=3 bytes=202476871
+block 4 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=3 bytes=263973707
+OUTCOME: {"stage": "INCONCLUSIVE (runner)", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 4, "blocks_not_reached": 1}
+--- run case redirect on one scan's CT chunks: rows=4 not_reached=1 dropped=0 ledger=263973707 served=263973707 8s outcome={"stage": "INCONCLUSIVE (runner)", "stage_info": {"scored": 4, "counted": 4, "classes": {"agrees with declared normalisation": 1, "INDISTINGUISHABLE (run)": 1, "OTHER": 1, "agrees with per-patch z-score": 1}, "runner_valid_fraction": 0.75}, "no_bright_scans": 
+PASS module refuses the redirect: that block not scored and named with RedirectRefused, the others scored, Location never requested, refused event in the ledger
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+block 1 PHerc0175B 20250521125822 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7516 D(declared,zscore)=0.7516 agrees with declared normalisation infer_s=1 bytes=125847230
+block 2 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=2 bytes=197830898
+block 3 PHerc0332 20251211183505 mean=139.5 D(declared,published)=0.8762 D(zscore,published)=0.8726 D(declared,zscore)=0.7528 OTHER infer_s=2 bytes=259102970
+block 4 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=3 bytes=320599806
+OUTCOME: {"stage": "INCONCLUSIVE (runner)", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 4, "blocks_not_reached": 1}
+--- run case gzip on one scan's published chunks: rows=4 not_reached=1 dropped=0 ledger=320599806 served=320599806 9s outcome={"stage": "INCONCLUSIVE (runner)", "stage_info": {"scored": 4, "counted": 4, "classes": {"agrees with declared normalisation": 1, "INDISTINGUISHABLE (run)": 1, "OTHER": 1, "agrees with per-patch z-score": 1}, "runner_valid_fraction": 0.75}, "no_bright_scans": 
+PASS module refuses Content-Encoding on published chunks: that block not scored and named, refused_content_encoding in the ledger
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+block 0 PHerc0139 20250728140407 mean=139.5 D(declared,published)=0.7525 D(zscore,published)=1.0000 D(declared,zscore)=0.7525 agrees with per-patch z-score infer_s=1 bytes=71986280
+block 1 PHerc0175B 20250521125822 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7516 D(declared,zscore)=0.7516 agrees with declared normalisation infer_s=2 bytes=141203992
+block 2 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=3 bytes=213187660
+block 3 PHerc0332 20251211183505 mean=139.5 D(declared,published)=0.8762 D(zscore,published)=0.8726 D(declared,zscore)=0.7528 OTHER infer_s=4 bytes=274459732
+block 4 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=5 bytes=335956568
+OUTCOME: {"stage": "MIXED", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 5, "blocks_not_reached": 0}
+--- run case 503 then 200 on a CT .zarray: rows=5 not_reached=0 dropped=0 ledger=335956568 served=335956568 11s outcome={"stage": "MIXED", "stage_info": {"scored": 5, "counted": 5, "classes": {"agrees with per-patch z-score": 2, "agrees with declared normalisation": 1, "INDISTINGUISHABLE (run)": 1, "OTHER": 1}, "runner_valid_fraction": 0.8, "distinguishable": 4}, "no_bright_sca
+PASS module retries a 503: run completes, retry event recorded, ledger equals the server's payload
+checkpoint loaded
+identity PHerc0139 20250728140407 DROPPED
+identity PHerc0175B 20250521125822 DROPPED
+identity PHerc0211 20250821151803 DROPPED
+identity PHerc0332 20251211183505 DROPPED
+identity PHerc0343 20250521140437 DROPPED
+OUTCOME: {"stage": "INCONCLUSIVE (no counted block)", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 0, "blocks_not_reached": 10}
+--- run case host not on the allow-list: rows=0 not_reached=5 dropped=5 ledger=None served=0 1s outcome={"stage": "INCONCLUSIVE (no counted block)", "stage_info": {"scored": 0, "counted": 0, "classes": {}}, "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 0, "blocks_not_reached": 10}
+PASS host off the allow-list: every scan dropped with the refusal named, the other server received 0 requests, 0 bytes in the ledger
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 DROPPED
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+block 0 PHerc0139 20250728140407 mean=139.5 D(declared,published)=0.7525 D(zscore,published)=1.0000 D(declared,zscore)=0.7525 agrees with per-patch z-score infer_s=1 bytes=71986277
+block 2 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=2 bytes=143969945
+block 3 PHerc0332 20251211183505 mean=139.5 D(declared,published)=0.8762 D(zscore,published)=0.8726 D(declared,zscore)=0.7528 OTHER infer_s=3 bytes=205242017
+block 4 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=4 bytes=266738853
+OUTCOME: {"stage": "INCONCLUSIVE (runner)", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 4, "blocks_not_reached": 2}
+--- run case identity changed since the probe: rows=4 not_reached=1 dropped=1 ledger=266738853 served=266738853 9s outcome={"stage": "INCONCLUSIVE (runner)", "stage_info": {"scored": 4, "counted": 4, "classes": {"agrees with per-patch z-score": 2, "INDISTINGUISHABLE (run)": 1, "OTHER": 1}, "runner_valid_fraction": 0.75}, "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen"
+PASS identity changed between probe and run: that scan dropped, its block listed as not reached, the others scored
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+block 1 PHerc0175B 20250521125822 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7516 D(declared,zscore)=0.7516 agrees with declared normalisation infer_s=1 bytes=69221126
+block 2 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=2 bytes=141204794
+block 3 PHerc0332 20251211183505 mean=139.5 D(declared,published)=0.8762 D(zscore,published)=0.8726 D(declared,zscore)=0.7528 OTHER infer_s=3 bytes=202476866
+block 4 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=4 bytes=263973702
+OUTCOME: {"stage": "INCONCLUSIVE (runner)", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 4, "blocks_not_reached": 1}
+--- run case blocks file geometry tampered: rows=4 not_reached=1 dropped=0 ledger=263973702 served=263973702 9s outcome={"stage": "INCONCLUSIVE (runner)", "stage_info": {"scored": 4, "counted": 4, "classes": {"agrees with declared normalisation": 1, "INDISTINGUISHABLE (run)": 1, "OTHER": 1, "agrees with per-patch z-score": 1}, "runner_valid_fraction": 0.75}, "no_bright_scans": 
+PASS a block whose geometry differs from the rule's positions is not run and is listed
+checkpoint loaded
+identity PHerc0139 20250728140407 DROPPED
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+block 1 PHerc0175B 20250521125822 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7516 D(declared,zscore)=0.7516 agrees with declared normalisation infer_s=1 bytes=69221126
+block 2 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=2 bytes=141204794
+block 3 PHerc0332 20251211183505 mean=139.5 D(declared,published)=0.8762 D(zscore,published)=0.8726 D(declared,zscore)=0.7528 OTHER infer_s=3 bytes=202476866
+block 4 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=4 bytes=263973702
+OUTCOME: {"stage": "INCONCLUSIVE (runner)", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 4, "blocks_not_reached": 2}
+--- run case shape recorded in the probe differs: rows=4 not_reached=1 dropped=1 ledger=263973702 served=263973702 9s outcome={"stage": "INCONCLUSIVE (runner)", "stage_info": {"scored": 4, "counted": 4, "classes": {"agrees with declared normalisation": 1, "INDISTINGUISHABLE (run)": 1, "OTHER": 1, "agrees with per-patch z-score": 1}, "runner_valid_fraction": 0.75}, "no_bright_scans": 
+PASS a CT shape that differs from the one recorded by the probe drops that scan
+checkpoint loaded
+identity PHerc0139 20250728140407 OK
+identity PHerc0175B 20250521125822 OK
+identity PHerc0211 20250821151803 OK
+identity PHerc0332 20251211183505 OK
+identity PHerc0343 20250521140437 OK
+block 0 PHerc0139 20250728140407 mean=139.5 D(declared,published)=0.7525 D(zscore,published)=1.0000 D(declared,zscore)=0.7525 agrees with per-patch z-score infer_s=1 bytes=71986276
+block 1 PHerc0175B 20250521125822 mean=139.5 D(declared,published)=1.0000 D(zscore,published)=0.7516 D(declared,zscore)=0.7516 agrees with declared normalisation infer_s=2 bytes=141203988
+block 2 PHerc0211 20250821151803 mean=87.5 D(declared,published)=0.9948 D(zscore,published)=1.0000 D(declared,zscore)=0.9948 INDISTINGUISHABLE (run) infer_s=3 bytes=213187656
+block 3 PHerc0332 20251211183505 mean=139.5 D(declared,published)=0.8762 D(zscore,published)=0.8726 D(declared,zscore)=0.7528 OTHER infer_s=4 bytes=274459728
+block 4 PHerc0343 20250521140437 mean=139.5 D(declared,published)=0.7522 D(zscore,published)=1.0000 D(declared,zscore)=0.7522 agrees with per-patch z-score infer_s=5 bytes=335956564
+OUTCOME: {"stage": "MIXED", "no_bright_scans": 1, "dropped_in_probe": 1, "blocks_chosen": 5, "blocks_scored": 5, "blocks_not_reached": 0}
+--- run case first run in a directory: rows=5 not_reached=0 dropped=0 ledger=335956564 served=335956564 11s outcome={"stage": "MIXED", "stage_info": {"scored": 5, "counted": 5, "classes": {"agrees with per-patch z-score": 2, "agrees with declared normalisation": 1, "INDISTINGUISHABLE (run)": 1, "OTHER": 1}, "runner_valid_fraction": 0.8, "distinguishable": 4}, "no_bright_sca
+{'run': 'REFUSED: a ledger exists in the output directory: one run per directory'}
+--- run case second run in the same directory: rows=5 not_reached=0 dropped=0 ledger=335956564 served=0 0s outcome={"stage": "MIXED", "stage_info": {"scored": 5, "counted": 5, "classes": {"agrees with per-patch z-score": 2, "agrees with declared normalisation": 1, "INDISTINGUISHABLE (run)": 1, "OTHER": 1}, "runner_valid_fraction": 0.8, "distinguishable": 4}, "no_bright_sca
+PASS run: a second run in the same output directory is refused and the first run's observed.json is untouched
+PASS real mode in a clean process: assert_real_run_env passes and records exactly the two S3 hosts before anything runs (pointed at a closed local port, which the allow-list refuses: no network request is made at all)
+
+DRY TEST breadth run: 106 passed, 0 failed, 278 s
+# exit status 0; finished 2026-11-30 19:56:43 IST

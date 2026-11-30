@@ -1,0 +1,264 @@
+{
+ "run_id": "the figure run",
+ "stamp_ist": "2026-11-29 23:12:35 IST",
+ "code": {
+  "file": "make_figures.py",
+  "sha256": "49cee3b0fa053e2902e9c52ce10b047c04a92ec3e6ef0a0748066bc64918d273"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "numcodecs": "0.17.1"
+ },
+ "bucket": "vesuvius-challenge-open-data (anonymous HTTPS, public)",
+ "inputs": {
+  "ct_volume_zarr": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/",
+  "m7_prediction_zarr": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/",
+  "pyramid_level": 4,
+  "slice": {
+   "z": 656,
+   "y": "0..524",
+   "x": "0..524"
+  },
+  "box": {
+   "z": [
+    640,
+    672
+   ],
+   "y": [
+    324,
+    356
+   ],
+   "x": [
+    192,
+    224
+   ],
+   "note": "32x32x32 at level 4 around level-0 X 3328, Y 5433, Z 10496"
+  }
+ },
+ "chunk_requests": [
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/0/0",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/0/1",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/0/2",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/0/3",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/0/4",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/1/0",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/1/1",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/1/2",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/1/3",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/1/4",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/2/0",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/2/1",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/2/2",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/2/3",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/2/4",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/3/0",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/3/1",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/3/2",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/3/3",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/3/4",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/4/0",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/4/1",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/4/2",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/4/3",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/4/4",
+   "present": false
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/0/0",
+   "present": true,
+   "stored_bytes": 125151
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/0/1",
+   "present": true,
+   "stored_bytes": 90984
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/0/2",
+   "present": true,
+   "stored_bytes": 28643
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/1/0",
+   "present": true,
+   "stored_bytes": 634279
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/1/1",
+   "present": true,
+   "stored_bytes": 1061521
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/1/2",
+   "present": true,
+   "stored_bytes": 485306
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/2/0",
+   "present": false
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/2/1",
+   "present": true,
+   "stored_bytes": 6714
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/2/2",
+   "present": false
+  },
+  {
+   "input": "ct_volume",
+   "key": "PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/4/5/2/1",
+   "present": true,
+   "stored_bytes": 2097152
+  },
+  {
+   "input": "m7_prediction",
+   "key": "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/4/3/1/1",
+   "present": true,
+   "stored_bytes": 1061521
+  }
+ ],
+ "chunk_request_count": 36,
+ "chunks_present": 17,
+ "chunks_absent": 19,
+ "counts": {
+  "slice_positives": 24213,
+  "slice_positives_where_ct_zero": 10795,
+  "slice_pct_positives_where_ct_zero": 44.58,
+  "box_positives": 11541,
+  "box_positives_where_ct_zero": 11335,
+  "box_pct_positives_where_ct_zero": 98.22,
+  "box_ct_nonzero_fraction": 0.0515,
+  "prediction_values": [
+   0,
+   255
+  ]
+ },
+ "notes": [
+  "absent chunks are read as the zarr fill value 0",
+  "level 4 is a coarse view; the prediction pyramid uses nearest-neighbour downsampling"
+ ],
+ "outputs": {
+  "fig1_ct_slice.png": "19b556801c903ca0599d3e47cb819765c53fcb26c93c8c0be86be52d608aaf0e",
+  "fig2_ct_with_surface_prediction.png": "65d36f199b403d5b7ae3916774df30c132c2009d52cb87617d73b820911f1e63",
+  "fig3_prediction_outside_scan.png": "9ae122807bb445ec07f10846978bce35a410307adebb33fe2abdf6387efd3c43"
+ }
+}

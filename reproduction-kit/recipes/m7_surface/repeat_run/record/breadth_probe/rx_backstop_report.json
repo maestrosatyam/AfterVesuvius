@@ -1,0 +1,29 @@
+{
+ "iface": "eth0",
+ "backstop_cap": 1150000000,
+ "cap_basis": "remaining budget 1000000000",
+ "interval_s": 0.5,
+ "interval_clamped": false,
+ "interface_delta_bytes": 818323818,
+ "peak_delta_seen": 816203102,
+ "ledger_total_start": 0,
+ "ledger_total_end": 803664662,
+ "ledger_growth_bytes": 803664662,
+ "interface_over_ledger": 1.0182,
+ "ratio_in_expected_range": true,
+ "ratio_note": null,
+ "killed": false,
+ "rc": 0,
+ "seconds": 218.64,
+ "cmd": [
+  "python",
+  "-I",
+  "reproduce_breadth_run.py",
+  "--stage",
+  "probe",
+  "--out",
+  "breadth_probe_20261130_094609",
+  "--cap",
+  "1000000000"
+ ]
+}

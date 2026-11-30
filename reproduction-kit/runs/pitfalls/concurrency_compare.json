@@ -1,0 +1,112 @@
+[
+ {
+  "module": "netbudget",
+  "cap": 1000000,
+  "sum_of_bodies": 6400000,
+  "runs": [
+   {
+    "counted": 6400000,
+    "refused_requests": 0
+   },
+   {
+    "counted": 6400000,
+    "refused_requests": 0
+   },
+   {
+    "counted": 6400000,
+    "refused_requests": 0
+   },
+   {
+    "counted": 6400000,
+    "refused_requests": 0
+   },
+   {
+    "counted": 6400000,
+    "refused_requests": 0
+   }
+  ],
+  "min_counted": 6400000,
+  "max_counted": 6400000,
+  "all_within_cap": false
+ },
+ {
+  "module": "netbudget_v2",
+  "cap": 1000000,
+  "sum_of_bodies": 6400000,
+  "runs": [
+   {
+    "counted": 6400000,
+    "refused_requests": 0
+   },
+   {
+    "counted": 6000000,
+    "refused_requests": 1
+   },
+   {
+    "counted": 6400000,
+    "refused_requests": 0
+   },
+   {
+    "counted": 5200000,
+    "refused_requests": 3
+   },
+   {
+    "counted": 5200000,
+    "refused_requests": 3
+   },
+   {
+    "counted": 5600000,
+    "refused_requests": 2
+   },
+   {
+    "counted": 6400000,
+    "refused_requests": 0
+   },
+   {
+    "counted": 5600000,
+    "refused_requests": 2
+   },
+   {
+    "counted": 6000000,
+    "refused_requests": 1
+   },
+   {
+    "counted": 4400000,
+    "refused_requests": 5
+   }
+  ],
+  "min_counted": 4400000,
+  "max_counted": 6400000,
+  "all_within_cap": false
+ },
+ {
+  "module": "netbudget_v21",
+  "cap": 1000000,
+  "sum_of_bodies": 6400000,
+  "runs": [
+   {
+    "counted": 1000000,
+    "refused_requests": 16
+   },
+   {
+    "counted": 1000000,
+    "refused_requests": 16
+   },
+   {
+    "counted": 1000000,
+    "refused_requests": 16
+   },
+   {
+    "counted": 1000000,
+    "refused_requests": 16
+   },
+   {
+    "counted": 1000000,
+    "refused_requests": 16
+   }
+  ],
+  "min_counted": 1000000,
+  "max_counted": 1000000,
+  "all_within_cap": true
+ }
+]

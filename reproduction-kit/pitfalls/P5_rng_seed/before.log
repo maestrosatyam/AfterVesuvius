@@ -1,0 +1,9 @@
+# runs/pitfalls/tracer_pitfalls_result.json
+## two runs with 4 threads, same --rng-seed
+exit code 0; wall 2.8 s; patch directory written: True
+tool message: min_area_cm: 0.3
+tool message: WARNING: --rng-seed is only repeatable single-threaded, but running with 4 threads; set "thread_limit": 1 or OMP_NUM_THREADS=1.
+exit code 0; wall 2.6 s; patch directory written: True
+tool message: min_area_cm: 0.3
+tool message: WARNING: --rng-seed is only repeatable single-threaded, but running with 4 threads; set "thread_limit": 1 or OMP_NUM_THREADS=1.
+max abs coordinate difference: 130.4404296875 voxels

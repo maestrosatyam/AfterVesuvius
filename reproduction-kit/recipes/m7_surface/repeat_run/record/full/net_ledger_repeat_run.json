@@ -1,0 +1,53 @@
+{
+ "ledger_name": "repeat-run",
+ "cap_bytes": 1500000000,
+ "total_bytes": 1028092414,
+ "requests": 570,
+ "by_note": {
+  "meta": {
+   "bytes": 62612,
+   "requests": 15,
+   "first_utc": "2026-11-29T17:48:36Z",
+   "last_utc": "2026-11-29T17:48:37Z",
+   "events": {
+    "status_200": 15
+   }
+  },
+  "ct": {
+   "bytes": 876609536,
+   "requests": 418,
+   "first_utc": "2026-11-29T17:48:38Z",
+   "last_utc": "2026-11-29T18:59:08Z",
+   "events": {
+    "status_200": 418
+   }
+  },
+  "pred": {
+   "bytes": 15941301,
+   "requests": 40,
+   "first_utc": "2026-11-29T17:48:42Z",
+   "last_utc": "2026-11-29T18:59:09Z",
+   "events": {
+    "status_200": 40
+   }
+  },
+  "ct_recheck": {
+   "bytes": 119537664,
+   "requests": 57,
+   "first_utc": "2026-11-29T17:48:42Z",
+   "last_utc": "2026-11-29T18:59:09Z",
+   "events": {
+    "status_200": 57
+   }
+  },
+  "pred_recheck": {
+   "bytes": 15941301,
+   "requests": 40,
+   "first_utc": "2026-11-29T17:48:42Z",
+   "last_utc": "2026-11-29T18:59:09Z",
+   "events": {
+    "status_200": 40
+   }
+  }
+ }
+}

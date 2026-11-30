@@ -1,0 +1,1119 @@
+{
+ "results": [
+  {
+   "name": "S1c 16 simultaneous bodies (6.4 MB) against a 1,000,000-byte cap: the ledger never passes the cap (reservation protocol; bound 0 bytes over), and the first version of this fix (re-check per block) was measured at 4,607,872 on the same test",
+   "pass": true,
+   "counted": 1000000
+  },
+  {
+   "name": "S1 the suite passes on netbudget_v21 (every case)",
+   "pass": true,
+   "n": 32,
+   "failed": []
+  },
+  {
+   "name": "S1b the same suite on the previous module (v2) fails exactly the new cases: retry on 503, 403 as absent, and the new refusal-size limits are reported, not hidden",
+   "pass": true,
+   "v2_fails": [
+    "9b_range_206_without_content_range_refused",
+    "9c_range_206_wrong_content_range_refused",
+    "9d_range_206_longer_than_range_not_read_past_it",
+    "15a_retry_on_503_each_attempt_counted",
+    "15c_503_after_retries_raises"
+   ]
+  },
+  {
+   "name": "S2 the same suite FAILS on the old module in the cases of the audit (it discriminates): gzip, redirects, declared length over the cap, unbounded body, cut-short, header",
+   "pass": true,
+   "old_module_fails": [
+    "1_gzip_refused",
+    "2_redirect_refused",
+    "3_redirect_other_host_refused",
+    "4a_declared_over_cap_no_max_bytes",
+    "4b_declared_over_max_bytes",
+    "5_unbounded_over_cap",
+    "6a_cut_short_counted",
+    "6b_cut_short_retries_each_attempt_counted",
+    "11_redirect_without_location",
+    "12_redirect_body_larger_than_one_block",
+    "13_content_encoding_large_body",
+    "15a_retry_on_503_each_attempt_counted",
+    "15c_503_after_retries_raises",
+    "8_accept_encoding_identity_sent"
+   ]
+  },
+  {
+   "name": "S3 the old module's controls still pass (plain and chunked objects count the payload)",
+   "pass": true
+  },
+  {
+   "name": "R1 RemoteArray (v2) reads a compressed zarr with absent chunks equal to the source array",
+   "pass": true,
+   "shape": [
+    64,
+    64,
+    64
+   ]
+  },
+  {
+   "name": "R2 ledger total equals the body bytes the server sent (chunks, .zarray and the 404 bodies of the absent chunks); no chunk requested twice",
+   "pass": true,
+   "ledger": 132800,
+   "served": 132800,
+   "requests": 9
+  },
+  {
+   "name": "R3 the ledger records the statuses seen per note (200 and 404 here), no refusals",
+   "pass": true,
+   "events": {
+    "status_200": 5,
+    "status_404": 4
+   }
+  },
+  {
+   "name": "R4 a second read is served from the chunk cache: no new bytes in the ledger",
+   "pass": true
+  },
+  {
+   "name": "B1 read_rx parses /proc/net/dev format",
+   "pass": true
+  },
+  {
+   "name": "B2 under the cap: not killed, exit 0, both numbers reported (interface delta >= the ledger's 1,000,000 bytes; delta includes headers and acks)",
+   "pass": true,
+   "report": {
+    "interface_delta_bytes": 1102743,
+    "ledger_total_end": 1000000,
+    "killed": false,
+    "rc": 0
+   }
+  },
+  {
+   "name": "B3 over the cap: the whole process group (child and grandchild) is killed, exit 97, delta reported above the cap and within cap + 1.5 MB at this 10 MB/s stream (overshoot = rate x (interval + kill latency)); peak seen at detection also reported",
+   "pass": true,
+   "report": {
+    "interface_delta_bytes": 2104591,
+    "peak_delta_seen": 2004355,
+    "killed": true,
+    "rc": -15,
+    "seconds": 1.25
+   },
+   "grandchild_alive": false
+  },
+  {
+   "name": "E1 assert_real_run_env returns the effective allow-list (exactly the two S3 hosts) when the test variable is unset",
+   "pass": true,
+   "allow_list": [
+    "<bucket-host>",
+    "<bucket-host>"
+   ]
+  },
+  {
+   "name": "E2 it refuses when NETBUDGET_TEST_HOSTS is set (E2a) and when the allow-list was widened in the process (E2b)",
+   "pass": true,
+   "set_var": true,
+   "widened": true
+  },
+  {
+   "name": "E3 a process that imported the module with the test variable set is refused even after the variable is removed (the widened allow-list is detected)",
+   "pass": true,
+   "out": "refused True",
+   "err": ""
+  },
+  {
+   "name": "A1 an existing consumer (mirror.py) runs on netbudget_v21 by aliasing the module before import; mirror.py itself is unchanged",
+   "pass": true,
+   "out": "alias ok",
+   "err": ""
+  },
+  {
+   "name": "B4 the backstop cap is 1.1 x the ledger's REMAINING budget at launch + 50 MB (remaining 70,000,000 -> 127,000,000), the interval is clamped to 0.5 s for caps of 100 MB or more, and the report gives interface delta, ledger growth and their ratio",
+   "pass": true,
+   "report": {
+    "backstop_cap": 127000000,
+    "cap_basis": "ledger remaining 70000000",
+    "interval_s": 0.5,
+    "interval_clamped": true,
+    "interface_delta_bytes": 1102743,
+    "ledger_growth_bytes": 1000000,
+    "interface_over_ledger": 1.1027,
+    "ratio_in_expected_range": false
+   }
+  },
+  {
+   "name": "B5 exactly one of --cap, --remaining-budget, --from-ledger is accepted",
+   "pass": true
+  }
+ ],
+ "all_pass": true,
+ "n": 18,
+ "suite_v21": [
+  {
+   "case": "control_plain_50000",
+   "path": "/plain/50000",
+   "cap": 1000000000,
+   "counted": 50000,
+   "server_body_p1": 50000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 50000,
+   "pass_": true,
+   "why": "counted == payload"
+  },
+  {
+   "case": "control_chunked_50000",
+   "path": "/chunked",
+   "cap": 1000000000,
+   "counted": 50000,
+   "server_body_p1": 50045,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 50000,
+   "pass_": true,
+   "why": "chunked payload counted, framing excluded"
+  },
+  {
+   "case": "control_absent_404",
+   "path": "/nothing",
+   "cap": 1000000000,
+   "counted": 0,
+   "server_body_p1": 0,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": null,
+   "pass_": true,
+   "why": "404 returns None; empty body counts 0"
+  },
+  {
+   "case": "control_status_500",
+   "path": "/500",
+   "cap": 1000000000,
+   "counted": 3,
+   "server_body_p1": 3,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RetryableStatus: status 500 from http://127.0.0.1:43085/500",
+   "returned": null,
+   "pass_": true,
+   "why": "a non-200 status raises; the 3-byte body is counted"
+  },
+  {
+   "case": "1_gzip_refused",
+   "path": "/gzip",
+   "cap": 1000000000,
+   "counted": 1435,
+   "server_body_p1": 1435,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ContentEncodingRefused: Content-Encoding 'gzip' from http://127.0.0.1:43085/gzip",
+   "returned": null,
+   "pass_": true,
+   "why": "Content-Encoding refused; the body bytes received are counted as received (no decoded length)"
+  },
+  {
+   "case": "2_redirect_refused",
+   "path": "/redir",
+   "cap": 1000000000,
+   "counted": 1024,
+   "server_body_p1": 1024,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RedirectRefused: 302 from http://127.0.0.1:43085/redir (Location: /plain/300); redirects are refu",
+   "returned": null,
+   "pass_": true,
+   "why": "3xx refused; its 1,024-byte body counted; Location never followed"
+  },
+  {
+   "case": "3_redirect_other_host_refused",
+   "path": "/redir_other",
+   "cap": 1000000000,
+   "counted": 1024,
+   "server_body_p1": 1024,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RedirectRefused: 302 from http://127.0.0.1:43085/redir_other (Location: http://127.0.0.1:41505/pl",
+   "returned": null,
+   "pass_": true,
+   "why": "3xx to a host off the allow-list refused; the second host receives 0 requests"
+  },
+  {
+   "case": "4a_declared_over_cap_no_max_bytes",
+   "path": "/bigcl",
+   "cap": 100000,
+   "counted": 0,
+   "server_body_p1": 2800000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: declared Content-Length 5000000 > bound 100000 (remaining 100000, max_bytes None",
+   "returned": null,
+   "pass_": true,
+   "why": "declared 5,000,000 > remaining 100,000: refused before the body is read (counted <= cap)"
+  },
+  {
+   "case": "4b_declared_over_max_bytes",
+   "path": "/bigcl",
+   "cap": 6000000,
+   "counted": 0,
+   "server_body_p1": 1200000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: declared Content-Length 5000000 > bound 100000 (remaining 6000000, max_bytes 100",
+   "returned": null,
+   "pass_": true,
+   "why": "declared 5,000,000 > max_bytes 100,000: refused before the body is read"
+  },
+  {
+   "case": "5_unbounded_over_cap",
+   "path": "/unbounded",
+   "cap": 20000,
+   "counted": 20000,
+   "server_body_p1": 100000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: shared budget spent: cap 20000; stopped after 20000 bytes of this body",
+   "returned": null,
+   "pass_": true,
+   "why": "no declared length: reading stops when the remaining budget is spent (at most 1 byte over)"
+  },
+  {
+   "case": "6a_cut_short_counted",
+   "path": "/cut",
+   "cap": 1000000000,
+   "counted": 400,
+   "server_body_p1": 400,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ShortRead: connection broken after 400 bytes: ProtocolError",
+   "returned": null,
+   "pass_": true,
+   "why": "short read raises; the 400 bytes received are counted"
+  },
+  {
+   "case": "6b_cut_short_retries_each_attempt_counted",
+   "path": "/cut",
+   "cap": 1000000000,
+   "counted": 1200,
+   "server_body_p1": 1200,
+   "second_server_hits": 0,
+   "p1_hits": 3,
+   "error": "ShortRead: connection broken after 400 bytes: ProtocolError",
+   "returned": null,
+   "pass_": true,
+   "why": "two retries: all three attempts (3 x 400) are counted"
+  },
+  {
+   "case": "9_range_206_counted",
+   "path": "/range",
+   "cap": 1000000000,
+   "counted": 100,
+   "server_body_p1": 100,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 100,
+   "pass_": true,
+   "why": "a 206 body is counted: 100 bytes for a 100-byte range"
+  },
+  {
+   "case": "9b_range_206_without_content_range_refused",
+   "path": "/range_no_cr",
+   "cap": 1000000000,
+   "counted": 100,
+   "server_body_p1": 100,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "UnexpectedStatus: Content-Range None does not match the requested range (0, 99) from http://127.0.",
+   "returned": null,
+   "pass_": true,
+   "why": "a 206 without Content-Range is refused"
+  },
+  {
+   "case": "9c_range_206_wrong_content_range_refused",
+   "path": "/range_wrong_cr",
+   "cap": 1000000000,
+   "counted": 100,
+   "server_body_p1": 100,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "UnexpectedStatus: Content-Range 'bytes 500-599/1000' does not match the requested range (0, 99) fr",
+   "returned": null,
+   "pass_": true,
+   "why": "a 206 whose Content-Range is not the requested range is refused"
+  },
+  {
+   "case": "9d_range_206_longer_than_range_not_read_past_it",
+   "path": "/range_long",
+   "cap": 1000000000,
+   "counted": 0,
+   "server_body_p1": 400,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: declared Content-Length 400 > bound 100 (remaining 1000000000, max_bytes 10000) ",
+   "returned": null,
+   "pass_": true,
+   "why": "a 206 body longer than the requested range (400 declared for 100) is refused before reading, even with a large budget"
+  },
+  {
+   "case": "10_range_ignored_by_server_bounded",
+   "path": "/range_ignored",
+   "cap": 500,
+   "counted": 0,
+   "server_body_p1": 1000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: declared Content-Length 1000 > bound 500 (remaining 500, max_bytes None) from ht",
+   "returned": null,
+   "pass_": true,
+   "why": "a server that ignores the range and sends 1,000 bytes against a cap of 500 is stopped (declared length over the bound)"
+  },
+  {
+   "case": "11_redirect_without_location",
+   "path": "/redir_noloc",
+   "cap": 1000000000,
+   "counted": 50,
+   "server_body_p1": 50,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RedirectRefused: 302 from http://127.0.0.1:43085/redir_noloc (Location: None); redirects are refu",
+   "returned": null,
+   "pass_": true,
+   "why": "3xx with no Location header: refused, its 50-byte body counted"
+  },
+  {
+   "case": "12_redirect_body_larger_than_one_block",
+   "path": "/redir_big",
+   "cap": 1000000000,
+   "counted": 262144,
+   "server_body_p1": 600000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RedirectRefused: 302 from http://127.0.0.1:43085/redir_big (Location: /plain/300); redirects are ",
+   "returned": null,
+   "pass_": true,
+   "why": "3xx with a 600,000-byte body: refused, Location not followed; what was drained is counted (the undrained rest is a stated limit)"
+  },
+  {
+   "case": "13_content_encoding_large_body",
+   "path": "/gzip_big",
+   "cap": 1000000000,
+   "counted": 262144,
+   "server_body_p1": 600000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ContentEncodingRefused: Content-Encoding 'gzip' from http://127.0.0.1:43085/gzip_big",
+   "returned": null,
+   "pass_": true,
+   "why": "Content-Encoding with a 600,000-byte body: refused; what was drained is counted (the undrained rest is a stated limit)"
+  },
+  {
+   "case": "14_403_treated_as_absent",
+   "path": "/forbidden",
+   "cap": 1000000000,
+   "counted": 20,
+   "server_body_p1": 20,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": null,
+   "pass_": true,
+   "why": "a 403 is an absent key like a 404: None returned, its 20-byte body counted"
+  },
+  {
+   "case": "15a_retry_on_503_each_attempt_counted",
+   "path": "/flaky",
+   "cap": 1000000000,
+   "counted": 18,
+   "server_body_p1": 18,
+   "second_server_hits": 0,
+   "p1_hits": 3,
+   "error": null,
+   "returned": 10,
+   "pass_": true,
+   "why": "two 503 answers (4 bytes each) then 200 (10 bytes): returned, all three attempts counted (18)"
+  },
+  {
+   "case": "15b_503_without_retries_raises",
+   "path": "/always503",
+   "cap": 1000000000,
+   "counted": 4,
+   "server_body_p1": 4,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RetryableStatus: status 503 from http://127.0.0.1:43085/always503",
+   "returned": null,
+   "pass_": true,
+   "why": "retries=0: one 503, raises, its body counted"
+  },
+  {
+   "case": "15c_503_after_retries_raises",
+   "path": "/always503",
+   "cap": 1000000000,
+   "counted": 12,
+   "server_body_p1": 12,
+   "second_server_hits": 0,
+   "p1_hits": 3,
+   "error": "RetryableStatus: status 503 from http://127.0.0.1:43085/always503",
+   "returned": null,
+   "pass_": true,
+   "why": "retries=2: three attempts, all counted (12), then raises"
+  },
+  {
+   "case": "16a_head_plain",
+   "pass_": true,
+   "error": null,
+   "head": {
+    "status": 200,
+    "content_length": 1234,
+    "content_encoding": null
+   },
+   "counted": 0
+  },
+  {
+   "case": "16b_head_content_encoding_reported",
+   "pass_": true,
+   "error": null,
+   "head": {
+    "status": 200,
+    "content_length": 1435,
+    "content_encoding": "gzip"
+   },
+   "counted": 0
+  },
+  {
+   "case": "16c_head_404_returned",
+   "pass_": true,
+   "error": null,
+   "head": {
+    "status": 404,
+    "content_length": 0,
+    "content_encoding": null
+   },
+   "counted": 0
+  },
+  {
+   "case": "16d_head_redirect_refused",
+   "pass_": true,
+   "error": "RedirectRefused"
+  },
+  {
+   "case": "16e_head_host_not_allowed",
+   "pass_": true,
+   "error": "HostNotAllowed"
+  },
+  {
+   "case": "17_sixteen_simultaneous_bodies_against_a_cap_smaller_than_their_sum",
+   "pass_": true,
+   "cap": 1000000,
+   "sum_of_bodies": 6400000,
+   "counted": 1000000,
+   "bound_cap_plus_N_blocks": 5194304,
+   "strictly_within_cap": true,
+   "refused": 16
+  },
+  {
+   "case": "7_first_url_not_allowed",
+   "pass_": true,
+   "error": "HostNotAllowed",
+   "second_server_hits": 0
+  },
+  {
+   "case": "8_accept_encoding_identity_sent",
+   "pass_": true,
+   "seen": [
+    "identity"
+   ]
+  }
+ ],
+ "suite_v2_for_comparison": [
+  {
+   "case": "control_plain_50000",
+   "path": "/plain/50000",
+   "cap": 1000000000,
+   "counted": 50000,
+   "server_body_p1": 50000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 50000,
+   "pass_": true,
+   "why": "counted == payload"
+  },
+  {
+   "case": "control_chunked_50000",
+   "path": "/chunked",
+   "cap": 1000000000,
+   "counted": 50000,
+   "server_body_p1": 50045,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 50000,
+   "pass_": true,
+   "why": "chunked payload counted, framing excluded"
+  },
+  {
+   "case": "control_absent_404",
+   "path": "/nothing",
+   "cap": 1000000000,
+   "counted": 0,
+   "server_body_p1": 0,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": null,
+   "pass_": true,
+   "why": "404 returns None; empty body counts 0"
+  },
+  {
+   "case": "control_status_500",
+   "path": "/500",
+   "cap": 1000000000,
+   "counted": 3,
+   "server_body_p1": 3,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "UnexpectedStatus: status 500 from http://127.0.0.1:45453/500",
+   "returned": null,
+   "pass_": true,
+   "why": "a non-200 status raises; the 3-byte body is counted"
+  },
+  {
+   "case": "1_gzip_refused",
+   "path": "/gzip",
+   "cap": 1000000000,
+   "counted": 1435,
+   "server_body_p1": 1435,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ContentEncodingRefused: Content-Encoding 'gzip' from http://127.0.0.1:45453/gzip",
+   "returned": null,
+   "pass_": true,
+   "why": "Content-Encoding refused; the body bytes received are counted as received (no decoded length)"
+  },
+  {
+   "case": "2_redirect_refused",
+   "path": "/redir",
+   "cap": 1000000000,
+   "counted": 1024,
+   "server_body_p1": 1024,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RedirectRefused: 302 from http://127.0.0.1:45453/redir (Location: /plain/300); redirects are refu",
+   "returned": null,
+   "pass_": true,
+   "why": "3xx refused; its 1,024-byte body counted; Location never followed"
+  },
+  {
+   "case": "3_redirect_other_host_refused",
+   "path": "/redir_other",
+   "cap": 1000000000,
+   "counted": 1024,
+   "server_body_p1": 1024,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RedirectRefused: 302 from http://127.0.0.1:45453/redir_other (Location: http://127.0.0.1:36849/pl",
+   "returned": null,
+   "pass_": true,
+   "why": "3xx to a host off the allow-list refused; the second host receives 0 requests"
+  },
+  {
+   "case": "4a_declared_over_cap_no_max_bytes",
+   "path": "/bigcl",
+   "cap": 100000,
+   "counted": 0,
+   "server_body_p1": 1300000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: declared Content-Length 5000000 > bound 100000 (remaining 100000, max_bytes None",
+   "returned": null,
+   "pass_": true,
+   "why": "declared 5,000,000 > remaining 100,000: refused before the body is read (counted <= cap)"
+  },
+  {
+   "case": "4b_declared_over_max_bytes",
+   "path": "/bigcl",
+   "cap": 6000000,
+   "counted": 0,
+   "server_body_p1": 2600000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: declared Content-Length 5000000 > bound 100000 (remaining 6000000, max_bytes 100",
+   "returned": null,
+   "pass_": true,
+   "why": "declared 5,000,000 > max_bytes 100,000: refused before the body is read"
+  },
+  {
+   "case": "5_unbounded_over_cap",
+   "path": "/unbounded",
+   "cap": 20000,
+   "counted": 20001,
+   "server_body_p1": 100000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: body larger than the bound 20000 (received 20001); stopped",
+   "returned": null,
+   "pass_": true,
+   "why": "no declared length: reading stops when the remaining budget is spent (at most 1 byte over)"
+  },
+  {
+   "case": "6a_cut_short_counted",
+   "path": "/cut",
+   "cap": 1000000000,
+   "counted": 400,
+   "server_body_p1": 400,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ShortRead: connection broken after 400 bytes: ProtocolError",
+   "returned": null,
+   "pass_": true,
+   "why": "short read raises; the 400 bytes received are counted"
+  },
+  {
+   "case": "6b_cut_short_retries_each_attempt_counted",
+   "path": "/cut",
+   "cap": 1000000000,
+   "counted": 1200,
+   "server_body_p1": 1200,
+   "second_server_hits": 0,
+   "p1_hits": 3,
+   "error": "ShortRead: connection broken after 400 bytes: ProtocolError",
+   "returned": null,
+   "pass_": true,
+   "why": "two retries: all three attempts (3 x 400) are counted"
+  },
+  {
+   "case": "9_range_206_counted",
+   "path": "/range",
+   "cap": 1000000000,
+   "counted": 100,
+   "server_body_p1": 100,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 100,
+   "pass_": true,
+   "why": "a 206 body is counted: 100 bytes for a 100-byte range"
+  },
+  {
+   "case": "9b_range_206_without_content_range_refused",
+   "path": "/range_no_cr",
+   "cap": 1000000000,
+   "counted": 100,
+   "server_body_p1": 100,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 100,
+   "pass_": false,
+   "why": "a 206 without Content-Range is refused"
+  },
+  {
+   "case": "9c_range_206_wrong_content_range_refused",
+   "path": "/range_wrong_cr",
+   "cap": 1000000000,
+   "counted": 100,
+   "server_body_p1": 100,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 100,
+   "pass_": false,
+   "why": "a 206 whose Content-Range is not the requested range is refused"
+  },
+  {
+   "case": "9d_range_206_longer_than_range_not_read_past_it",
+   "path": "/range_long",
+   "cap": 1000000000,
+   "counted": 400,
+   "server_body_p1": 400,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 400,
+   "pass_": false,
+   "why": "a 206 body longer than the requested range (400 declared for 100) is refused before reading, even with a large budget"
+  },
+  {
+   "case": "10_range_ignored_by_server_bounded",
+   "path": "/range_ignored",
+   "cap": 500,
+   "counted": 0,
+   "server_body_p1": 1000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "CapExceeded: declared Content-Length 1000 > bound 500 (remaining 500, max_bytes None) from ht",
+   "returned": null,
+   "pass_": true,
+   "why": "a server that ignores the range and sends 1,000 bytes against a cap of 500 is stopped (declared length over the bound)"
+  },
+  {
+   "case": "11_redirect_without_location",
+   "path": "/redir_noloc",
+   "cap": 1000000000,
+   "counted": 50,
+   "server_body_p1": 50,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RedirectRefused: 302 from http://127.0.0.1:45453/redir_noloc (Location: None); redirects are refu",
+   "returned": null,
+   "pass_": true,
+   "why": "3xx with no Location header: refused, its 50-byte body counted"
+  },
+  {
+   "case": "12_redirect_body_larger_than_one_block",
+   "path": "/redir_big",
+   "cap": 1000000000,
+   "counted": 262144,
+   "server_body_p1": 600000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "RedirectRefused: 302 from http://127.0.0.1:45453/redir_big (Location: /plain/300); redirects are ",
+   "returned": null,
+   "pass_": true,
+   "why": "3xx with a 600,000-byte body: refused, Location not followed; what was drained is counted (the undrained rest is a stated limit)"
+  },
+  {
+   "case": "13_content_encoding_large_body",
+   "path": "/gzip_big",
+   "cap": 1000000000,
+   "counted": 262144,
+   "server_body_p1": 600000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ContentEncodingRefused: Content-Encoding 'gzip' from http://127.0.0.1:45453/gzip_big",
+   "returned": null,
+   "pass_": true,
+   "why": "Content-Encoding with a 600,000-byte body: refused; what was drained is counted (the undrained rest is a stated limit)"
+  },
+  {
+   "case": "14_403_treated_as_absent",
+   "path": "/forbidden",
+   "cap": 1000000000,
+   "counted": 20,
+   "server_body_p1": 20,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": null,
+   "pass_": true,
+   "why": "a 403 is an absent key like a 404: None returned, its 20-byte body counted"
+  },
+  {
+   "case": "15a_retry_on_503_each_attempt_counted",
+   "path": "/flaky",
+   "cap": 1000000000,
+   "counted": 4,
+   "server_body_p1": 4,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "UnexpectedStatus: status 503 from http://127.0.0.1:45453/flaky",
+   "returned": null,
+   "pass_": false,
+   "why": "two 503 answers (4 bytes each) then 200 (10 bytes): returned, all three attempts counted (18)"
+  },
+  {
+   "case": "15b_503_without_retries_raises",
+   "path": "/always503",
+   "cap": 1000000000,
+   "counted": 4,
+   "server_body_p1": 4,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "UnexpectedStatus: status 503 from http://127.0.0.1:45453/always503",
+   "returned": null,
+   "pass_": true,
+   "why": "retries=0: one 503, raises, its body counted"
+  },
+  {
+   "case": "15c_503_after_retries_raises",
+   "path": "/always503",
+   "cap": 1000000000,
+   "counted": 4,
+   "server_body_p1": 4,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "UnexpectedStatus: status 503 from http://127.0.0.1:45453/always503",
+   "returned": null,
+   "pass_": false,
+   "why": "retries=2: three attempts, all counted (12), then raises"
+  },
+  {
+   "case": "7_first_url_not_allowed",
+   "pass_": true,
+   "error": "HostNotAllowed",
+   "second_server_hits": 0
+  },
+  {
+   "case": "8_accept_encoding_identity_sent",
+   "pass_": true,
+   "seen": [
+    "identity"
+   ]
+  }
+ ],
+ "suite_v1_for_comparison": [
+  {
+   "case": "control_plain_50000",
+   "path": "/plain/50000",
+   "cap": 1000000000,
+   "counted": 50000,
+   "server_body_p1": 50000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 50000,
+   "pass_": true,
+   "why": "counted == payload"
+  },
+  {
+   "case": "control_chunked_50000",
+   "path": "/chunked",
+   "cap": 1000000000,
+   "counted": 50000,
+   "server_body_p1": 50045,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 50000,
+   "pass_": true,
+   "why": "chunked payload counted, framing excluded"
+  },
+  {
+   "case": "control_absent_404",
+   "path": "/nothing",
+   "cap": 1000000000,
+   "counted": 0,
+   "server_body_p1": 0,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": null,
+   "pass_": true,
+   "why": "404 returns None; empty body counts 0"
+  },
+  {
+   "case": "control_status_500",
+   "path": "/500",
+   "cap": 1000000000,
+   "counted": 3,
+   "server_body_p1": 3,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "HTTPError: 500 Server Error: X for url: http://127.0.0.1:38757/500",
+   "returned": null,
+   "pass_": true,
+   "why": "a non-200 status raises; the 3-byte body is counted"
+  },
+  {
+   "case": "1_gzip_refused",
+   "path": "/gzip",
+   "cap": 1000000000,
+   "counted": 280264,
+   "server_body_p1": 1435,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 280264,
+   "pass_": false,
+   "why": "Content-Encoding refused; the body bytes received are counted as received (no decoded length)"
+  },
+  {
+   "case": "2_redirect_refused",
+   "path": "/redir",
+   "cap": 1000000000,
+   "counted": 300,
+   "server_body_p1": 1324,
+   "second_server_hits": 0,
+   "p1_hits": 2,
+   "error": null,
+   "returned": 300,
+   "pass_": false,
+   "why": "3xx refused; its 1,024-byte body counted; Location never followed"
+  },
+  {
+   "case": "3_redirect_other_host_refused",
+   "path": "/redir_other",
+   "cap": 1000000000,
+   "counted": 300,
+   "server_body_p1": 1024,
+   "second_server_hits": 1,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 300,
+   "pass_": false,
+   "why": "3xx to a host off the allow-list refused; the second host receives 0 requests"
+  },
+  {
+   "case": "4a_declared_over_cap_no_max_bytes",
+   "path": "/bigcl",
+   "cap": 100000,
+   "counted": 5000000,
+   "server_body_p1": 5000000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 5000000,
+   "pass_": false,
+   "why": "declared 5,000,000 > remaining 100,000: refused before the body is read (counted <= cap)"
+  },
+  {
+   "case": "4b_declared_over_max_bytes",
+   "path": "/bigcl",
+   "cap": 6000000,
+   "counted": 5000000,
+   "server_body_p1": 5000000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 5000000,
+   "pass_": false,
+   "why": "declared 5,000,000 > max_bytes 100,000: refused before the body is read"
+  },
+  {
+   "case": "5_unbounded_over_cap",
+   "path": "/unbounded",
+   "cap": 20000,
+   "counted": 100000,
+   "server_body_p1": 100000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 100000,
+   "pass_": false,
+   "why": "no declared length: reading stops when the remaining budget is spent (at most 1 byte over)"
+  },
+  {
+   "case": "6a_cut_short_counted",
+   "path": "/cut",
+   "cap": 1000000000,
+   "counted": 0,
+   "server_body_p1": 400,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ChunkedEncodingError: ('Connection broken: IncompleteRead(400 bytes read, 600 more expected)', Incompl",
+   "returned": null,
+   "pass_": false,
+   "why": "short read raises; the 400 bytes received are counted"
+  },
+  {
+   "case": "6b_cut_short_retries_each_attempt_counted",
+   "path": "/cut",
+   "cap": 1000000000,
+   "counted": 0,
+   "server_body_p1": 400,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ChunkedEncodingError: ('Connection broken: IncompleteRead(400 bytes read, 600 more expected)', Incompl",
+   "returned": null,
+   "pass_": false,
+   "why": "two retries: all three attempts (3 x 400) are counted"
+  },
+  {
+   "case": "11_redirect_without_location",
+   "path": "/redir_noloc",
+   "cap": 1000000000,
+   "counted": 50,
+   "server_body_p1": 50,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": 50,
+   "pass_": false,
+   "why": "3xx with no Location header: refused, its 50-byte body counted"
+  },
+  {
+   "case": "12_redirect_body_larger_than_one_block",
+   "path": "/redir_big",
+   "cap": 1000000000,
+   "counted": 300,
+   "server_body_p1": 600300,
+   "second_server_hits": 0,
+   "p1_hits": 2,
+   "error": null,
+   "returned": 300,
+   "pass_": false,
+   "why": "3xx with a 600,000-byte body: refused, Location not followed; what was drained is counted (the undrained rest is a stated limit)"
+  },
+  {
+   "case": "13_content_encoding_large_body",
+   "path": "/gzip_big",
+   "cap": 1000000000,
+   "counted": 0,
+   "server_body_p1": 600000,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "ContentDecodingError: ('Received response with content-encoding: gzip, but failed to decode it.', erro",
+   "returned": null,
+   "pass_": false,
+   "why": "Content-Encoding with a 600,000-byte body: refused; what was drained is counted (the undrained rest is a stated limit)"
+  },
+  {
+   "case": "14_403_treated_as_absent",
+   "path": "/forbidden",
+   "cap": 1000000000,
+   "counted": 20,
+   "server_body_p1": 20,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": null,
+   "returned": null,
+   "pass_": true,
+   "why": "a 403 is an absent key like a 404: None returned, its 20-byte body counted"
+  },
+  {
+   "case": "15a_retry_on_503_each_attempt_counted",
+   "path": "/flaky",
+   "cap": 1000000000,
+   "counted": 4,
+   "server_body_p1": 4,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "HTTPError: 503 Server Error: X for url: http://127.0.0.1:38757/flaky",
+   "returned": null,
+   "pass_": false,
+   "why": "two 503 answers (4 bytes each) then 200 (10 bytes): returned, all three attempts counted (18)"
+  },
+  {
+   "case": "15b_503_without_retries_raises",
+   "path": "/always503",
+   "cap": 1000000000,
+   "counted": 4,
+   "server_body_p1": 4,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "HTTPError: 503 Server Error: X for url: http://127.0.0.1:38757/always503",
+   "returned": null,
+   "pass_": true,
+   "why": "retries=0: one 503, raises, its body counted"
+  },
+  {
+   "case": "15c_503_after_retries_raises",
+   "path": "/always503",
+   "cap": 1000000000,
+   "counted": 4,
+   "server_body_p1": 4,
+   "second_server_hits": 0,
+   "p1_hits": 1,
+   "error": "HTTPError: 503 Server Error: X for url: http://127.0.0.1:38757/always503",
+   "returned": null,
+   "pass_": false,
+   "why": "retries=2: three attempts, all counted (12), then raises"
+  },
+  {
+   "case": "7_first_url_not_allowed",
+   "pass_": true,
+   "error": "HostNotAllowed",
+   "second_server_hits": 0
+  },
+  {
+   "case": "8_accept_encoding_identity_sent",
+   "pass_": false,
+   "seen": [
+    "gzip, deflate"
+   ]
+  }
+ ]
+}

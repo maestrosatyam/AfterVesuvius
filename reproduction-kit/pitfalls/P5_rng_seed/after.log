@@ -1,0 +1,7 @@
+# runs/pitfalls/tracer_pitfalls_result.json
+## two runs with 1 thread, same --rng-seed
+exit code 0; wall 6.6 s; patch directory written: True
+tool message: min_area_cm: 0.3
+exit code 0; wall 6.5 s; patch directory written: True
+tool message: min_area_cm: 0.3
+max abs coordinate difference: 0.0 voxels

@@ -1,0 +1,95 @@
+{
+ "arm": "A",
+ "url_kind": "public bucket https URL of the PHerc0125 prediction (level 0)",
+ "params": {
+  "mode": "seed",
+  "cache_size": 2000000000,
+  "generations": 8,
+  "thread_limit": 1,
+  "min_area_cm": 0
+ },
+ "stamp_start": {
+  "ist": "Mon Nov 30 09:46:47 IST 2026",
+  "pst": "Sun Nov 29 20:16:47 PST 2026"
+ },
+ "stamp_end": {
+  "ist": "Mon Nov 30 09:46:50 IST 2026",
+  "pst": "Sun Nov 29 20:16:50 PST 2026"
+ },
+ "wall_s": 2.6,
+ "exit_code": 0,
+ "stop_conditions_hit": [],
+ "patch_written": true,
+ "tool_message_lines": [
+  "min_area_cm: 0",
+  "saving <work>/out/auto_grown_20261130041649565"
+ ],
+ "backstop": {
+  "cap": 160000000,
+  "interface": "eth0",
+  "interval_s": 0.1,
+  "interface_delta_bytes": 9531121,
+  "peak_delta_seen": 9531121,
+  "killed": false,
+  "seconds": 2.61
+ },
+ "hard_cap": 100000000,
+ "interface_bytes_over_cap": false,
+ "cache_root_layout": {
+  "total_bytes": 7144106,
+  "total_files": 8,
+  "top": {
+   "s3": {
+    "bytes": 7099050,
+    "files": 7
+   }
+  }
+ },
+ "cache_listing_first60": [
+  {
+   "path": ".vc_reader_cache.sqlite3",
+   "bytes": 45056
+  },
+  {
+   "path": "s3/vesuvius-challenge-open-data/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/.vc_reader_group.json",
+   "bytes": 2343
+  },
+  {
+   "path": "s3/vesuvius-challenge-open-data/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/.vc_reader_metadata.json",
+   "bytes": 14976
+  },
+  {
+   "path": "s3/vesuvius-challenge-open-data/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/.zattrs",
+   "bytes": 3018
+  },
+  {
+   "path": "s3/vesuvius-challenge-open-data/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/.zgroup",
+   "bytes": 24
+  },
+  {
+   "path": "s3/vesuvius-challenge-open-data/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/.zarray",
+   "bytes": 216
+  },
+  {
+   "path": "s3/vesuvius-challenge-open-data/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/.zattrs",
+   "bytes": 585
+  },
+  {
+   "path": "s3/vesuvius-challenge-open-data/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/54/28/17",
+   "bytes": 7077888
+  }
+ ],
+ "cache_files_total": 8,
+ "cache_bytes_total": 7144106,
+ "launcher_hashes": {
+  "grid_download_launch.py": "638762e0518ba8ca923e3d98c9fc495701792a056301443c65e32e0c53d72c3d",
+  "rx_backstop.py": "da67c8f9b80c3273bb1878f1ddca63ea610e6842f370b35f3da3e4729ffa6659"
+ },
+ "load_average_at_start": 0.080078125,
+ "proxy_env_present": {
+  "HTTPS_PROXY": true,
+  "https_proxy": true,
+  "HTTP_PROXY": false,
+  "SSL_CERT_FILE": true
+ }
+}

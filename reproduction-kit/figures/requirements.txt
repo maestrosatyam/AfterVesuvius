@@ -1,0 +1,4 @@
+# Python 3.13.18, as in the recorded run
+numpy==2.5.5
+pillow==13.0.0
+numcodecs==0.17.1

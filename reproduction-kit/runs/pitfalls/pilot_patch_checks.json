@@ -1,0 +1,172 @@
+{
+ "box_zyx": [
+  10048,
+  4416,
+  2304,
+  10944,
+  6528,
+  4416
+ ],
+ "scan_level": 2,
+ "thresholds": [
+  1,
+  16,
+  32,
+  48,
+  64,
+  96,
+  128
+ ],
+ "patches": [
+  {
+   "dir": "grow2/auto_grown_20261128150925941",
+   "valid_vertices": 3364,
+   "bbox_xyz": [
+    [
+     2771,
+     4858,
+     10314
+    ],
+    [
+     3890,
+     6017,
+     10680
+    ]
+   ],
+   "own_mask_on_sheet_all": 0.1858,
+   "own_mask_base_rate_bbox": 0.186,
+   "vertices_inside_box": 3364,
+   "own_mask_on_sheet_inside_box": 0.1858,
+   "own_mask_base_rate_inside_box": 0.186,
+   "ct_share_at_or_above": {
+    "1": 0.253,
+    "16": 0.253,
+    "32": 0.253,
+    "48": 0.2524,
+    "64": 0.2197,
+    "96": 0.1807,
+    "128": 0.0603
+   },
+   "ct_share_at_or_above_inside_box": {
+    "1": 0.253,
+    "16": 0.253,
+    "32": 0.253,
+    "48": 0.2524,
+    "64": 0.2197,
+    "96": 0.1807,
+    "128": 0.0603
+   },
+   "ct_base_rate_bbox_at_or_above": {
+    "1": 0.2471,
+    "16": 0.2471,
+    "32": 0.2471,
+    "48": 0.2459,
+    "64": 0.2098,
+    "96": 0.1701,
+    "128": 0.0575
+   },
+   "ct_median": 0.0,
+   "area_cm2_tool": 1.1466505265546802
+  },
+  {
+   "dir": "grow_ng/auto_grown_20261128154319365",
+   "valid_vertices": 3364,
+   "bbox_xyz": [
+    [
+     2737,
+     5050,
+     9852
+    ],
+    [
+     3996,
+     5682,
+     11087
+    ]
+   ],
+   "own_mask_on_sheet_all": 0.2696,
+   "own_mask_base_rate_bbox": 0.2484,
+   "vertices_inside_box": 2999,
+   "own_mask_on_sheet_inside_box": 0.2978,
+   "own_mask_base_rate_inside_box": 0.2466,
+   "ct_share_at_or_above": {
+    "1": 0.0312,
+    "16": 0.0312,
+    "32": 0.0312,
+    "48": 0.0309,
+    "64": 0.0223,
+    "96": 0.0158,
+    "128": 0.0098
+   },
+   "ct_share_at_or_above_inside_box": {
+    "1": 0.003,
+    "16": 0.003,
+    "32": 0.003,
+    "48": 0.003,
+    "64": 0.003,
+    "96": 0.003,
+    "128": 0.003
+   },
+   "ct_base_rate_bbox_at_or_above": {
+    "1": 0.2251,
+    "16": 0.2251,
+    "32": 0.2251,
+    "48": 0.2232,
+    "64": 0.1817,
+    "96": 0.1386,
+    "128": 0.051
+   },
+   "ct_median": 0.0,
+   "area_cm2_tool": 1.166369634765754
+  },
+  {
+   "dir": "grow_full/auto_grown_20261128160448725",
+   "valid_vertices": 3364,
+   "bbox_xyz": [
+    [
+     2751,
+     4892,
+     9845
+    ],
+    [
+     4006,
+     5722,
+     11191
+    ]
+   ],
+   "own_mask_on_sheet_all": 0.1659,
+   "own_mask_base_rate_bbox": 0.2319,
+   "vertices_inside_box": 2867,
+   "own_mask_on_sheet_inside_box": 0.1932,
+   "own_mask_base_rate_inside_box": 0.2327,
+   "ct_share_at_or_above": {
+    "1": 0.0068,
+    "16": 0.0068,
+    "32": 0.0068,
+    "48": 0.0068,
+    "64": 0.0048,
+    "96": 0.0042,
+    "128": 0.0033
+   },
+   "ct_share_at_or_above_inside_box": {
+    "1": 0.0,
+    "16": 0.0,
+    "32": 0.0,
+    "48": 0.0,
+    "64": 0.0,
+    "96": 0.0,
+    "128": 0.0
+   },
+   "ct_base_rate_bbox_at_or_above": {
+    "1": 0.3197,
+    "16": 0.3197,
+    "32": 0.3196,
+    "48": 0.317,
+    "64": 0.2667,
+    "96": 0.2073,
+    "128": 0.0667
+   },
+   "ct_median": 0.0,
+   "area_cm2_tool": 1.173983503037821
+  }
+ ]
+}

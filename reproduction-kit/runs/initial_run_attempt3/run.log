@@ -1,0 +1,32 @@
+checkpoint loaded
+identity PHerc0009B OK
+identity PHerc0125 OK
+identity PHerc0175A OK
+identity PHerc0343P OK
+identity PHerc0500P2 OK
+identity PHerc1447 OK
+identity PHerc1545 OK
+identity PHercMANBp OK
+probe PHerc0009B {'bright': 0, 'near': 756, 'dark': 0}
+probe PHerc0125 {'bright': 52, 'near': 1258, 'dark': 0}
+probe PHerc0175A {'bright': 16, 'near': 2429, 'dark': 0}
+probe PHerc0343P {'bright': 0, 'near': 151, 'dark': 0}
+probe PHerc0500P2 {'bright': 0, 'near': 253, 'dark': 0}
+probe PHerc1447 {'bright': 0, 'near': 1463, 'dark': 0}
+probe PHerc1545 {'bright': 284, 'near': 716, 'dark': 0}
+probe PHercMANBp {'bright': 0, 'near': 0, 'dark': 0}
+blocks chosen: 12
+block 0 PHerc0125 bright mean=121.9 D(declared,published)=0.9444 D(zscore,published)=0.9996 D(declared,zscore)=0.9444 infer_s=255 bytes=218774470
+block 1 PHerc0009B near mean=95.7 D(declared,published)=0.9768 D(zscore,published)=0.9997 D(declared,zscore)=0.9767 infer_s=509 bytes=277539989
+block 2 PHerc0175A bright mean=121.0 D(declared,published)=0.7416 D(zscore,published)=0.9996 D(declared,zscore)=0.7415 infer_s=759 bytes=412834784
+block 3 PHerc1545 bright mean=125.1 D(declared,published)=0.9536 D(zscore,published)=0.9995 D(declared,zscore)=0.9536 infer_s=1006 bytes=469880538
+block 4 PHerc0125 bright mean=121.8 D(declared,published)=0.9143 D(zscore,published)=0.9995 D(declared,zscore)=0.9142 infer_s=1267 bytes=572738892
+block 5 PHerc0125 near mean=99.0 D(declared,published)=0.9671 D(zscore,published)=0.9995 D(declared,zscore)=0.9671 infer_s=1522 bytes=649818666
+block 6 PHerc0175A bright mean=120.4 D(declared,published)=0.9397 D(zscore,published)=0.9997 D(declared,zscore)=0.9398 infer_s=1782 bytes=726993990
+block 7 PHerc0175A near mean=94.6 D(declared,published)=0.9923 D(zscore,published)=0.9999 D(declared,zscore)=0.9922 infer_s=2040 bytes=784538071
+block 8 PHerc1545 bright mean=125.7 D(declared,published)=0.4722 D(zscore,published)=0.9987 D(declared,zscore)=0.4720 infer_s=2294 bytes=842260696
+block 9 PHerc0175A bright mean=120.3 D(declared,published)=0.9662 D(zscore,published)=0.9998 D(declared,zscore)=0.9662 infer_s=2550 bytes=919922345
+block 10 PHerc1545 bright mean=125.2 D(declared,published)=0.8393 D(zscore,published)=0.9995 D(declared,zscore)=0.8393 infer_s=2805 bytes=977124296
+block 11 PHerc0343P near mean=98.9 D(declared,published)=0.9822 D(zscore,published)=0.9997 D(declared,zscore)=0.9823 infer_s=3055 bytes=1035267393
+OUTCOME: REPORT {"scored": 12, "counted": 12, "counted_bright": 8, "runner_valid_fraction": 1.0, "frac_i_ge_099": 0.08333333333333333, "frac_ii_ge_099": 1.0, "bright_frac_i_lt_095": 0.75, "bright_frac_ii_lt_095": 0.0}
+exit=0

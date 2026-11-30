@@ -1,0 +1,143 @@
+{
+ "stamp_start": {
+  "ist": "Mon Nov 30 10:47:48 IST 2026",
+  "pst": "Sun Nov 29 21:17:48 PST 2026"
+ },
+ "stamp_end": {
+  "ist": "Mon Nov 30 10:48:12 IST 2026",
+  "pst": "Sun Nov 29 21:18:12 PST 2026"
+ },
+ "allow_list": [
+  "vesuvius-challenge-open-data.s3.amazonaws.com",
+  "vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com"
+ ],
+ "exit_code": 0,
+ "wall_s": 24.5,
+ "backstop": {
+  "iface": "eth0",
+  "backstop_cap": 20000000,
+  "cap_basis": "literal --cap",
+  "interval_s": 0.5,
+  "interval_clamped": false,
+  "interface_delta_bytes": 7590003,
+  "peak_delta_seen": 7550743,
+  "ledger_total_start": null,
+  "ledger_total_end": null,
+  "ledger_growth_bytes": null,
+  "interface_over_ledger": null,
+  "ratio_in_expected_range": null,
+  "ratio_note": null,
+  "killed": false,
+  "rc": 0,
+  "seconds": 24.51,
+  "cmd": [
+   "python3",
+   "<kit>/preflight_bytes.py",
+   "--base",
+   "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com",
+   "--prediction",
+   "PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+   "--chunk",
+   "54,28,17",
+   "--grid-list",
+   "<tmp>/grids.txt",
+   "--out",
+   "<tmp>/manifest_preflight.json",
+   "--max-requests",
+   "1200",
+   "--body-cap",
+   "1000000",
+   "--workers",
+   "8",
+   "--ledger",
+   "<tmp>/ledger.json"
+  ]
+ },
+ "stderr_tail": "",
+ "preflight_manifest_summary": {
+  "by_kind": {
+   "array_metadata": {
+    "objects": 1,
+    "present": 1,
+    "bytes": 402
+   },
+   "chunk": {
+    "objects": 1,
+    "present": 1,
+    "bytes": 38454
+   },
+   "grid_metadata": {
+    "objects": 1,
+    "present": 1,
+    "bytes": 268
+   },
+   "grid": {
+    "objects": 848,
+    "present": 848,
+    "bytes": 456315184
+   },
+   "catalogue": {
+    "objects": 1,
+    "present": 1,
+    "bytes": 9387054
+   }
+  },
+  "total_object_bytes": 465741362,
+  "framing_margin_bytes": 5011200,
+  "total_with_margin_bytes": 470752562,
+  "estimated_requests_of_the_run": 864,
+  "preflight_cost": {
+   "requests": 852,
+   "body_bytes_ledger": 402,
+   "note": "HEAD responses have no body; headers and TLS framing are not in the ledger"
+  },
+  "warnings": [],
+  "errors": []
+ },
+ "hashes": {
+  "validate_preflight.py": "81d834b7a92b1e818116f781e9cad68223acf87ed7b3cd2f870af9c6d83f6031",
+  "arm_b_requested_files.json": "ac3425e4217a0c96476c3e1c46ad2748c2c3c493592c1a5ac2d62f7cb1478ef9",
+  "../preflight_bytes.py": "12f3f7080d0e5be455d1e2310e44e02fb27ce8475b80bf5497e7f57043a43183",
+  "../netbudget_v21.py": "e4494d878040e3aa836e9d352cce3f2824e41dcff7cf1fe518aeb869b5fad8bb",
+  "../../scripts/rx_backstop.py": "da67c8f9b80c3273bb1878f1ddca63ea610e6842f370b35f3da3e4729ffa6659"
+ },
+ "checks": [
+  {
+   "check": "P1 grid slice files: predicted bytes equal the cache bytes of the run",
+   "passed": true,
+   "predicted": 456315184,
+   "measured": 456315184,
+   "files": 848
+  },
+  {
+   "check": "P2 catalogue Content-Length equals the inferred wire size",
+   "passed": true,
+   "predicted": 9387054,
+   "expected": 9387054
+  },
+  {
+   "check": "P3 prediction chunk stored size equals the earlier local copy's file size",
+   "passed": true,
+   "predicted": 38454,
+   "expected": 38454
+  },
+  {
+   "check": "P4 predicted total with margin is within 2 % of the run's interface bytes",
+   "passed": true,
+   "predicted_total": 465741362,
+   "margin": 5011200,
+   "with_margin": 470752562,
+   "interface": 470739414,
+   "ratio": 1.0
+  },
+  {
+   "check": "P5 the sweep stayed inside its caps (requests <= 1200, interface <= 20 MB, only the .zarray body)",
+   "passed": true,
+   "requests": 852,
+   "interface_bytes": 7590003,
+   "body_bytes": 402,
+   "killed": false
+  }
+ ],
+ "all_pass": true
+}

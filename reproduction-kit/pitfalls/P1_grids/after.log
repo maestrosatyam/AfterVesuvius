@@ -1,0 +1,6 @@
+# runs/pitfalls/pilot_patch_checks.json (earlier runs on the same region; N = 3364 vertices)
+## partial grids (slice files of one direction incomplete)
+CT-only share 0.0312 over all vertices, 0.003 inside the box; own-mask share 0.2696 against base rate 0.2484
+## complete grids
+CT-only share 0.0068 over all vertices, 0.0 inside the box (base rate 0.3197); own-mask share 0.1659 against base rate 0.2319
+(Complete grids are made with the upstream generator named at the top of docs/02-tracing-pitfalls.md; they are not shipped.)

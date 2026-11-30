@@ -1,0 +1,28 @@
+{
+ "question": "what min_area_cm -1 does at villa ee9198c85fc05b42505f98edf6a9703457fcb5d7 (2-generation grow, same seed and params as the default run)",
+ "command": "OMP_NUM_THREADS=1 unshare -n <vc_grow_seg_from_seed> -v <pred.zarr> -t <out> -p params.json --seed 3328 5433 10496 --rng-seed 1",
+ "params_minus1": {
+  "mode": "seed",
+  "cache_size": 2000000000,
+  "generations": 2,
+  "thread_limit": 1,
+  "min_area_cm": -1
+ },
+ "result_minus1": {
+  "exit_code": 0,
+  "messages": [
+   "min_area_cm: -1",
+   "saving <out>/out/auto_grown_<timestamp>"
+  ],
+  "patch_directory_written": true
+ },
+ "result_default_same_run": {
+  "exit_code": 0,
+  "messages": [
+   "discarding generated surface because area_cm2 0.000351551 is below min_area_cm 0.3"
+  ],
+  "patch_directory_written": false
+ },
+ "source_reading": "in vc_grow_seg_from_seed.cpp the area check is guarded by `if (min_area_cm > 0.0f)`, so 0 and any negative value switch it off; with min_area_cm > 0 and no usable voxel size the tool exits with an error (EXIT_FAILURE) instead of discarding.",
+ "recorded": "2026-11-30 08:27 IST, run by hand and written up afterwards from the printed lines; the run directory itself was not kept"
+}

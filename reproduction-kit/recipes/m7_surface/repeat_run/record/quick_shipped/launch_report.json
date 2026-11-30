@@ -1,0 +1,99 @@
+{
+ "launcher_sha256": "4ada83d524a77bb2bf0fa360a1bbc62587dd4fb310eff2f7cc8d4d4d19bfeadc",
+ "manifest_hashes": {
+  "reproduce_repeat_run.py": "5ef4af64dc067767dbd1eb0a6c2bf40dfdee5b39801889d4dcccc3ffc813b3f0",
+  "launch_repeat_run.py": "4ada83d524a77bb2bf0fa360a1bbc62587dd4fb310eff2f7cc8d4d4d19bfeadc",
+  "dry_test_repeat_run.py": "a439f3053fc3929f95620c5456d2266ba38bffe297a195081dd9d466396af588",
+  "ledger/netbudget_v21.py": "e4494d878040e3aa836e9d352cce3f2824e41dcff7cf1fe518aeb869b5fad8bb",
+  "ledger/netbudget_suite.py": "d7b247f8b78a65543ee0c3e0ac7752fbef8c4300bce3f30d1e292d4c53644b4e",
+  "ledger/netbudget_v21_test.py": "a19d7aac9a04ae1142f09172c10b28aea79cf708bd9a00814909d72e2a46cd51",
+  "ledger/rx_backstop.py": "592329f3ba711ca2a8fcfeb021783a948f8da748ebb83e100f7cf04576348019"
+ },
+ "manifest_stamp": "2026-11-30 01:00:47 IST",
+ "effective_allow_list": [
+  "vesuvius-challenge-open-data.s3.amazonaws.com",
+  "vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com"
+ ],
+ "standin": false,
+ "cap_bytes": 400000000,
+ "started": "2026-11-30 01:00:47 IST",
+ "ended": "2026-11-30 01:12:53 IST",
+ "wall_s": 725.3,
+ "exit_code": 0,
+ "backstop": {
+  "iface": "eth0",
+  "backstop_cap": 490000000,
+  "cap_basis": "remaining budget 400000000",
+  "interval_s": 0.5,
+  "interval_clamped": false,
+  "interface_delta_bytes": 277337665,
+  "peak_delta_seen": 277337445,
+  "ledger_total_start": 0,
+  "ledger_total_end": 274655148,
+  "ledger_growth_bytes": 274655148,
+  "interface_over_ledger": 1.0098,
+  "ratio_in_expected_range": true,
+  "ratio_note": null,
+  "killed": false,
+  "rc": 0,
+  "seconds": 725.24,
+  "cmd": [
+   "python",
+   "-I",
+   "reproduce_repeat_run.py",
+   "--out",
+   "repeat_run_quick2_out",
+   "--cap",
+   "400000000",
+   "--ckpt",
+   "checkpoint_best.pth",
+   "--plans",
+   "plans.json",
+   "--blocks",
+   "blocks.json",
+   "--reference",
+   "result.json",
+   "--quick",
+   "--expected",
+   "expected_candidate.json"
+  ]
+ },
+ "script_outcome": {
+  "reproduction": "REPRODUCED",
+  "reproduction_info": {
+   "deviations": []
+  },
+  "specific": "NOT RUN (no contrast arm)",
+  "expected_check": {
+   "input_chunks_compared": 126,
+   "input_mismatch": [],
+   "published_cell_mismatch": [],
+   "arm_hash_mismatch": [],
+   "arm_hashes_enforced": true,
+   "number_deviations": [],
+   "verdict": "CHECK PASSED"
+  }
+ },
+ "ledger_bytes": 274655148,
+ "pass_table": [
+  {
+   "check": "ledger total within the explicit cap",
+   "passed": true,
+   "ledger": 274655148,
+   "cap": 400000000
+  },
+  {
+   "check": "backstop did not kill the run",
+   "passed": true
+  },
+  {
+   "check": "interface delta / ledger growth between 1.00 and 1.15 (reported; refusals and small runs inflate it)",
+   "passed": true,
+   "ratio": 1.0098,
+   "interface_delta": 277337665,
+   "ledger_growth": 274655148
+  }
+ ],
+ "child_stdout_tail": "io_in_expected_range\": true, \"ratio_note\": null, \"killed\": false, \"rc\": 0, \"seconds\": 725.24, \"cmd\": [\"python\", \"-I\", \"reproduce_repeat_run.py\", \"--out\", \"repeat_run_quick2_out\", \"--cap\", \"400000000\", \"--ckpt\", \"checkpoint_best.pth\", \"--plans\", \"plans.json\", \"--blocks\", \"blocks.json\", \"--reference\", \"result.json\", \"--quick\", \"--expected\", \"expected_candidate.json\"]}\n",
+ "child_stderr_tail": ""
+}

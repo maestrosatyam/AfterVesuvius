@@ -1,0 +1,5 @@
+# runs/tracer_demos/tracer_demos.json, section C (N = 3364 vertices)
+## no grid
+own mask 0.1858 (base rate 0.186); CT-only 0.253 (base rate 0.2471)
+## empty grid directory
+own mask 0.1798 (base rate 0.1874); CT-only 0.2551 (base rate 0.2486)

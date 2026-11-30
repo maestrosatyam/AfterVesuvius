@@ -1,0 +1,5 @@
+# runs/pitfalls/tracer_pitfalls_result.json
+## generations 2, default min_area_cm
+exit code 0; wall 0.1 s; patch directory written: False
+tool message: min_area_cm: 0.3
+tool message: discarding generated surface because area_cm2 0.000351551 is below min_area_cm 0.3

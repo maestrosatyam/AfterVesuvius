@@ -1,0 +1,32 @@
+tests run from tools/ in the kit layout (tools/ next to netbudget/); netbudget copies used (sha256 prefix): netbudget_v21.py cef9cd1ddc5c, rx_backstop.py 592329f3ba71, netbudget_suite.py 9e3771197c7a
+python3 3.13.18; run at Mon Nov 30 19:19:55 IST 2026
+
+test_01_complete_directory_is_ok (__main__.DoctorTests.test_01_complete_directory_is_ok) ... ok
+test_02_folder_missing (__main__.DoctorTests.test_02_folder_missing) ... ok
+test_03_missing_files_are_listed_as_ranges (__main__.DoctorTests.test_03_missing_files_are_listed_as_ranges) ... ok
+test_04_metadata_only_directory_is_the_trap (__main__.DoctorTests.test_04_metadata_only_directory_is_the_trap) ... ok
+test_05_zero_byte_without_prediction_is_counted_only (__main__.DoctorTests.test_05_zero_byte_without_prediction_is_counted_only) ... ok
+test_06_zero_byte_explained_by_absent_prediction_chunks (__main__.DoctorTests.test_06_zero_byte_explained_by_absent_prediction_chunks) ... ok
+test_07_zero_byte_unexplained_when_chunks_exist (__main__.DoctorTests.test_07_zero_byte_unexplained_when_chunks_exist) ... ok
+test_08_settings_must_match (__main__.DoctorTests.test_08_settings_must_match) ... ok
+test_09_missing_directory_and_missing_metadata (__main__.DoctorTests.test_09_missing_directory_and_missing_metadata) ... ok
+test_10_usage_errors_exit_2 (__main__.DoctorTests.test_10_usage_errors_exit_2) ... ok
+test_11_box_slices_outside_the_box_are_ignored (__main__.DoctorTests.test_11_box_slices_outside_the_box_are_ignored) ... ok
+test_01_totals_and_sources (__main__.PreflightTests.test_01_totals_and_sources) ... ok
+test_02_catalogue_gzip_is_the_stored_size_and_not_a_warning (__main__.PreflightTests.test_02_catalogue_gzip_is_the_stored_size_and_not_a_warning) ... ok
+test_03_encoded_chunk_is_warned (__main__.PreflightTests.test_03_encoded_chunk_is_warned) ... ok
+test_04_margin_is_stated_and_added (__main__.PreflightTests.test_04_margin_is_stated_and_added) ... ok
+test_05_only_heads_after_the_zarray_and_ledger_has_no_object_bytes (__main__.PreflightTests.test_05_only_heads_after_the_zarray_and_ledger_has_no_object_bytes) ... ok
+test_06_request_cap_refuses_before_any_head (__main__.PreflightTests.test_06_request_cap_refuses_before_any_head) ... ok
+test_07_redirect_is_refused_and_not_followed (__main__.PreflightTests.test_07_redirect_is_refused_and_not_followed) ... ok
+test_08_head_without_content_length_is_refused (__main__.PreflightTests.test_08_head_without_content_length_is_refused) ... ok
+test_09_host_not_on_the_allow_list_is_refused_with_no_request (__main__.PreflightTests.test_09_host_not_on_the_allow_list_is_refused_with_no_request) ... ok
+test_10_absent_zarray_is_refused (__main__.PreflightTests.test_10_absent_zarray_is_refused) ... ok
+test_11_usage_errors_exit_2 (__main__.PreflightTests.test_11_usage_errors_exit_2) ... ok
+test_12_grid_box_and_grid_list (__main__.PreflightTests.test_12_grid_box_and_grid_list) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.405s
+
+OK
+ALL PASS 23 tests

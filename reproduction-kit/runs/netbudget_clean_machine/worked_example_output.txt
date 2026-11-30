@@ -1,0 +1,5 @@
+HEAD small.bin: 200 Content-Length 100000 | ledger 0
+GET small.bin: 100000 bytes | ledger 100000
+over-cap object (5,000,000 B, cap 1,000,000 B): refused with CapExceeded | ledger 100000
+redirect: refused with RedirectRefused | ledger 100000
+ledger: {"cap_bytes": 1000000, "total_bytes": 100000} | events by note: {'head small': {'head_status_200': 1}, 'get small': {'status_200': 1}, 'over-cap object (5,000,000 B, cap 1,000,000 B)': {'status_200': 1, 'refused_declared_length': 1}, 'redirect': {'status_302': 1, 'refused_redirect': 1}}

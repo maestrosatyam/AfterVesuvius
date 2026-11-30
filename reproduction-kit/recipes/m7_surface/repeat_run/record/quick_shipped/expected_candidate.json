@@ -1,0 +1,426 @@
+{
+ "rows": [
+  {
+   "index": 8,
+   "scroll": "PHerc1545",
+   "volume": "20250821151648-9.362um-1.2m-113keV-masked.zarr",
+   "level": 0,
+   "context_lo_zyx": [
+    5264,
+    1710,
+    3799
+   ],
+   "context_hi_zyx": [
+    5552,
+    1997,
+    4086
+   ],
+   "cell_lo_zyx": [
+    5360,
+    1807,
+    3896
+   ],
+   "cell_hi_zyx": [
+    5455,
+    1900,
+    3989
+   ],
+   "cell_voxels": 821655,
+   "context_mean": 125.72265013233134,
+   "context_std": 30.827029598148115,
+   "patch_mean_std": [
+    [
+     121.92,
+     31.14
+    ],
+    [
+     122.58,
+     30.0
+    ],
+    [
+     127.8,
+     28.9
+    ],
+    [
+     127.12,
+     28.05
+    ],
+    [
+     125.35,
+     32.54
+    ],
+    [
+     127.24,
+     30.36
+    ],
+    [
+     131.49,
+     30.02
+    ],
+    [
+     131.8,
+     28.79
+    ]
+   ],
+   "published_binary": true,
+   "dice_declared_published": 0.4721528526322818,
+   "dice_zscore_published": 0.9987297995431548,
+   "dice_declared_zscore": 0.4720259639656485,
+   "pos": {
+    "declared_normalisation": 243080,
+    "per_patch_zscore": 281031,
+    "published_mask": 281085
+   },
+   "pos_frac": {
+    "declared_normalisation": 0.29584192879006393,
+    "per_patch_zscore": 0.34203041422494845,
+    "published_mask": 0.34209613523924276
+   },
+   "components_26": {
+    "declared_normalisation": 59,
+    "per_patch_zscore": 49,
+    "published_mask": 48
+   },
+   "arm_sha": {
+    "declared_normalisation": "d52fae08fb453e8e8c9a2cccb4a305ad2d4a9caa59aeb7554127d920c056c05e",
+    "per_patch_zscore": "02345816750e64437746eb0948d04eb51d4d208c62c730a309b62164e408f694"
+   },
+   "published_sha": "ad57a70a49ce8793529f8e831839cf0067128642b6ffc54e7932b271099306a7",
+   "rechecked_chunks": {
+    "ct": 3,
+    "pred": 2
+   }
+  },
+  {
+   "index": 2,
+   "scroll": "PHerc0175A",
+   "volume": "20250521115057-8.640um-1.2m-116keV-masked.zarr",
+   "level": 0,
+   "context_lo_zyx": [
+    9585,
+    4203,
+    6783
+   ],
+   "context_hi_zyx": [
+    9873,
+    4491,
+    7070
+   ],
+   "cell_lo_zyx": [
+    9681,
+    4300,
+    6879
+   ],
+   "cell_hi_zyx": [
+    9776,
+    4394,
+    6974
+   ],
+   "cell_voxels": 848350,
+   "context_mean": 120.9893954730718,
+   "context_std": 28.428469232048343,
+   "patch_mean_std": [
+    [
+     122.89,
+     28.75
+    ],
+    [
+     124.01,
+     26.67
+    ],
+    [
+     118.27,
+     30.61
+    ],
+    [
+     122.32,
+     28.56
+    ],
+    [
+     123.18,
+     26.04
+    ],
+    [
+     123.98,
+     26.54
+    ],
+    [
+     118.88,
+     27.66
+    ],
+    [
+     121.38,
+     26.32
+    ]
+   ],
+   "published_binary": true,
+   "dice_declared_published": 0.7416083242991317,
+   "dice_zscore_published": 0.9995644909691264,
+   "dice_declared_zscore": 0.7415023367149208,
+   "pos": {
+    "declared_normalisation": 205357,
+    "per_patch_zscore": 189428,
+    "published_mask": 189439
+   },
+   "pos_frac": {
+    "declared_normalisation": 0.24206636411858312,
+    "per_patch_zscore": 0.22328991571874815,
+    "published_mask": 0.22330288206518537
+   },
+   "components_26": {
+    "declared_normalisation": 24,
+    "per_patch_zscore": 17,
+    "published_mask": 17
+   },
+   "arm_sha": {
+    "declared_normalisation": "30e38971947b1f531fbb1ac86fe014f93ba593907d8de0df163c883e7239cc68",
+    "per_patch_zscore": "0c47a1e9c0e203db7b5f9a37b9a2a40b976d4db7885c25cdb74cba20df866a23"
+   },
+   "published_sha": "dd2669ec95124e69277740d90f08b77febca97d34191542f025bf41c49998901",
+   "rechecked_chunks": {
+    "ct": 6,
+    "pred": 2
+   }
+  },
+  {
+   "index": 7,
+   "scroll": "PHerc0175A",
+   "volume": "20250521115057-8.640um-1.2m-116keV-masked.zarr",
+   "level": 0,
+   "context_lo_zyx": [
+    9776,
+    2579,
+    4108
+   ],
+   "context_hi_zyx": [
+    10064,
+    2867,
+    4395
+   ],
+   "cell_lo_zyx": [
+    9873,
+    2676,
+    4204
+   ],
+   "cell_hi_zyx": [
+    9968,
+    2770,
+    4299
+   ],
+   "cell_voxels": 848350,
+   "context_mean": 94.59830565335044,
+   "context_std": 37.211400079135984,
+   "patch_mean_std": [
+    [
+     94.22,
+     36.61
+    ],
+    [
+     92.7,
+     37.88
+    ],
+    [
+     100.35,
+     33.8
+    ],
+    [
+     97.87,
+     35.24
+    ],
+    [
+     94.31,
+     37.85
+    ],
+    [
+     92.22,
+     38.41
+    ],
+    [
+     93.78,
+     37.4
+    ],
+    [
+     90.37,
+     38.12
+    ]
+   ],
+   "published_binary": true,
+   "dice_declared_published": 0.9922764535250347,
+   "dice_zscore_published": 0.9998771236913047,
+   "dice_declared_zscore": 0.9922487268287884,
+   "pos": {
+    "declared_normalisation": 197063,
+    "per_patch_zscore": 199388,
+    "published_mask": 199387
+   },
+   "pos_frac": {
+    "declared_normalisation": 0.2322897389049331,
+    "per_patch_zscore": 0.23503035303825073,
+    "published_mask": 0.2350291742794837
+   },
+   "components_26": {
+    "declared_normalisation": 10,
+    "per_patch_zscore": 11,
+    "published_mask": 11
+   },
+   "arm_sha": {
+    "declared_normalisation": "facaa2700d81eb83f0fe275771166a0ae84df20827cc3ee176d4bcdd52f691b9",
+    "per_patch_zscore": "0bd126d5bf089c49166cf1017dade04708a39a66c881e657ed0d1e0fa2300d08"
+   },
+   "published_sha": "1ed2991d78ea6e43fb9989520570b23bc1ba77b157c4fc48ecfb53264dc92c19",
+   "rechecked_chunks": {
+    "ct": 1,
+    "pred": 4
+   }
+  }
+ ],
+ "chunk_hashes": {
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/13/29": "57609d50e4c3069bc800a369259ad8e0c7c95b2cb7df9978c26385784126aec6",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/13/30": "57c84623c703fc6207f6c2e7fb1b86818fd09ef3e0dfddf761c1975b20fa9046",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/13/31": "a9e94e7aede9c1577e5e8f81d4a4091460342e935730b61e6cd45e88cfc63829",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/14/29": "a8e3ec9b8379bb17beda849779cf6e9cc236cfff66e97c386cba407c77f6bc82",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/14/30": "6bb934eb89f7831498234bbd744bfe17028518d4b0d0c7879a0ffcc40507c914",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/14/31": "6426f995600d14477f8755cbbb4f04a290482595f9372cddd200a0ea942e2bdf",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/15/29": "9f6380794a1708c4b6b92ee3c28da3f08b4e2d61cc6592c96e945cfa13869594",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/15/30": "f8537acb654e2e62d3c84dd8bebfc5a92acccc067432ce6786492333f50109ee",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/41/15/31": "77ac0c111bce6b45a1d81803c05e58961696b013f7a026be2e6de0556b7e5c75",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/13/29": "e8c69bf8e6e940bb82d3f4c4f10a4f291fd637318248cbcf3ea02a6863b14adb",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/13/30": "71e77daa41fe671ce51cfa543682f56d2b6dfbff61aeff4fdd993d5e97706726",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/13/31": "353a5a7ea99f1914ac140af70a9c22c464a097ef76c6380f12ae087a25282184",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/14/29": "294499b654fba379327a71bc3de58c1e7454241f65a65c986ba6641d5271aac8",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/14/30": "2db0dc70142cc7f9cd133afaee93f8314d5287ff06f4b314534d4277d767c3d9",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/14/31": "93de01ca27abdb577846d8447049167847f0e9c99694cf3236bfefcc0c8105b7",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/15/29": "a107c7318217a64febb9d1688f63b305c4202bf76e7fb31f13d9f82403c1921f",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/15/30": "c5d2ce9782af7ec1c64df4b8c474e904177eeed35d731e7f0d1dc737034168c3",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/42/15/31": "ca35f42f9a7a9194e7781a3955a3895d6edf34747f09d6975d7a25d35fd87baa",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/13/29": "7ad2c2a4bb7080b9b1a88aeb115aa3af3d5a0f7f85531c4966f41638708f4599",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/13/30": "17f0d5e15a8db8c5374e4dfeefb5a1703c8fca45ba3835e9a745866fb95d3851",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/13/31": "42e9187ee5440456034e2c76d9519f7489176f906f697a2bbe5a44949cd40b93",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/14/29": "dd2e40c14cc42b5d5f2593b487ce62d40e0c8f57f6a3fa7f4439c72c4b8484b1",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/14/30": "c8f3e58ef64ef4d1ca574897c0acde4fc92049e4b8de172c33842f472fbc9c39",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/14/31": "981174fe5f057bf285e0fd3cb11d5d980316e519bde1acdb5bbe3926e99e894d",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/15/29": "3bd3c4430eb8bf8eeb45661d5a755953973ca268d89771e5c4cb1d3357333e8b",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/15/30": "5465678c97eb2f3258bcfc2c9d1060f6f63defb4b948fd05e9911889a32f95aa",
+  "PHerc1545/volumes/20250821151648-9.362um-1.2m-113keV-masked.zarr/0/43/15/31": "c13a1945c3682f8da00af54b8d8788fe2edc58b0cbd691d006d230551da32cd6",
+  "PHerc1545/representations/predictions/surfaces/20250821151648-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/27/9/20": "0f75d554542b33cea450e16dd110e098390295abfd5bff2124bd96d96064a6ba",
+  "PHerc1545/representations/predictions/surfaces/20250821151648-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/28/9/20": "11f90fbb86edf9e8b9eec49f144eb88157a087a446ae2a61e0ab7fb61a7bb0e4",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/32/52": "20bde70ffcec34f373cd7ed3ee5b82e41e30b55baf515a223737c09db853a584",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/32/53": "0bac365258dbf8944a559fa72bf6473d541b380de124392e8561d9d557f697cb",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/32/54": "f5c09ad6b528e2f0d62f9c1050d685b3936de766ec96d700a1db0e740a49962d",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/32/55": "9d38893ffeed40c41e81c3841ccf86ff33a6c70f892a8885485b1429a8b8e065",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/33/52": "1cbc796fca2249ba5dcaaa515495cb4b1cf4ca713b2b131e071a3cc4ab31e255",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/33/53": "aa4dfd595f1770b4bd0141f5e9e939fd718cddbb119af925157529fe9c5af845",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/33/54": "9623e6837563b0136e5cfff519f9cc133a429aa2739313e361c672f7f5a6aa03",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/33/55": "d07fe084ede3cf1a488b09de8afd048c4af37240c30e6b687b5e76cd3180e8c8",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/34/52": "c8441bcf153b22b9946a9224a91c36f10df7120a42e404a1d0319a6c4484cb5f",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/34/53": "67c55f1f2d1a997a4453caab48868a58c540afadc8edb0e3bb4c4d546fda1761",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/34/54": "211eb30e211ca5a3f1b9e296a77d52f8c9189f57e4f4bf0eef6c4b0b955da0f2",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/34/55": "c3bb2477e448e1cf926bb0554103a3944146893b54cfc40ba67cdce81bd0c167",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/35/52": "179a1b0c0a371ff6950525875f5a958f4aaf11ec5309d9c0c2f3b4ec0a6044d5",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/35/53": "d0504262a996db1ebead851a8c6e423e4429b91c252b172331a9f7e9ef37df79",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/35/54": "c986fe0b0c57ef748fef35f34566df077a97e21539f2f1a532fb7acf434b4aa2",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/74/35/55": "ccd9b97d66e4929364b024055d8a95d53278bebdb3f9d947413f5c4c620e0132",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/32/52": "7dc1d1b42b2420b5f9e53d8b04587a411daf692b6a5a0ba07def20fc18ae40e3",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/32/53": "93ecad03b88b5edae00856c60d5bd97206b2f70c70f3b2e523d8ce9fbe1181bd",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/32/54": "ef9f1b4a24d0490adce3759732d14f8891179c3e502c219959fd0d8ac085e209",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/32/55": "59ab075406360f0d6950c856d93def68996a8497a6934d40acc8101e4289798d",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/33/52": "632c6a4de034915d842f5a2340d12d5aab08279357943f771928215d23ead675",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/33/53": "ba3d3e7bef2abc38b876164c0628b6be26af9bfeb1b84d1bd2287c2012e99492",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/33/54": "9851b2b96dac8a7b4a439fb4d0a3d815aabdefabf42da6f4a8796ef122eb1333",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/33/55": "8800a18e44ed7e8e30f666d93bff6d541e43501cdd687e766ce4e74641f8cbd4",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/34/52": "91a3d0e05bfd9afbcbf521ed83e24db5e38cf65744efdee9a563dbbe640fa400",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/34/53": "c795e25ae248f7fca5de30c181c2aa16571ed1e4fac1a6b96a4069290656854f",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/34/54": "0f239654ec77c9e3660b30de7b3a7f5e72012f6fbfbd7a0c8fbd8ed7929417bd",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/34/55": "6184e2f9d6abeb2cb827fa264cb191559f1d5bd36a553d9d4b96cf82e932168e",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/35/52": "5d095151842c4a0740cecb03f73f0f2252781d6b0ca881cac3aca7c485588a0a",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/35/53": "fa0af251605e1fb53dac1442b881dcad2cddcc9e71f9d7a5853d3a2236473c8b",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/35/54": "1b4df195bb3dcfc74b18418edcf9343252a4130b5c6346ce02d0afed3ff3542f",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/75/35/55": "21475ced5a90ca731adf3937c88e58649bd96bae2686a3dbd443a948736e3415",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/32/52": "ec72e340709c39c9b4fdbbbf9662448cd1fd4f876c746428b7a8ade146dd0282",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/32/53": "48aaccfeb131e393d25782e4c8f4ef508009ca85ba181f6db21fdde64bb15168",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/32/54": "2bb4fcc41fd1582cece4fe8d6a6fe103dd5ed8c11e74ef1d618f04180209066d",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/32/55": "038973aaacf12dce60601bde354caa45272883e830a0cf6097989cf9f8de5ca4",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/33/52": "19324fbf1ec60c92f7a7be7bca0474e330a45cea2e3c7467641f36d4dcd35903",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/33/53": "9fd319d2f525552d5d4008aefd4c0bc4893de1049df7aaa2438954567cec414d",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/33/54": "6eaf3910f066297e7b94a3a458f9a3cbd5b104305e4a89410bed923c244bd7e3",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/33/55": "ae1172334447e2620ed75882a4bb5559e1beefd13eace60de259449afad9e60a",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/34/52": "a997eb110eefa3ad4ecf6a8a408c77bcc6fce9dd8cfc1be53baa3d72c39f3bf7",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/34/53": "4601aa34931cd90c24960894e0d0d93a2a9ccdeed08d281c4583aa2b140650ac",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/34/54": "1567083588a80898296ea76309dcba5e8b47b9ed91ff5f72740445f2f451890f",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/34/55": "0d1b94a6b79be613bca2bf77499ce2a9b3d3940358c5cdec03f335a66b2a065d",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/35/52": "1a1a138fc835b0749182a812c7e95d5a2f27f80cf09b99cebc70e142b62689d4",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/35/53": "95225c5a7149b68eb9dfc94b3d5c32aceb47720d1bd912a9374675e0dfa87514",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/35/54": "b2b13de0e1ba3f47035b45fc9873f1f33df723b5d1e11c8f8013e845ded46eba",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/35/55": "bf2f61e1ff0cd4c39b4bdcefaa3d1ef98651bc4f82e201f342c32076403b8c9c",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/32/52": "84864e0b94f5690f21cbc89412c2ceb394b66c9e28752fa79bc302d5b13b8eba",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/32/53": "86508ab86af58910a261ffb123b9205c85da39201c234afb3ef989292d5bf061",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/32/54": "fc0f4421cbeadadf3ba01f7ac0850df4cb383b8aebdfbdbfc9d38b18a7a4bfb2",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/32/55": "5418557406f12e7a8af63d3131d78e820f2fe8820dc389f8c617ac76ef9d5635",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/33/52": "5c2e719161c834b1a0e8619f601362fdf7ed4036bcc9e590b5f9bcdc5a9fefd3",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/33/53": "72b156c7318bac083915a07a999bd465df82b738fa6c1c37cffb85d78f3be9b9",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/33/54": "0b4bfeb954b43afc85ef61d661612f5974f27ac81fd0526c4744ddca15d4e5d9",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/33/55": "c2ca8ea94d054b259f2a554c163610845e97d2ade011bfbe79e81ee1c2143e93",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/34/52": "85324f4b5a58f94a7174763bed2001bcb4918cd9b891eae62e971c367f7d7bcd",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/34/53": "211205cefc01fed476557b5903755d7f7426adcaf1a43828534dcbebcec504dc",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/34/54": "78366b40ff15cb3e8d6508c6e0f262c95bacf83eb02c078308f43fb2098d1d76",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/34/55": "2dc7ae46e9c61c9cbedbd8cbd0c0da50c44f8f492e5fa0ee489d0a1601c49d0c",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/35/52": "1dbce02d791e09bf962f7017de761acfa5aa8e1c6533673bba2992421e7201e6",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/35/53": "e9787ada41e9c57bffd86af4b128c46d584570783979a98ba46d5baf2ecf1539",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/35/54": "60b8134c39efea95dec6daee9820dcfa9bf5cf5ddd872ab3586bcd7cbdc1a5b8",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/35/55": "09ba529cb321413164b87467e3f3716e78f3daa68932c3eb90ec4be2c74aac92",
+  "PHerc0175A/representations/predictions/surfaces/20250521115057-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/50/22/35": "12843b4e9f91c30b704d63dd8057c45052f945eba9719dfc824d011af67e2fbe",
+  "PHerc0175A/representations/predictions/surfaces/20250521115057-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/50/22/36": "668f5c860ab22fe8bd140f4d58532267032ff1b798fa07111a0c60ea05331425",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/20/32": "00c235be0613d10de72b4700d82840afa7097d9816bc184c14bad4834429a8da",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/20/33": "e25b7bd637379224dde473903c4fe8cc6397b6c25ebde276ad7b34fd462f1950",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/20/34": "bbe0dc926c315269f9a9cb1eebe6353babfe8fb25e40df4991a2d52e8a709c4e",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/21/32": "a13ca308608ce9955b325fb604e3e00a08e0edffc88e06befebaba2f5829a82d",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/21/33": "4f29a736096c3382c05d2074acefaf56db949cab34bae1e5f0c8e99279afb1c0",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/21/34": "9359f285e737a16995f3926025ed419e2ba5acb9db51c322af49e2eb7e8ef9bf",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/22/32": "6876a92e46b89946215b6610a775d6f15f75d95551455b8b3e18026d38dfafa7",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/22/33": "9fc87c13e24f580b7c5bf0cc9216c4cf04efd0ae0e2c7bee5277ded08f81479f",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/76/22/34": "467e824790e7098f9c7a2316e2dfd92ca43a0b37816e6cfe79522a44a6c62144",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/20/32": "893a17f533d7e8ccd65b5a8e63e0b88852c786e82e5bcb81e038a8d9b544ce15",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/20/33": "6681cb8bbc69c4f76edc1838a53ac66e3fd783017d2a6988ac665617dd4dc021",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/20/34": "f3b1029434ed4bf017c4ab46ac3985f170a361d4a75478c7896e1d6eced5e197",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/21/32": "376d6f1c76785626ce0fb9ea951213dd717c4371bb7fa52a4359c7c033a82649",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/21/33": "0e8e088354c0c9c92c715eac87dc1d758420cb960e40d5022772612cc835df10",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/21/34": "60128746528b6368c70abf83b404b2b92c9e43cdc33ff3ee3d65980ac2ffcc74",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/22/32": "53a71b4936f6d0a2c3b598ac42265b904094d3800ccd783752bbb2f70e4a247e",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/22/33": "91437fc5e2783a839065552b929f8c76b5eff78a2e7568e5be00afa029885f06",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/77/22/34": "de5caae2281e57e80b8ce55203a5998a86f5d1f5146464f663c57fb37ccc2d20",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/20/32": "24a18e3e010a6b78ce4d9bcec4d6669e544cccd5f77690d9515d712b738ab66b",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/20/33": "bfb37748385eb8549e9d7a521e200e2bd8fc89c8839d01411bd4e02c59756258",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/20/34": "79a9961ce0af9a7804e0bd9a4348e061185acec070cc45ada79b61e5df727c0e",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/21/32": "49e65280b5daebe6b1e7f1cae753311ea506fbd79e14b44959baad573be88441",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/21/33": "1c9b700ed41d9f3d903023e246fd30126dd0980a3cc0e5b8abbc5e5c16e50223",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/21/34": "5b96eed53dc7bbd4b7c11d8b7f3dd2b7ea360c932e4f699dcac5584c02db4eb4",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/22/32": "be1b3e2c165d56ef00de7f07f24104e6c1df1ed4e216cfe8461a0b8cb1c08aca",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/22/33": "556c3e1c27b9329b8df5b9ecfbe5ce3e0f12da030b7057378579d44021770173",
+  "PHerc0175A/volumes/20250521115057-8.640um-1.2m-116keV-masked.zarr/0/78/22/34": "d84a3ce17bc542b7413696eb0c29e8357ae1ca439e9031e4f33858d96f448994",
+  "PHerc0175A/representations/predictions/surfaces/20250521115057-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/51/13/21": "db2e15cc913aaa3803d51c443ac1b1be4179a01fffb2de3ab201b608d3727916",
+  "PHerc0175A/representations/predictions/surfaces/20250521115057-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/51/13/22": "52830b38f03f17ffb954225f34fa2d6a032916eb6323d3d1f060a661cb531edd",
+  "PHerc0175A/representations/predictions/surfaces/20250521115057-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/51/14/21": "b8bbbc6b6b9a68d421f16afa205cbcf774fdcded180cd9690ddc52a784a530b3",
+  "PHerc0175A/representations/predictions/surfaces/20250521115057-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/51/14/22": "a078d2c831dd788cbd3879cb18276e428cd3c53f10419604d3efd90452113489"
+ },
+ "env": {
+  "versions": {
+   "python": "3.13.18",
+   "torch": "2.15.0+cpu",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "numcodecs": "0.17.1",
+   "dynamic-network-architectures": "0.4.4",
+   "requests": "2.34.2",
+   "urllib3": "2.8.0"
+  },
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpu_count": 4,
+  "system": "Linux",
+  "release": "6.18.44-fc-v880"
+ },
+ "arms": [
+  "declared_normalisation",
+  "per_patch_zscore"
+ ],
+ "quick": true
+}

@@ -1,0 +1,31 @@
+{
+ "metadata_json_present": true,
+ "xy": {
+  "expected": 896,
+  "missing": 0,
+  "empty_files": 0,
+  "empty_index_range": null,
+  "first_missing": [],
+  "total_grid_files_in_dir": 13580
+ },
+ "xz": {
+  "expected": 2112,
+  "missing": 0,
+  "empty_files": 768,
+  "empty_index_range": [
+   5760,
+   6527
+  ],
+  "first_missing": [],
+  "total_grid_files_in_dir": 2112
+ },
+ "yz": {
+  "expected": 2112,
+  "missing": 0,
+  "empty_files": 0,
+  "empty_index_range": null,
+  "first_missing": [],
+  "total_grid_files_in_dir": 2112
+ },
+ "no_slice_file_missing": true
+}

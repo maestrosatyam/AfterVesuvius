@@ -1,0 +1,48 @@
+{
+ "pred_url": "<bucket-base-url>/PHerc0125/representations/predictions/surfaces/20250821151825-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+ "L5_block_zyx": [
+  320,
+  160,
+  96
+ ],
+ "L5_block_size": 16,
+ "sheet_fraction_L5": 0.355712890625,
+ "radius_fraction": 0.348,
+ "L0_box_zyx": [
+  [
+   10240,
+   5120,
+   3072
+  ],
+  [
+   10752,
+   5632,
+   3584
+  ]
+ ],
+ "rule": "mid-height; r in [0.25,0.45]; max sheet fraction at L5",
+ "ledger_total": 2487816,
+ "seed_zyx": [
+  10496,
+  5433,
+  3328
+ ],
+ "seed_xyz": [
+  3328,
+  5433,
+  10496
+ ],
+ "seed_rule": "sheet voxel of the prediction nearest the centre of the 512^3 box",
+ "mirror_box_zyx": [
+  [
+   10048,
+   4928,
+   2880
+  ],
+  [
+   10944,
+   5824,
+   3776
+  ]
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "chunk": 192,
+ "present_chunk_files": 549,
+ "chunk_index_range_zyx": {
+  "lo": [
+   50,
+   23,
+   12
+  ],
+  "hi": [
+   58,
+   29,
+   22
+  ]
+ },
+ "voxel_extent_of_present_chunks_zyx_half_open": {
+  "lo": [
+   9600,
+   4416,
+   2304
+  ],
+  "hi": [
+   11328,
+   5760,
+   4416
+  ]
+ },
+ "slots_in_that_extent": 693,
+ "absent_slots_in_extent": 144,
+ "declared_grid_box_zyx_half_open": {
+  "lo": [
+   10048,
+   4416,
+   2304
+  ],
+  "hi": [
+   10944,
+   6528,
+   4416
+  ]
+ },
+ "grid_box_y_x_equal_to_mirror_chunk_extent_y_x": [
+  true,
+  true
+ ]
+}

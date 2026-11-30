@@ -1,0 +1,17 @@
+{
+ "no_grid": {
+  "vertices": 3364,
+  "index_round((c-1.5)/4)": 0.253,
+  "index_round(c/4)": 0.2536
+ },
+ "partial_grids": {
+  "vertices": 3364,
+  "index_round((c-1.5)/4)": 0.0312,
+  "index_round(c/4)": 0.0297
+ },
+ "complete_grids": {
+  "vertices": 3364,
+  "index_round((c-1.5)/4)": 0.0068,
+  "index_round(c/4)": 0.0068
+ }
+}

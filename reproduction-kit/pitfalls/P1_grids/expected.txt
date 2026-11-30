@@ -1,0 +1,1 @@
+Both commands exit 0. The no-grid run prints no message about grids. The empty-grid run prints a line starting 'Loaded normal grid level 0'. Both write a patch directory. The two patches are not identical (the recorded maximum absolute coordinate difference is 9.1640625 voxels). Exit 0 does not mean the grid was complete: check every slice file in every direction before growing.

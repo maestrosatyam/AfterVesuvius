@@ -1,0 +1,9 @@
+# runs/pitfalls/tracer_pitfalls_result.json (that file)
+## no grid
+exit code 0; wall 6.7 s; patch directory written: True
+tool message: min_area_cm: 0.3
+## empty grid directory (metadata.json only)
+exit code 0; wall 14.2 s; patch directory written: True
+tool message: min_area_cm: 0.3
+tool message: Loaded normal grid level 0 (coordinate_scale=1, output_spiral_step=20)
+max abs coordinate difference between the two patches: 9.1640625 voxels (identical: False)
